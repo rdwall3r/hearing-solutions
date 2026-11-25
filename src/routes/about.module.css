@@ -1,0 +1,8 @@
+.credentialsList {
+  list-style-type: disc;
+}
+
+.cvLinks {
+  display: flex;
+  gap: 2rem;
+}

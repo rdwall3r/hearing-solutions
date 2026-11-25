@@ -13,11 +13,11 @@ export default function Home() {
   return (
     <>
       <h1>Comprehensive hearing solutions for adults</h1>
-      <Subheading>By mail or in greater Kansas City</Subheading>
+      <Subheading>By mail or in person</Subheading>
       <p>
-        Welcome to my hearing aid shop. I run a small operation based in
-        Parkville, Missouri. I value business that is simple, transparent,
-        trustworthy, and effective.
+        Thank you for visiting. I run a small operation in {SITE.location}. I am
+        committed to transparency, trustworthiness, and effectiveness. See my{' '}
+        <a href="./about">about page</a> to learn more.
       </p>
 
       <div className={site.paths}>
