@@ -130,7 +130,7 @@
    the hamburger. Never the nav wrapped underneath.
 
    The switch point is where the one-row header stops fitting: the site name
-   "R.D. Waller Hearing Aid Co." (~611px) + gap + four nav links (~546px) +
+   "R.D. Waller Hearing Solutions" (~611px) + gap + four nav links (~546px) +
    side gutters need ~1287px (80.4em) at the 21.6px base. 83em (1328px)
    leaves a margin for fonts rendering wider on other systems.
    ⚠ If the site name, tagline or nav labels get longer, re-measure and raise

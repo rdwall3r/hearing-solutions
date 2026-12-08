@@ -7,7 +7,7 @@ const meta = {
   component: Layout,
   parameters: { layout: 'fullscreen' },
   args: {
-    siteName: 'R.D. Waller Hearing Aid Co.',
+    siteName: 'R.D. Waller Hearing Solutions',
     byline: 'Straightforward and conscientious service',
     nav: [
       { to: '/products', label: 'Products' },
