@@ -7,6 +7,7 @@ import {
   RemoteVisitArt,
 } from '~/components/Illustrations';
 import ryanPhoto from '~/assets/parkville_brick_cropped.jpg';
+import { AURACAST_AND_LOOPS_ID } from '~/components/AuracastAndLoops';
 import { Placeholder } from '~/components/Placeholder';
 import { CATEGORIES } from '~/lib/categories';
 import { SERVICES } from '~/lib/services';
@@ -72,6 +73,21 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <div className={`${site.panel} ${site.callout} ${styles.listening}`}>
+          <div>
+            <h3>Auracast and hearing loops</h3>
+            <p>
+              Sound from a TV, a stage, or a service counter, sent straight to
+              your hearing aids.
+            </p>
+          </div>
+          <Link
+            to={`/products/assistive-listening#${AURACAST_AND_LOOPS_ID}`}
+            variant="button-secondary"
+          >
+            How they work
+          </Link>
+        </div>
       </section>
 
       <div className={`${site.band} ${site.serviceBand}`}>

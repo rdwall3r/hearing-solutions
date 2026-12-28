@@ -1,6 +1,7 @@
 import { data } from "react-router";
 import type { Route } from "./+types/category";
 import { Link, ProductCard } from "~/design-system";
+import { AuracastAndLoops } from "~/components/AuracastAndLoops";
 import { getCategory } from "~/lib/categories";
 import { getProductsInCategory, productPath } from "~/lib/products.server";
 import { pageMeta } from "~/lib/site";
@@ -62,6 +63,8 @@ export default function Category({ loaderData }: Route.ComponentProps) {
           No products in this category yet. <Link to="/products">See all products</Link>.
         </p>
       )}
+
+      {category.slug === "assistive-listening" && <AuracastAndLoops />}
     </>
   );
 }

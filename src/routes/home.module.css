@@ -94,6 +94,14 @@
   }
 }
 
+/* Auracast and hearing loops, under the tiles. */
+.listening {
+  margin-top: var(--space-sm);
+}
+.listening h3 {
+  margin-top: 0;
+}
+
 /* ---- Remote ------------------------------------------------------------- */
 .remoteArt {
   max-width: 24rem;

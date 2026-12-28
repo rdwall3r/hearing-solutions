@@ -72,6 +72,48 @@ export function RemoteVisitArt() {
   );
 }
 
+/** A TV broadcasting to two hearing aids. */
+export function AuracastArt() {
+  return (
+    <svg className={styles.art} viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+      <rect width="400" height="200" rx="20" fill="#1b3a8c" />
+      <g transform="translate(-10 32)">
+        <path d="M90 22C62 22 46 48 48 78C49 96 56 108 56 108H104C104 92 92 84 94 66C96 50 114 46 112 32C110 24 100 22 90 22Z" fill="#fff" />
+        <path d="M94 66C96 50 114 46 112 32C98 42 78 56 80 108H104C104 92 92 84 94 66Z" fill="#b7c3e0" />
+      </g>
+      <g transform="translate(410 32) scale(-1 1)">
+        <path d="M90 22C62 22 46 48 48 78C49 96 56 108 56 108H104C104 92 92 84 94 66C96 50 114 46 112 32C110 24 100 22 90 22Z" fill="#fff" />
+        <path d="M94 66C96 50 114 46 112 32C98 42 78 56 80 108H104C104 92 92 84 94 66Z" fill="#b7c3e0" />
+      </g>
+      <rect x="153" y="66" width="94" height="62" rx="8" fill="#dfe6f6" />
+      <rect x="160" y="73" width="80" height="48" rx="4" fill="#2d57cb" />
+      <path d="M194 85L212 97L194 109Z" fill="#fff" />
+      <path d="M200 128V140M178 142H222" fill="none" stroke="#dfe6f6" strokeWidth="6" strokeLinecap="round" />
+      <path d="M140 82C134 91 134 103 140 112M126 72C116 87 116 107 126 122M260 82C266 91 266 103 260 112M274 72C284 87 284 107 274 122" fill="none" stroke="#6cc4b0" strokeWidth="6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Two people in a room with a loop of wire around its floor. */
+export function HearingLoopArt() {
+  return (
+    <svg className={styles.art} viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+      <rect width="400" height="200" rx="20" fill="#8fd6c5" />
+      <path d="M104 92H296L356 172H44Z" fill="#e0ebe5" stroke="#1b3a8c" strokeWidth="7" strokeLinejoin="round" />
+      <path d="M118 150C118 122 132 112 152 112C172 112 186 122 186 150Z" fill="#1b3a8c" />
+      <circle cx="152" cy="82" r="23" fill="#c68768" />
+      <path d="M129 80C127 58 140 52 153 52C167 52 177 60 175 79C168 68 160 67 150 67C140 67 134 70 129 80Z" fill="#e9e9ee" />
+      <path d="M214 150C214 122 228 112 248 112C268 112 282 122 282 150Z" fill="#2f5548" />
+      <circle cx="248" cy="82" r="23" fill="#8a5641" />
+      <path d="M225 80C223 58 236 52 249 52C263 52 273 60 271 79C264 68 256 67 246 67C236 67 230 70 225 80Z" fill="#23352f" />
+      <path d="M176 76C183 77 183 91 176 94M224 76C217 77 217 91 224 94" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      <path d="M44 172H20" fill="none" stroke="#1b3a8c" strokeWidth="7" strokeLinecap="round" />
+      <rect x="10" y="150" width="30" height="34" rx="6" fill="#23352f" />
+      <circle cx="25" cy="162" r="4" fill="#6cc4b0" />
+    </svg>
+  );
+}
+
 const ICON_PATHS: Partial<Record<CategorySlug, string>> = {
   'assistive-listening':
     'M6 10H42V34H6ZM16 42H32M24 34V42M17 22V22M23 18C25 20 25 24 23 26M29 15C33 19 33 25 29 29',

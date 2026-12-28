@@ -1,0 +1,45 @@
+/* Space between the products and this band. */
+.section {
+  margin-top: var(--space-band);
+}
+
+.heading {
+  font-size: var(--text-h2-large);
+}
+
+/* Two cards that stack on small screens. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-md);
+  margin-block: var(--space-lg);
+}
+.card {
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.card h3 {
+  font-size: var(--text-xl);
+}
+.card dl {
+  margin: 0;
+}
+.card dt {
+  padding-top: var(--space-xs);
+  border-top: var(--border-width) solid var(--color-rule);
+  font-weight: var(--weight-semibold);
+}
+.card dd {
+  margin: 0 0 var(--space-xs);
+}
+.card dd:last-child {
+  margin-bottom: 0;
+}
+
+.offer h3 {
+  font-size: var(--text-xl);
+}
+.offer > :last-child {
+  margin-bottom: 0;
+}
