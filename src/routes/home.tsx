@@ -15,8 +15,8 @@ export default function Home() {
       <h1>Comprehensive hearing solutions for adults</h1>
       <Subheading>By mail or in person</Subheading>
       <p>
-        Thank you for visiting. I run a small operation in {SITE.location}. I am
-        committed to transparency, trustworthiness, and effectiveness. See my{' '}
+        I run a small operation in {SITE.location}. I am committed to
+        trustworthy and effective service. See my{' '}
         <a href="./about">about page</a> to learn more.
       </p>
 
