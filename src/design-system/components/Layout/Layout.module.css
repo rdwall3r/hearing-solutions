@@ -47,9 +47,8 @@
   flex: none;
   width: 1.6em;
 }
-/* Larger once the home page's large logo is hidden (see .heroArt in
-   home.module.css). It matches the height of the name on two lines. */
-@media (max-width: 63.74em) {
+/* Larger where the name wraps, to match its height on two lines. */
+@media (max-width: 46.24em) {
   .logo {
     width: 2.2em;
   }
