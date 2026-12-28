@@ -14,6 +14,7 @@
      A white page, sapphire blue as the main color, sage for services, and
      ink for text. Sapphire, spruce, seafoam and ink come from rdwaller.net. */
   --white: #ffffff;
+  --vellum-100: #f6eee3; /* rdwaller.net --color-vellum */
   --ink-950: #0f1115; /* rdwaller.net --color-ink-black */
   --slate-700: #474d5c;
   --slate-300: #c9cedb; /* decorative lines only, never text */
@@ -55,7 +56,7 @@
   --honey-950: #2b2410;
 
   /* ---- Semantic color roles (use these in components) ------------------- */
-  --color-bg: var(--paper-200); /* experiment: newsprint instead of white */
+  --color-bg: var(--vellum-100); /* experiment: also try --paper-200 or --white */
   --color-surface: var(--white);
   --color-surface-strong: var(--sapphire-100); /* tinted panels, photo boxes */
   --color-field-bg: var(--white); /* also outlined tiles and the Menu button */
