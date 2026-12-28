@@ -45,7 +45,7 @@ export default function About() {
               Board Certified Hearing Instrument Specialist (BC-HIS, inactive)
             </dt>
             <dd>
-              National Board of Certification in Hearing Instrument Sciences
+              National Board for Certification in Hearing Instrument Sciences
             </dd>
           </div>
           <div>
