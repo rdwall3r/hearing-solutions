@@ -232,7 +232,7 @@
   background: var(--color-inverse-bg);
   color: var(--color-text);
   padding-block: var(--space-lg);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
 }
 /* The theme toggle sits at the bottom right. On small screens it's beside the
    last row of links: the content column narrows rather than pushing the
