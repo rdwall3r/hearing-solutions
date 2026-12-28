@@ -259,3 +259,9 @@
   flex-wrap: wrap;
   gap: var(--space-2xs) var(--space-md);
 }
+/* Narrower screens have no room to center them beside the theme toggle. */
+@media (min-width: 48em) {
+  .footerNav {
+    justify-content: center;
+  }
+}
