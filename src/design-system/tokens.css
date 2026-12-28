@@ -11,9 +11,9 @@
 
 :root {
   /* ---- Raw palette ------------------------------------------------------
-     A light smoke page, a bright blue with a hint of violet as the main
-     color, sage for services, and ink for text. Spruce, seafoam and ink come
-     from rdwaller.net. */
+     A light smoke page, midnight blue as the main color, sage for
+     services, and ink for text. Spruce, seafoam and ink come from
+     rdwaller.net. */
   --white: #ffffff;
   --vellum-100: #f6eee3; /* rdwaller.net --color-vellum */
   --smoke-100: #f4f5f7;
@@ -21,10 +21,11 @@
   --slate-700: #474d5c;
   --slate-300: #c9cedb; /* decorative lines only, never text */
 
-  --blue-100: #eaedfd;
-  --blue-600: #4a5dcd;
-  --blue-800: #3b4cb8; /* also in Illustrations.tsx and the icons in public/ */
-  --blue-900: #2a3788;
+  --blue-100: #e8ecf6;
+  --blue-600: #35509c;
+  --blue-700: #28448a; /* links: lighter, to stand apart from body text */
+  --blue-800: #1a2c66; /* also in Illustrations.tsx and the icons in public/ */
+  --blue-900: #111d47;
 
   --spruce-100: #e0ebe5;
   --spruce-700: #2f5548;
@@ -41,15 +42,15 @@
   --night-950: #0f1115; /* page; same as --ink-950 */
   --night-990: #080a0e; /* footer */
   --night-900: #20242e; /* cards, tiles and fields */
-  --midnight-700: #3f4fb4;
-  --midnight-800: #29347f;
-  --midnight-900: #272d55; /* tinted panels */
+  --midnight-700: #2e4590;
+  --midnight-800: #1a2a60;
+  --midnight-900: #242d4a; /* tinted panels */
   --paper-200: #eceae4;
   --slate-400: #b9bcc6;
   --slate-500: #858b9c;
   --slate-800: #3b4152; /* decorative lines only */
-  --cornflower-300: #b3c0ff;
-  --cornflower-200: #ced7ff;
+  --cornflower-300: #a9c2ff;
+  --cornflower-200: #c6d6ff;
   --seafoam-300: #8fd6c5;
   --seafoam-200: #b5e6da;
   --spruce-950: #15302a;
@@ -68,7 +69,7 @@
   --color-border: var(--slate-700); /* form controls: 3:1+ */
   --color-rule: var(--slate-300); /* decorative dividers and tile edges */
 
-  --color-link: var(--blue-800);
+  --color-link: var(--blue-700);
   --color-link-hover: var(--spruce-700);
 
   --color-primary: var(--blue-800);

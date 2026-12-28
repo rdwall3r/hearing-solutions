@@ -10,8 +10,8 @@ import styles from './Illustrations.module.css';
 export function HearingAidCaseArt() {
   return (
     <svg className={styles.art} viewBox="0 0 320 210" aria-hidden="true" focusable="false">
-      <path d="M22 120C22 112 28 108 36 108H284C292 108 298 112 298 120V168C298 188 284 200 264 200H56C36 200 22 188 22 168Z" fill="#3b4cb8" />
-      <path d="M22 126V120C22 112 28 108 36 108H284C292 108 298 112 298 120V126Z" fill="#4a5dcd" />
+      <path d="M22 120C22 112 28 108 36 108H284C292 108 298 112 298 120V168C298 188 284 200 264 200H56C36 200 22 188 22 168Z" fill="#1a2c66" />
+      <path d="M22 126V120C22 112 28 108 36 108H284C292 108 298 112 298 120V126Z" fill="#35509c" />
       <path d="M90 22C62 22 46 48 48 78C49 96 56 108 56 108H104C104 92 92 84 94 66C96 50 114 46 112 32C110 24 100 22 90 22Z" fill="#fff" />
       <path d="M94 66C96 50 114 46 112 32C98 42 78 56 80 108H104C104 92 92 84 94 66Z" fill="#b7c3e0" />
       <path d="M110 30C140 14 158 44 152 72L148 108" fill="none" stroke="#8fa0c8" strokeWidth="5" />
@@ -29,7 +29,7 @@ export function RemoteVisitArt() {
     <svg className={styles.art} viewBox="0 0 400 230" aria-hidden="true" focusable="false">
       <path d="M62 12H338C350 12 358 20 358 32V194H42V32C42 20 50 12 62 12Z" fill="#23352f" />
       <rect x="56" y="26" width="288" height="156" rx="4" fill="#8fd6c5" />
-      <path d="M128 182C130 146 158 132 200 132C242 132 270 146 272 182Z" fill="#3b4cb8" />
+      <path d="M128 182C130 146 158 132 200 132C242 132 270 146 272 182Z" fill="#1a2c66" />
       <path d="M184 108H216V138C216 150 184 150 184 138Z" fill="#a8694f" />
       <ellipse cx="200" cy="88" rx="33" ry="40" fill="#c68768" />
       <path d="M165 86C160 48 180 38 202 38C228 38 242 56 235 88C230 70 220 64 204 64C186 64 172 66 165 86Z" fill="#e9e9ee" />
@@ -43,7 +43,7 @@ export function RemoteVisitArt() {
 export function AuracastArt() {
   return (
     <svg className={styles.art} viewBox="0 0 400 200" aria-hidden="true" focusable="false">
-      <rect width="400" height="200" rx="20" fill="#3b4cb8" />
+      <rect width="400" height="200" rx="20" fill="#1a2c66" />
       <g transform="translate(-10 32)">
         <path d="M90 22C62 22 46 48 48 78C49 96 56 108 56 108H104C104 92 92 84 94 66C96 50 114 46 112 32C110 24 100 22 90 22Z" fill="#fff" />
         <path d="M94 66C96 50 114 46 112 32C98 42 78 56 80 108H104C104 92 92 84 94 66Z" fill="#b7c3e0" />
@@ -53,7 +53,7 @@ export function AuracastArt() {
         <path d="M94 66C96 50 114 46 112 32C98 42 78 56 80 108H104C104 92 92 84 94 66Z" fill="#b7c3e0" />
       </g>
       <rect x="153" y="66" width="94" height="62" rx="8" fill="#dfe6f6" />
-      <rect x="160" y="73" width="80" height="48" rx="4" fill="#4a5dcd" />
+      <rect x="160" y="73" width="80" height="48" rx="4" fill="#35509c" />
       <path d="M194 85L212 97L194 109Z" fill="#fff" />
       <path d="M200 128V140M178 142H222" fill="none" stroke="#dfe6f6" strokeWidth="6" strokeLinecap="round" />
       <path d="M140 82C134 91 134 103 140 112M126 72C116 87 116 107 126 122M260 82C266 91 266 103 260 112M274 72C284 87 284 107 274 122" fill="none" stroke="#6cc4b0" strokeWidth="6" strokeLinecap="round" />
@@ -66,15 +66,15 @@ export function HearingLoopArt() {
   return (
     <svg className={styles.art} viewBox="0 0 400 200" aria-hidden="true" focusable="false">
       <rect width="400" height="200" rx="20" fill="#8fd6c5" />
-      <path d="M104 92H296L356 172H44Z" fill="#e0ebe5" stroke="#3b4cb8" strokeWidth="7" strokeLinejoin="round" />
-      <path d="M118 150C118 122 132 112 152 112C172 112 186 122 186 150Z" fill="#3b4cb8" />
+      <path d="M104 92H296L356 172H44Z" fill="#e0ebe5" stroke="#1a2c66" strokeWidth="7" strokeLinejoin="round" />
+      <path d="M118 150C118 122 132 112 152 112C172 112 186 122 186 150Z" fill="#1a2c66" />
       <circle cx="152" cy="82" r="23" fill="#c68768" />
       <path d="M129 80C127 58 140 52 153 52C167 52 177 60 175 79C168 68 160 67 150 67C140 67 134 70 129 80Z" fill="#e9e9ee" />
       <path d="M214 150C214 122 228 112 248 112C268 112 282 122 282 150Z" fill="#2f5548" />
       <circle cx="248" cy="82" r="23" fill="#8a5641" />
       <path d="M225 80C223 58 236 52 249 52C263 52 273 60 271 79C264 68 256 67 246 67C236 67 230 70 225 80Z" fill="#23352f" />
       <path d="M176 76C183 77 183 91 176 94M224 76C217 77 217 91 224 94" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-      <path d="M44 172H20" fill="none" stroke="#3b4cb8" strokeWidth="7" strokeLinecap="round" />
+      <path d="M44 172H20" fill="none" stroke="#1a2c66" strokeWidth="7" strokeLinecap="round" />
       <rect x="10" y="150" width="30" height="34" rx="6" fill="#23352f" />
       <circle cx="25" cy="162" r="4" fill="#6cc4b0" />
     </svg>
