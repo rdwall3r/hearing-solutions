@@ -11,8 +11,9 @@
 
 :root {
   /* ---- Raw palette ------------------------------------------------------
-     A white page, sapphire blue as the main color, sage for services, and
-     ink for text. Sapphire, spruce, seafoam and ink come from rdwaller.net. */
+     A light smoke page, a bright blue with a hint of violet as the main
+     color, sage for services, and ink for text. Spruce, seafoam and ink come
+     from rdwaller.net. */
   --white: #ffffff;
   --vellum-100: #f6eee3; /* rdwaller.net --color-vellum */
   --smoke-100: #f4f5f7;
@@ -20,10 +21,10 @@
   --slate-700: #474d5c;
   --slate-300: #c9cedb; /* decorative lines only, never text */
 
-  --sapphire-100: #e8edfa;
-  --sapphire-600: #2d57cb; /* rdwaller.net --color-sapphire */
-  --sapphire-800: #1b3a8c; /* rdwaller.net --color-ink-blue */
-  --sapphire-900: #132a68;
+  --blue-100: #eaedfd;
+  --blue-600: #4a5dcd;
+  --blue-800: #3b4cb8; /* also in Illustrations.tsx and the icons in public/ */
+  --blue-900: #2a3788;
 
   --spruce-100: #e0ebe5;
   --spruce-700: #2f5548;
@@ -40,15 +41,15 @@
   --night-950: #0f1115; /* page; same as --ink-950 */
   --night-990: #080a0e; /* footer */
   --night-900: #20242e; /* cards, tiles and fields */
-  --midnight-700: #2447a8;
-  --midnight-800: #16296a;
-  --midnight-900: #212c50; /* tinted panels */
+  --midnight-700: #3f4fb4;
+  --midnight-800: #29347f;
+  --midnight-900: #272d55; /* tinted panels */
   --paper-200: #eceae4;
   --slate-400: #b9bcc6;
   --slate-500: #858b9c;
   --slate-800: #3b4152; /* decorative lines only */
-  --cornflower-300: #a9c2ff;
-  --cornflower-200: #c6d6ff;
+  --cornflower-300: #b3c0ff;
+  --cornflower-200: #ced7ff;
   --seafoam-300: #8fd6c5;
   --seafoam-200: #b5e6da;
   --spruce-950: #15302a;
@@ -60,34 +61,34 @@
   /* ---- Semantic color roles (use these in components) ------------------- */
   --color-bg: var(--smoke-100); /* experiment: also tried --vellum-100, --paper-200 */
   --color-surface: var(--white);
-  --color-surface-strong: var(--sapphire-100); /* tinted panels, photo boxes */
+  --color-surface-strong: var(--blue-100); /* tinted panels, photo boxes */
   --color-field-bg: var(--white); /* also outlined tiles and the Menu button */
   --color-text: var(--ink-950);
   --color-text-muted: var(--slate-700);
   --color-border: var(--slate-700); /* form controls: 3:1+ */
   --color-rule: var(--slate-300); /* decorative dividers and tile edges */
 
-  --color-link: var(--sapphire-800);
+  --color-link: var(--blue-800);
   --color-link-hover: var(--spruce-700);
 
-  --color-primary: var(--sapphire-800);
-  --color-primary-hover: var(--sapphire-900);
+  --color-primary: var(--blue-800);
+  --color-primary-hover: var(--blue-900);
   --color-on-primary: var(--white);
-  --color-primary-tint: var(--sapphire-100); /* outline button hover */
+  --color-primary-tint: var(--blue-100); /* outline button hover */
 
   --color-accent: var(--spruce-700);
   --color-accent-hover: var(--spruce-800);
   --color-on-accent: var(--white);
 
-  --color-focus: var(--sapphire-800);
+  --color-focus: var(--blue-800);
   --color-focus-halo: var(--color-bg);
 
   --color-error: var(--red-700);
   --color-error-bg: var(--red-100);
   --color-success: var(--spruce-700);
   --color-success-bg: var(--spruce-100);
-  --color-info: var(--sapphire-800);
-  --color-info-bg: var(--sapphire-100);
+  --color-info: var(--blue-800);
+  --color-info-bg: var(--blue-100);
   --color-warning: var(--honey-700);
   --color-warning-bg: var(--honey-100);
 
@@ -97,24 +98,24 @@
 
   /* Tags (e.g. "OTC hearing aid" on product cards): plain labels */
   --color-tag: var(--ink-950);
-  --color-tag-bg: var(--sapphire-100);
+  --color-tag-bg: var(--blue-100);
 
   /* Hero: the full-width blue bands. The .hero class in site.module.css
      remaps the regular roles to these, so buttons, links and focus rings
      inside a band adapt on their own. White on blue in both themes. */
-  --color-hero-bg: var(--sapphire-800);
-  --color-hero-disc: var(--sapphire-600); /* outline button hover */
+  --color-hero-bg: var(--blue-800);
+  --color-hero-disc: var(--blue-600); /* outline button hover */
   --color-hero-text: var(--white);
   --color-hero-button: var(--white);
-  --color-hero-button-hover: var(--sapphire-100);
-  --color-hero-on-button: var(--sapphire-800);
+  --color-hero-button-hover: var(--blue-100);
+  --color-hero-on-button: var(--blue-800);
 
   /* Logo. The .hero class in site.module.css remaps these on blue bands. */
-  --color-logo-disc: var(--sapphire-800);
+  --color-logo-disc: var(--blue-800);
   --color-logo-ear: var(--white);
   --color-logo-arrow: var(--seafoam-700);
   --color-hero-logo-disc: var(--white);
-  --color-hero-logo-ear: var(--sapphire-800);
+  --color-hero-logo-ear: var(--blue-800);
   --color-hero-logo-arrow: var(--seafoam-400);
 
   /* Inverse: light on near-black, for the footer. Layout remaps the regular
