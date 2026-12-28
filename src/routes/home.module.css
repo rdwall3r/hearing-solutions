@@ -111,15 +111,14 @@
     grid-template-columns: 1fr 1.6fr;
   }
 }
+/* Cropped to 4:5 from the top, so the face always shows. */
 .photo {
-  display: grid;
-  place-items: center;
   width: 100%;
   max-width: 22rem;
   aspect-ratio: 4 / 5;
-  padding: var(--space-sm);
+  object-fit: cover;
+  object-position: top;
   border-radius: var(--radius-lg);
-  background: var(--color-surface-strong);
 }
 .credentials {
   display: grid;

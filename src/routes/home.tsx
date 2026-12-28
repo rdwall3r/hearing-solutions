@@ -6,6 +6,7 @@ import {
   HearingAidCaseArt,
   RemoteVisitArt,
 } from '~/components/Illustrations';
+import ryanPhoto from '~/assets/parkville_brick_cropped.jpg';
 import { Placeholder } from '~/components/Placeholder';
 import { CATEGORIES } from '~/lib/categories';
 import { SERVICES } from '~/lib/services';
@@ -106,10 +107,14 @@ export default function Home() {
         className={`${site.section} ${styles.about}`}
         aria-labelledby="about-heading"
       >
-        {/* TODO(photo): replace this box with a photo of Ryan (4:5). */}
-        <div className={styles.photo}>
-          <Placeholder>photo of Ryan.</Placeholder>
-        </div>
+        <img
+          className={styles.photo}
+          src={ryanPhoto}
+          alt="Ryan Waller, smiling, in front of a brick wall"
+          width={1000}
+          height={1501}
+          loading="lazy"
+        />
         <div>
           <h2 id="about-heading" className={styles.heading}>
             {SITE.owner}
