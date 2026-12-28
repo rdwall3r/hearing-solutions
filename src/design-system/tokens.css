@@ -126,6 +126,7 @@
   --color-inverse-link: var(--paper-200);
   --color-inverse-link-hover: var(--seafoam-400);
   --color-inverse-rule: var(--slate-500);
+  --color-inverse-edge: var(--slate-800); /* line along the top */
   --color-inverse-focus: var(--paper-200);
 
   /* ---- Typography ------------------------------------------------------- */
