@@ -35,11 +35,11 @@ export function Logo({ small = false, className }: LogoProps) {
       <circle className={styles.disc} cx="120" cy="120" r="77" />
       <g
         className={styles.ear}
-        transform="translate(72.9 60) scale(0.76)"
-        strokeWidth={small ? 17 : 13}
+        transform="translate(71.4 58.4) scale(0.76)"
+        strokeWidth={small ? 15 : 11}
       >
-        <path d="M18 62C18 28 38 10 62 10C92 10 108 34 106 64C104 94 84 104 76 124C70 142 58 152 42 148C30 145 25 135 26 124" />
-        <path d="M42 66C42 47 50 37 62 37C76 37 83 49 81 64C78 83 60 86 56 104" />
+        <path d="M52 84C40 82 20 78 17 56C14 28 38 8 66 8C98 8 115 34 111 64C108 94 91 106 83 126C75 148 58 158 42 152C28 147 25 132 31 119C35 111 40 107 35 98" />
+        <path d="M42 54C46 38 56 31 67 32C84 34 90 50 85 68C79 88 63 92 59 112" />
       </g>
     </svg>
   );
