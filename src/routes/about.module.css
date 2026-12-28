@@ -1,8 +1,32 @@
-.credentialsList {
-  list-style-type: disc;
+/* The first thing after the introduction: a tinted panel, so it stands out. */
+.credentials {
+  margin-block: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-strong);
+}
+.credentials h2 {
+  margin-top: 0;
+}
+.credentials dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-md) var(--space-xl);
+  max-width: none;
+  margin-bottom: var(--space-md);
+}
+.credentials dt {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+}
+.credentials dd {
+  margin: var(--space-3xs) 0 0;
 }
 
 .cvLinks {
   display: flex;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-lg);
+  margin-bottom: 0;
 }

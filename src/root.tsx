@@ -80,7 +80,7 @@ function SiteFooter() {
         <br />
         {SITE.tagline}
         <br />
-        {SITE.owner}
+        {SITE.ownerName}
         <br />
         Licensed in Missouri, #{SITE.licenseNumber}
         <br />

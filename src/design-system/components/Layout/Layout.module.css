@@ -26,7 +26,7 @@
 }
 
 .siteName {
-  font-size: clamp(1.7rem, 1.1rem + 0.7vw, 1.5rem);
+  font-size: 1.7rem;
   font-weight: var(--weight-bold);
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -36,6 +36,13 @@
 .siteName:hover {
   color: var(--color-text);
   text-decoration: underline;
+}
+
+/* Smaller on phones, where it shares the row with the Menu button. */
+@media (max-width: 37.49em) {
+  .siteName {
+    font-size: 1.25rem;
+  }
 }
 
 /* ---- Navigation -------------------------------------------------------- */
@@ -123,7 +130,7 @@
   height: 1.2rem;
 }
 
-@media (max-width: 69.99em) {
+@media (max-width: 73.99em) {
   .header[data-menu] .inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
