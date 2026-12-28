@@ -121,17 +121,13 @@ export default function Home() {
           </h2>
           <p className={site.lede}>
             I run a small operation in {SITE.location}. I am committed to
-            trustworthy and effective service. See my{' '}
+            conscientious and effective service. See my{' '}
             <Link to="/about">about page</Link> to learn more.
           </p>
           <dl className={styles.credentials}>
             <div>
               <dt>Licensed in Missouri</dt>
-              <dd>Hearing instrument specialist, #{SITE.licenseNumber}</dd>
-            </div>
-            <div>
-              <dt>Board certified</dt>
-              <dd>Hearing instrument specialist</dd>
+              <dd>Hearing Instrument Specialist, #{SITE.licenseNumber}</dd>
             </div>
           </dl>
         </div>

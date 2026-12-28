@@ -92,11 +92,7 @@ function SiteFooter() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <SiteLayout
-      siteName={SITE.name}
-      nav={NAV}
-      footer={<SiteFooter />}
-    >
+    <SiteLayout siteName={SITE.name} nav={NAV} footer={<SiteFooter />}>
       {children}
     </SiteLayout>
   );

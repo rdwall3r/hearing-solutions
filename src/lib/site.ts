@@ -1,7 +1,7 @@
 /** Site-wide settings. Values marked TODO need real details before launch. */
 export const SITE = {
   name: 'R.D. Waller Hearing Solutions',
-  tagline: 'Straightforward and conscientious service',
+  tagline: 'Effective and conscientious service',
   /** With credentials. The About page explains the letters. */
   owner: 'Ryan Waller, BHS, HIS, CPACC',
   location: 'Greater Kansas City',
