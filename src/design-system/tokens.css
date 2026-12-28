@@ -38,10 +38,10 @@
   /* Dark-mode shades */
   --night-950: #0f1115; /* page; same as --ink-950 */
   --night-990: #080a0e; /* footer */
-  --night-900: #181b22;
+  --night-900: #20242e; /* cards, tiles and fields */
   --midnight-700: #2447a8;
   --midnight-800: #16296a;
-  --midnight-900: #1a2340;
+  --midnight-900: #212c50; /* tinted panels */
   --paper-200: #eceae4;
   --slate-400: #b9bcc6;
   --slate-500: #858b9c;
@@ -210,7 +210,7 @@
     --color-bg: var(--night-950);
     --color-surface: var(--night-900);
     --color-surface-strong: var(--midnight-900);
-    --color-field-bg: var(--night-950);
+    --color-field-bg: var(--night-900);
     --color-text: var(--paper-200);
     --color-text-muted: var(--slate-400);
     --color-border: var(--slate-500);
@@ -257,7 +257,7 @@
   --color-bg: var(--night-950);
   --color-surface: var(--night-900);
   --color-surface-strong: var(--midnight-900);
-  --color-field-bg: var(--night-950);
+  --color-field-bg: var(--night-900);
   --color-text: var(--paper-200);
   --color-text-muted: var(--slate-400);
   --color-border: var(--slate-500);
