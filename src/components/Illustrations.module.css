@@ -3,9 +3,6 @@
 .art {
   width: 100%;
 }
-.disc {
-  fill: var(--color-hero-disc);
-}
 .icon {
   flex: none;
   width: 2.8rem;

@@ -26,9 +26,13 @@
 }
 
 .siteName {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
   font-size: 1.7rem;
   font-weight: var(--weight-bold);
   letter-spacing: -0.01em;
+  text-wrap: balance;
   line-height: 1.2;
   color: var(--color-text);
   text-decoration: none;
@@ -38,10 +42,32 @@
   text-decoration: underline;
 }
 
+/* em, so it scales with the name beside it. */
+.logo {
+  flex: none;
+  width: 1.6em;
+}
+
 /* Smaller on phones, where it shares the row with the Menu button. */
 @media (max-width: 37.49em) {
   .siteName {
     font-size: 1.25rem;
+  }
+}
+/* Small enough for the name to fit on two lines beside the logo. */
+@media (max-width: 29.99em) {
+  .siteName {
+    gap: 0.3em;
+    font-size: 1rem;
+  }
+  .logo {
+    width: 1.8em;
+  }
+}
+/* No room for the logo on very small screens, or when zoomed in a lot. */
+@media (max-width: 22.49em) {
+  .logo {
+    display: none;
   }
 }
 
@@ -133,7 +159,7 @@
   height: 1.2rem;
 }
 
-@media (max-width: 73.99em) {
+@media (max-width: 77.99em) {
   .header[data-menu] .inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

@@ -28,6 +28,7 @@
   --spruce-100: #e0ebe5;
   --spruce-700: #2f5548;
   --spruce-800: #234238;
+  --seafoam-700: #2b8a79; /* logo arrows on light backgrounds */
   --seafoam-400: #6cc4b0; /* rdwaller.net --color-seafoam */
 
   --red-700: #a81f18; /* errors */
@@ -102,11 +103,19 @@
      remaps the regular roles to these, so buttons, links and focus rings
      inside a band adapt on their own. White on blue in both themes. */
   --color-hero-bg: var(--sapphire-800);
-  --color-hero-disc: var(--sapphire-600); /* circle behind the drawing */
+  --color-hero-disc: var(--sapphire-600); /* outline button hover */
   --color-hero-text: var(--white);
   --color-hero-button: var(--white);
   --color-hero-button-hover: var(--sapphire-100);
   --color-hero-on-button: var(--sapphire-800);
+
+  /* Logo. The .hero class in site.module.css remaps these on blue bands. */
+  --color-logo-disc: var(--sapphire-800);
+  --color-logo-ear: var(--white);
+  --color-logo-arrow: var(--seafoam-700);
+  --color-hero-logo-disc: var(--white);
+  --color-hero-logo-ear: var(--sapphire-800);
+  --color-hero-logo-arrow: var(--seafoam-400);
 
   /* Inverse: light on near-black, for the footer. Layout remaps the regular
      roles to these there. */
@@ -248,6 +257,10 @@
     --color-hero-bg: var(--midnight-800);
     --color-hero-disc: var(--midnight-700);
 
+    --color-logo-disc: var(--paper-200);
+    --color-logo-ear: var(--night-950);
+    --color-logo-arrow: var(--seafoam-300);
+
     --color-inverse-bg: var(--night-990);
   }
 }
@@ -294,6 +307,10 @@
 
   --color-hero-bg: var(--midnight-800);
   --color-hero-disc: var(--midnight-700);
+
+  --color-logo-disc: var(--paper-200);
+  --color-logo-ear: var(--night-950);
+  --color-logo-arrow: var(--seafoam-300);
 
   --color-inverse-bg: var(--night-990);
 }

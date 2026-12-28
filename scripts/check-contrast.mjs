@@ -139,6 +139,13 @@ const pairs = [
   ["--color-hero-on-button", "--color-hero-button", TEXT, "hero button"],
   ["--color-hero-on-button", "--color-hero-button-hover", TEXT, "hero button hover"],
   ["--color-hero-button-hover", "--color-hero-disc", TEXT, "hero outline button hover"],
+  // Logo
+  ["--color-logo-disc", "--color-bg", UI, "logo circle"],
+  ["--color-logo-arrow", "--color-bg", UI, "logo arrows"],
+  ["--color-logo-ear", "--color-logo-disc", UI, "logo ear"],
+  ["--color-hero-logo-disc", "--color-hero-bg", UI, "logo circle on blue bands"],
+  ["--color-hero-logo-arrow", "--color-hero-bg", UI, "logo arrows on blue bands"],
+  ["--color-hero-logo-ear", "--color-hero-logo-disc", UI, "logo ear on blue bands"],
   // Dark footer (Layout remaps the roles to these)
   ["--color-inverse-text", "--color-inverse-bg", TEXT, "footer text"],
   ["--color-inverse-text-muted", "--color-inverse-bg", TEXT, "secondary footer text"],

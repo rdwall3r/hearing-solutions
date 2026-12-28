@@ -52,6 +52,9 @@
   --color-primary-tint: var(--color-hero-disc); /* outline button hover */
   --color-focus: var(--color-hero-text);
   --color-focus-halo: var(--color-hero-bg);
+  --color-logo-disc: var(--color-hero-logo-disc);
+  --color-logo-ear: var(--color-hero-logo-ear);
+  --color-logo-arrow: var(--color-hero-logo-arrow);
 
   background: var(--color-hero-bg);
   color: var(--color-text);

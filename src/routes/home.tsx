@@ -1,8 +1,7 @@
 import type { Route } from './+types/home';
-import { Link, Subheading } from '~/design-system';
+import { Link, Logo, Subheading } from '~/design-system';
 import {
   CategoryIcon,
-  HearingAidArt,
   HearingAidCaseArt,
   RemoteVisitArt,
 } from '~/components/Illustrations';
@@ -41,7 +40,7 @@ export default function Home() {
             </div>
           </div>
           <div className={styles.heroArt}>
-            <HearingAidArt />
+            <Logo />
           </div>
         </div>
       </section>

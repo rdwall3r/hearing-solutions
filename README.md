@@ -150,14 +150,14 @@ The target is WCAG 2.2 AA. Built in:
 Before launch, test manually: keyboard only, a screen reader (VoiceOver), 200%
 and 400% zoom, and a 320px-wide window.
 
-## Credits
+## Logo and icons
 
-- **Favicon**: the ear icon is "ear-listen" from
-  [Font Awesome Free](https://fontawesome.com) 7.3.1 by Fonticons, Inc.,
-  used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
-  placed on a rounded tile and recolored. `public/favicon.svg` is the source;
-  `favicon.ico` (16, 32, 48px) and `apple-touch-icon.png` (180px) are
-  rendered from it using the light-mode colors.
+- The logo is `src/design-system/components/Logo/Logo.tsx`: an original drawing
+  of an ear in a circle with four arrows. Its colors are tokens.
+- `public/favicon.svg` is the logo without the arrows, which are too small to
+  see in a browser tab. `favicon.ico` (16, 32, 48px) is rendered from it.
+- `apple-touch-icon.png` (180px) is the full logo on a blue tile.
+- If the logo changes, update all of these.
 
 ## Known limitations
 

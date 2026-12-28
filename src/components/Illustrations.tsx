@@ -6,39 +6,6 @@ import styles from './Illustrations.module.css';
  * beside each one says the same thing), so they're hidden from screen readers.
  */
 
-/** A behind-the-ear hearing aid. Use it once per page: it has fixed ids. */
-export function HearingAidArt() {
-  return (
-    <svg className={styles.art} viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-      <defs>
-      <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#c3cde4" /></linearGradient>
-      <clipPath id="bodyClip"><path d="M286 96C196 78 116 150 102 268C90 376 126 484 200 522C250 546 296 516 290 464C284 412 242 366 244 298C246 238 284 204 316 174C342 148 328 106 286 96Z" /></clipPath>
-      </defs>
-      <circle cx="310" cy="304" r="264" className={styles.disc} />
-      <path d="M322 134C400 66 492 124 500 238C505 306 474 352 446 392" transform="translate(18 26)" fill="none" stroke="#1b3a8c" strokeOpacity=".45" strokeWidth="13" strokeLinecap="round" />
-      <path d="M286 96C196 78 116 150 102 268C90 376 126 484 200 522C250 546 296 516 290 464C284 412 242 366 244 298C246 238 284 204 316 174C342 148 328 106 286 96Z" transform="translate(26 30)" fill="#1b3a8c" fillOpacity=".45" />
-      <path d="M318 136C398 66 492 124 500 238C505 306 474 352 446 392" fill="none" stroke="#dfe6f6" strokeWidth="12" strokeLinecap="round" />
-      <path d="M322 131C400 66 486 124 495 236" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-      <path d="M286 96C196 78 116 150 102 268C90 376 126 484 200 522C250 546 296 516 290 464C284 412 242 366 244 298C246 238 284 204 316 174C342 148 328 106 286 96Z" fill="url(#shell)" />
-      <g clipPath="url(#bodyClip)">
-      <path d="M330 120C230 150 196 220 194 300C192 400 262 450 236 560L360 560L360 120Z" fill="#8fa0c8" fillOpacity=".5" />
-      <path d="M90 398C150 424 230 424 310 396" fill="none" stroke="#7485b0" strokeWidth="3" />
-      </g>
-      <path d="M124 268C134 178 192 116 268 114" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
-      <rect x="136" y="250" width="30" height="92" rx="15" transform="rotate(5 151 296)" fill="#5e70a0" />
-      <rect x="139" y="252" width="22" height="84" rx="11" transform="rotate(5 151 296)" fill="#e9eef9" />
-      <path d="M206 146L226 136M244 129L266 125" stroke="#5e70a0" strokeWidth="7" strokeLinecap="round" />
-      <circle cx="196" cy="470" r="8" fill="#6cc4b0" />
-      <g transform="translate(440 400) rotate(35)">
-      <rect x="-17" y="-24" width="34" height="58" rx="14" fill="#c3cde4" />
-      <rect x="-17" y="-24" width="13" height="58" rx="6" fill="#fff" />
-      <path d="M-40 66C-40 28 40 28 40 66C40 78 24 80 0 80C-24 80 -40 78 -40 66Z" fill="#6cc4b0" />
-      <path d="M-31 58C-28 44 -12 39 2 39" fill="none" stroke="#c9efe6" strokeWidth="6" strokeLinecap="round" />
-      </g>
-      </svg>
-  );
-}
-
 /** A pair of hearing aids in a charging case. */
 export function HearingAidCaseArt() {
   return (

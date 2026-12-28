@@ -3,6 +3,7 @@ import { clsx } from 'clsx';
 import { NavLink, useLocation } from 'react-router';
 import { Button } from '../Button/Button';
 import { Link } from '../Link/Link';
+import { Logo } from '../Logo/Logo';
 import { SkipLink } from '../SkipLink/SkipLink';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import styles from './Layout.module.css';
@@ -50,7 +51,8 @@ export function Layout({
       >
         <div className={styles.inner}>
           <Link to="/" className={styles.siteName}>
-            {siteName}
+            <Logo small className={styles.logo} />
+            <span>{siteName}</span>
           </Link>
           {/* Wraps the button and nav so the open dropdown can be positioned
               against the button. */}

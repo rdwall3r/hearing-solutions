@@ -23,8 +23,8 @@ import { SITE } from '~/lib/site';
 import site from '~/styles/site.module.css';
 
 export const links: Route.LinksFunction = () => [
-  // Favicons: browsers that support SVG use favicon.svg, which switches
-  // between light and dark versions; others fall back to favicon.ico.
+  // Favicons: browsers that support SVG use favicon.svg; others fall back to
+  // favicon.ico.
   // sizes="32x32" stops Chrome from choosing the .ico over the SVG.
   { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
   { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
