@@ -82,8 +82,6 @@ function SiteFooter() {
         <br />
         {SITE.ownerName}
         <br />
-        Licensed in Missouri, #{SITE.licenseNumber}
-        <br />
         {SITE.location}
       </p>
       <nav aria-label="Footer">
