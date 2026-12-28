@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { clsx } from 'clsx';
 import { NavLink, useLocation } from 'react-router';
 import { Button } from '../Button/Button';
 import { Link } from '../Link/Link';
@@ -9,12 +10,12 @@ import styles from './Layout.module.css';
 export interface NavItem {
   to: string;
   label: string;
+  /** Show as a filled button: the site's main action. Use for one item. */
+  action?: boolean;
 }
 
 export interface LayoutProps {
   siteName: string;
-  /** Short line under the site name, e.g. who runs it and where. */
-  byline?: React.ReactNode;
   nav: NavItem[];
   footer?: React.ReactNode;
   children: React.ReactNode;
@@ -34,7 +35,6 @@ export interface LayoutProps {
  */
 export function Layout({
   siteName,
-  byline,
   nav,
   footer,
   children,
@@ -49,12 +49,9 @@ export function Layout({
         data-menu={menu.state}
       >
         <div className={styles.inner}>
-          <div className={styles.brand}>
-            <Link to="/" className={styles.siteName}>
-              {siteName}
-            </Link>
-            {byline && <p className={styles.byline}>{byline}</p>}
-          </div>
+          <Link to="/" className={styles.siteName}>
+            {siteName}
+          </Link>
           {/* Wraps the button and nav so the open dropdown can be positioned
               against the button. */}
           <div className={styles.menu}>
@@ -64,13 +61,12 @@ export function Layout({
                 variant="secondary"
                 size="small"
                 className={styles.menuButton}
-                aria-label="Menu"
-                title="Menu"
                 aria-expanded={menu.state === 'open'}
                 aria-controls={menu.navId}
                 onClick={menu.toggle}
               >
                 <MenuIcon open={menu.state === 'open'} />
+                Menu
               </Button>
             )}
             <nav id={menu.navId} aria-label="Main" className={styles.nav}>
@@ -80,7 +76,10 @@ export function Layout({
                     {/* NavLink sets aria-current="page" on the active link. */}
                     <NavLink
                       to={item.to}
-                      className={styles.navLink}
+                      className={clsx(
+                        styles.navLink,
+                        item.action && styles.navAction,
+                      )}
                       // A hidden semibold copy of the label reserves the
                       // width, so weight changes don't shift the nav.
                       data-label={item.label}
@@ -153,8 +152,8 @@ function useMenuDisclosure() {
   };
 }
 
-/** Three bars, or an X when the menu is open. Decorative: the button's
-    aria-label names it "Menu", and aria-expanded says whether it's open. */
+/** Three bars, or an X when the menu is open. Decorative: the button's text
+    names it, and aria-expanded says whether it's open. */
 function MenuIcon({ open }: { open: boolean }) {
   return (
     <svg

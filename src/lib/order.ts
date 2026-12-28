@@ -19,6 +19,8 @@ export type ContactMethod = (typeof CONTACT_METHODS)[number]["value"];
 
 /** Product select value for "I'm asking about a local service". */
 export const LOCAL_SERVICE_VALUE = "local-service";
+/** Product select value for "I'm asking about a remote service". */
+export const REMOTE_SERVICE_VALUE = "remote-service";
 
 export interface OrderInput {
   name: string;

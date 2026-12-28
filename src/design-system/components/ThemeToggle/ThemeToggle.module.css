@@ -1,13 +1,11 @@
-/* Round icon button. 1.8rem is 36px at base size: smaller than other
-   buttons since it's less important, but well above the 24px minimum
-   target size (WCAG 2.5.8). */
+/* Round icon button, 44px at base size. */
 .toggle {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 2.2rem;
+  height: 2.2rem;
   padding: 0;
   border: var(--border-width) solid currentColor;
   border-radius: 50%;
@@ -24,8 +22,8 @@
 }
 
 .icon {
-  width: 1rem;
-  height: 1rem;
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 @media (forced-colors: active) {

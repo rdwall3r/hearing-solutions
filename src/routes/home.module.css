@@ -1,0 +1,136 @@
+/* Home page only. Shared page layout is in styles/site.module.css. */
+
+.heading {
+  margin-top: 0;
+  font-size: var(--text-h2-large);
+}
+
+/* ---- Hero --------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: center;
+  gap: 0 var(--space-xl);
+  padding-block: 0;
+}
+.heroText {
+  padding-block: var(--space-band);
+}
+.heroArt {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+/* ---- Shop by mail ------------------------------------------------------- */
+.shopHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+.allProducts {
+  padding-block: var(--space-2xs);
+  font-weight: var(--weight-semibold);
+}
+
+/* One large tile and four small ones. On phones they stack, and the small
+   tiles become rows with the icon beside the name. */
+.categories {
+  display: grid;
+  gap: var(--space-sm);
+}
+.tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 100%;
+  min-height: 4.4rem;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-width) solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+}
+.tile:hover {
+  border-color: var(--color-link);
+  color: var(--color-text);
+  text-decoration: underline;
+}
+.featured .tile {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-block: var(--space-md);
+  border-color: var(--color-surface-strong);
+  background: var(--color-surface-strong);
+}
+.featured .tile:hover {
+  border-color: var(--color-link);
+}
+.featuredArt {
+  align-self: center;
+  width: 100%;
+  max-width: 21rem;
+}
+@media (min-width: 48em) {
+  .categories {
+    grid-template-columns: 1.6fr 1fr 1fr;
+  }
+  .featured {
+    grid-row: span 2;
+  }
+  .categories > li:not(.featured) .tile {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 9rem;
+    padding-block: var(--space-md);
+  }
+}
+
+/* ---- Remote ------------------------------------------------------------- */
+.remoteArt {
+  max-width: 24rem;
+  margin-top: var(--space-lg);
+}
+
+/* ---- About -------------------------------------------------------------- */
+.about {
+  display: grid;
+  gap: var(--space-lg) var(--space-2xl);
+  align-items: center;
+}
+@media (min-width: 48em) {
+  .about {
+    grid-template-columns: 1fr 1.6fr;
+  }
+}
+.photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 22rem;
+  aspect-ratio: 4 / 5;
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-strong);
+}
+.credentials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-sm) var(--space-lg);
+  margin: var(--space-md) 0 0;
+}
+.credentials dt {
+  font-weight: var(--weight-bold);
+}
+.credentials dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}

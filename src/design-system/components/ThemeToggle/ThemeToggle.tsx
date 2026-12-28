@@ -28,7 +28,7 @@ export interface ThemeToggleProps {
  * Switches between light and dark mode. Until it's used, the site follows
  * the device setting; after that, the choice is saved in this browser.
  *
- * A small round icon button, as on rdwaller.net: a moon in light mode, a sun
+ * A round icon button, as on rdwaller.net: a moon in light mode, a sun
  * in dark mode. Its accessible name says what it will do ("Switch to dark
  * mode"), and the same text shows as a tooltip on hover.
  *

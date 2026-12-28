@@ -14,6 +14,7 @@ import {
   LIMITS,
   LOCAL_SERVICE_VALUE,
   ORDER_FIELDS,
+  REMOTE_SERVICE_VALUE,
   readOrder,
   validateOrder,
   type OrderErrors,
@@ -59,6 +60,7 @@ export function OrderForm({ products }: { products: SelectOption[] }) {
   const productOptions: SelectOption[] = [
     ...products,
     { value: LOCAL_SERVICE_VALUE, label: "A local service (by appointment)" },
+    { value: REMOTE_SERVICE_VALUE, label: "A remote service (by appointment)" },
   ];
 
   useEffect(() => {
@@ -217,7 +219,7 @@ export function OrderForm({ products }: { products: SelectOption[] }) {
         name="product"
         label="Product or service"
         optional
-        emptyOption="Nothing specific / general question"
+        emptyOption="General question"
         options={productOptions}
         value={product}
         onChange={(e) => setProduct(e.target.value)}

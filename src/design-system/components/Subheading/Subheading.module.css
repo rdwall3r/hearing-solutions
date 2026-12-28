@@ -1,26 +1,16 @@
-/* Small, bold, uppercase line that labels the heading above it.
-   Colors are set by the `color` prop (see below); each is checked by
-   check-contrast.mjs at 4.5:1+ on the page, cards and the green services
-   panel in both themes. */
+/* A larger line of plain text under a heading. Colors are set by the `color`
+   prop (see below) and checked by check-contrast.mjs. */
 .subheading {
   display: block;
-  /* Tight above: pulls up toward the heading it follows (the heading keeps
-     its own 0.75rem bottom margin, so this leaves ~0.25rem). More room below
-     before the body text. */
-  margin: calc(var(--space-3xs) - var(--space-xs)) 0 var(--space-sm);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.08em;
-  line-height: var(--leading-tight);
-  text-transform: uppercase;
+  margin: 0 0 var(--space-sm);
+  font-size: 1.125rem;
 }
 
-/* color="text" (default): ink black, newsprint in dark mode */
+/* color="text" (default): the normal text color */
 .text {
   color: var(--color-text);
 }
-/* color="service": sage green, for local, in-person services */
+/* color="service": green, for services */
 .service {
   color: var(--color-service);
 }

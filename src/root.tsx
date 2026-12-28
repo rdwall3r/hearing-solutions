@@ -44,9 +44,9 @@ export const links: Route.LinksFunction = () => [
 
 const NAV: NavItem[] = [
   { to: '/products', label: 'Products' },
-  { to: '/services', label: 'Local services' },
+  { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
-  { to: '/order', label: 'Order or ask' },
+  { to: '/order', label: 'Order or ask', action: true },
 ];
 
 /** The HTML document. Shared by every page, including error pages. */
@@ -76,6 +76,10 @@ function SiteFooter() {
   return (
     <div className={site.footerGrid}>
       <p className={site.footerInfo}>
+        <strong>{SITE.name}</strong>
+        <br />
+        {SITE.tagline}
+        <br />
         {SITE.owner}
         <br />
         Licensed in Missouri, #{SITE.licenseNumber}
@@ -103,7 +107,6 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <SiteLayout
       siteName={SITE.name}
-      byline={SITE.tagline}
       nav={NAV}
       footer={<SiteFooter />}
     >

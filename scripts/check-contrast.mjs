@@ -92,7 +92,6 @@ const pairs = [
   ["--color-link", "--color-surface", TEXT, "links on cards"],
   ["--color-link-hover", "--color-bg", TEXT, "hovered links"],
   ["--color-link-hover", "--color-surface", TEXT, "hovered links on cards"],
-  ["--color-link", "--color-surface-strong", TEXT, "links on strong surface"],
   ["--color-on-primary", "--color-primary", TEXT, "primary button"],
   ["--color-on-primary", "--color-primary-hover", TEXT, "primary button hover"],
   ["--color-on-accent", "--color-accent", TEXT, "accent button"],
@@ -126,23 +125,25 @@ const pairs = [
   ["--color-text", "--color-service-bg", TEXT, "services body text"],
   ["--color-link", "--color-service-bg", TEXT, "links on services panels"],
   ["--color-tag", "--color-tag-bg", TEXT, "product card tags"],
-  ["--color-edge", "--color-bg", UI, "container edges vs page"],
-  ["--color-shop", "--color-bg", UI, "shop card bar vs page"],
   ["--color-service", "--color-bg", UI, "services bar vs page"],
-  ["--color-edge", "--color-surface", UI, "container edges vs card fill"],
-  ["--color-edge", "--color-service-bg", UI, "container edges vs services panel"],
-  // Walnut header & footer (Layout remaps the roles to these)
-  ["--color-inverse-text", "--color-inverse-bg", TEXT, "header/footer text"],
-  ["--color-inverse-text-muted", "--color-inverse-bg", TEXT, "byline, footer placeholder"],
-  ["--color-inverse-link", "--color-inverse-bg", TEXT, "header/footer links"],
-  ["--color-inverse-link-hover", "--color-inverse-bg", TEXT, "hovered header/footer links"],
-  ["--color-inverse-text", "--color-inverse-bg-hover", TEXT, "Menu button hover"],
-  ["--color-inverse-text", "--color-inverse-bg", UI, "Menu button edge"],
-  ["--color-inverse-focus", "--color-inverse-bg", UI, "focus ring in header/footer"],
-  ["--color-inverse-focus", "--color-inverse-bg-hover", UI, "focus ring on hovered Menu button"],
-  // Either the panel's fill or its edge must stand out from the page
-  // (light: the walnut fill does; dark: midnight is too close, the edge does).
-  ["--color-inverse-bg|--color-inverse-rule", "--color-bg", UI, "dropdown panel vs page"],
+  ["--color-inverse-text", "--color-inverse-bg-hover", UI, "theme toggle icon, hovered"],
+  ["--color-link", "--color-surface-strong", TEXT, "links on tinted panels"],
+  ["--color-text-muted", "--color-surface-strong", TEXT, "secondary text on tinted panels"],
+  ["--color-text-muted", "--color-service-bg", TEXT, "secondary text on services panels"],
+  ["--color-focus", "--color-surface-strong", UI, "focus ring on tinted panels"],
+  ["--color-focus", "--color-service-bg", UI, "focus ring on services panels"],
+  // Blue bands (.hero in site.module.css remaps the roles to these)
+  ["--color-hero-text", "--color-hero-bg", TEXT, "hero text, links, focus ring"],
+  ["--color-hero-button", "--color-hero-bg", UI, "hero button edge"],
+  ["--color-hero-on-button", "--color-hero-button", TEXT, "hero button"],
+  ["--color-hero-on-button", "--color-hero-button-hover", TEXT, "hero button hover"],
+  ["--color-hero-button-hover", "--color-hero-disc", TEXT, "hero outline button hover"],
+  // Dark footer (Layout remaps the roles to these)
+  ["--color-inverse-text", "--color-inverse-bg", TEXT, "footer text"],
+  ["--color-inverse-text-muted", "--color-inverse-bg", TEXT, "secondary footer text"],
+  ["--color-inverse-link", "--color-inverse-bg", TEXT, "footer links"],
+  ["--color-inverse-link-hover", "--color-inverse-bg", TEXT, "hovered footer links"],
+  ["--color-inverse-focus", "--color-inverse-bg", UI, "focus ring in footer"],
 ];
 
 let failures = 0;

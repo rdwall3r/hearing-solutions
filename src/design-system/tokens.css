@@ -11,135 +11,111 @@
 
 :root {
   /* ---- Raw palette ------------------------------------------------------
-     Loosely follows rdwaller.net: vellum paper, ink-black text, sapphire
-     links, spruce hovers, a walnut frame, with clay and maroon as warm
-     accents. Some shades are darkened from the originals to meet contrast. */
-  --vellum-50: #fbf7f0;
-  --vellum-100: #f6eee3; /* rdwaller.net --color-vellum */
-  --khaki-200: #e3e0cc; /* rdwaller.net --color-khaki */
-  --taupe-500: #9c8a6e; /* only for decorative lines, never text */
-
-  --walnut-900: #31241a; /* rdwaller.net --color-walnut */
-  --walnut-700: #4a3a2c;
-  --walnut-600: #5a4a3c;
-
+     A white page, sapphire blue as the main color, sage for services, and
+     ink for text. Sapphire, spruce, seafoam and ink come from rdwaller.net. */
+  --white: #ffffff;
   --ink-950: #0f1115; /* rdwaller.net --color-ink-black */
+  --slate-700: #474d5c;
+  --slate-300: #c9cedb; /* decorative lines only, never text */
 
-  --sapphire-100: #e4e9f6;
+  --sapphire-100: #e8edfa;
   --sapphire-600: #2d57cb; /* rdwaller.net --color-sapphire */
   --sapphire-800: #1b3a8c; /* rdwaller.net --color-ink-blue */
+  --sapphire-900: #132a68;
 
-  --spruce-100: #e3ebe2;
-  --spruce-700: #3f685b; /* rdwaller.net --color-spruce */
+  --spruce-100: #e0ebe5;
+  --spruce-700: #2f5548;
+  --spruce-800: #234238;
   --seafoam-400: #6cc4b0; /* rdwaller.net --color-seafoam */
 
-  --clay-600: #8e5644; /* rdwaller.net --color-clay, darkened for text on it */
-  --clay-700: #74422f;
-
-  --maroon-100: #f6e1d8;
-  --maroon-800: #800000; /* rdwaller.net --color-maroon */
-  --maroon-900: #5c0000;
-
-  --red-700: #b3261e; /* errors: a truer red, so they don't read as buttons */
-
+  --red-700: #a81f18; /* errors */
+  --red-100: #fdebe8;
   --honey-100: #f8ebc9;
   --honey-700: #6e5310;
 
-  /* Neutral grays: for labels that must not look clickable */
-  --gray-200: #e6e6e6;
-  --gray-300: #cfcfcf;
-  --gray-500: #6e6e6e; /* container edges in dark mode */
-  --gray-600: #5c5c5c; /* charcoal */
-  --gray-700: #474747;
-  --gray-800: #303030;
-
-  /* Dark-mode shades (rdwaller.net's dark theme, plus tints built from it) */
+  /* Dark-mode shades */
   --night-950: #0f1115; /* page; same as --ink-950 */
+  --night-990: #080a0e; /* footer */
   --night-900: #181b22;
-  --night-800: #252932;
-  --midnight-900: #121a2e; /* rdwaller.net --color-midnight */
-  --midnight-800: #1f2a45;
-  --slate-500: #6b7184; /* decorative lines & panel edges on dark */
-  --stone-500: #85817a;
-  --stone-400: #a39f94;
-  --newsprint-300: #c8c4b8; /* rdwaller.net --color-newsprint */
-  --cornflower-300: #8fb0ff; /* rdwaller.net --color-cornflower */
-  --cornflower-200: #b3c9ff;
-  --apricot-300: #e0a48f; /* rdwaller.net --color-apricot */
-  --apricot-200: #ecbfae;
-  --coral-300: #ff9f8f;
+  --midnight-700: #2447a8;
+  --midnight-800: #16296a;
+  --midnight-900: #1a2340;
+  --paper-200: #eceae4;
+  --slate-400: #b9bcc6;
+  --slate-500: #858b9c;
+  --slate-800: #3b4152; /* decorative lines only */
+  --cornflower-300: #a9c2ff;
+  --cornflower-200: #c6d6ff;
+  --seafoam-300: #8fd6c5;
+  --seafoam-200: #b5e6da;
+  --spruce-950: #15302a;
+  --coral-300: #ffab9d;
+  --maroon-950: #3a1a17;
   --gold-300: #e8c66a;
-  --maroon-950: #2c1515;
-  --rose-300: #e8a0ab; /* buttons in dark mode: maroon's light counterpart */
-  --rose-200: #f2c2ca;
-  --rose-950: #3a1a20;
-  --spruce-950: #10261f;
-  --sapphire-950: #16213d;
   --honey-950: #2b2410;
 
   /* ---- Semantic color roles (use these in components) ------------------- */
-  --color-bg: var(--vellum-100);
-  --color-surface: var(--vellum-50);
-  --color-surface-strong: var(--khaki-200);
-  --color-field-bg: var(--vellum-50);
+  --color-bg: var(--white);
+  --color-surface: var(--white);
+  --color-surface-strong: var(--sapphire-100); /* tinted panels, photo boxes */
+  --color-field-bg: var(--white);
   --color-text: var(--ink-950);
-  --color-text-muted: var(--walnut-600);
-  --color-border: var(--walnut-600); /* form control & card edges: 3:1+ */
-  --color-rule: var(--taupe-500); /* decorative dividers */
+  --color-text-muted: var(--slate-700);
+  --color-border: var(--slate-700); /* form controls: 3:1+ */
+  --color-rule: var(--slate-300); /* decorative dividers and tile edges */
 
-  --color-link: var(--sapphire-600);
+  --color-link: var(--sapphire-800);
   --color-link-hover: var(--spruce-700);
 
-  /* Buttons: rdwaller.net's maroon */
-  --color-primary: var(--maroon-800);
-  --color-primary-hover: var(--maroon-900);
-  --color-on-primary: var(--vellum-50);
-  --color-primary-tint: var(--maroon-100); /* outline button hover */
+  --color-primary: var(--sapphire-800);
+  --color-primary-hover: var(--sapphire-900);
+  --color-on-primary: var(--white);
+  --color-primary-tint: var(--sapphire-100); /* outline button hover */
 
-  --color-accent: var(--clay-600);
-  --color-accent-hover: var(--clay-700);
-  --color-on-accent: var(--vellum-50);
+  --color-accent: var(--spruce-700);
+  --color-accent-hover: var(--spruce-800);
+  --color-on-accent: var(--white);
 
   --color-focus: var(--sapphire-800);
-  --color-focus-halo: var(--vellum-50);
+  --color-focus-halo: var(--white);
 
   --color-error: var(--red-700);
-  --color-error-bg: var(--maroon-100);
+  --color-error-bg: var(--red-100);
   --color-success: var(--spruce-700);
   --color-success-bg: var(--spruce-100);
-  --color-info: var(--sapphire-600);
+  --color-info: var(--sapphire-800);
   --color-info-bg: var(--sapphire-100);
   --color-warning: var(--honey-700);
   --color-warning-bg: var(--honey-100);
 
-  /* Local services get their own tint so they read as separate from shop */
+  /* Services get their own tint so they read as separate from the shop */
   --color-service: var(--spruce-700);
   --color-service-bg: var(--spruce-100);
 
-  /* Mail-order shop: the matching left bar on the "Shop by mail" card */
-  --color-shop: var(--walnut-900);
+  /* Tags (e.g. "OTC hearing aid" on product cards): plain labels */
+  --color-tag: var(--ink-950);
+  --color-tag-bg: var(--sapphire-100);
 
-  /* Tags (e.g. "OTC hearing aid" on product cards): plain gray labels, so
-     they aren't mistaken for buttons or links */
-  --color-tag: var(--gray-700);
-  --color-tag-bg: var(--gray-200);
+  /* Hero: the full-width blue bands. The .hero class in site.module.css
+     remaps the regular roles to these, so buttons, links and focus rings
+     inside a band adapt on their own. White on blue in both themes. */
+  --color-hero-bg: var(--sapphire-800);
+  --color-hero-disc: var(--sapphire-600); /* circle behind the drawing */
+  --color-hero-text: var(--white);
+  --color-hero-button: var(--white);
+  --color-hero-button-hover: var(--sapphire-100);
+  --color-hero-on-button: var(--sapphire-800);
 
-  /* Container edges (cards, panels): a thin, soft gray that reads more like
-     a shadow than an outline. Decorative only; never for form fields, which
-     need --color-border at 3:1. */
-  --color-edge: var(--gray-600);
-
-  /* Inverse: light-on-walnut, for the header and footer. Layout remaps the
-     regular roles to these inside those regions, so components need no
-     dark variants of their own. Echoes rdwaller.net's dark-mode colors. */
-  --color-inverse-bg: var(--walnut-900);
-  --color-inverse-bg-hover: var(--walnut-700);
-  --color-inverse-text: var(--vellum-100);
-  --color-inverse-text-muted: var(--newsprint-300);
-  --color-inverse-link: var(--vellum-100); /* same as the site name */
+  /* Inverse: light on near-black, for the footer. Layout remaps the regular
+     roles to these there. */
+  --color-inverse-bg: var(--ink-950);
+  --color-inverse-bg-hover: var(--slate-800);
+  --color-inverse-text: var(--paper-200);
+  --color-inverse-text-muted: var(--slate-400);
+  --color-inverse-link: var(--paper-200);
   --color-inverse-link-hover: var(--seafoam-400);
-  --color-inverse-rule: var(--taupe-500); /* decorative lines & panel edges */
-  --color-inverse-focus: var(--vellum-100);
+  --color-inverse-rule: var(--slate-500);
+  --color-inverse-focus: var(--paper-200);
 
   /* ---- Typography ------------------------------------------------------- */
   /* Atkinson Hyperlegible Next, as on rdwaller.net: a variable font, so the
@@ -147,9 +123,8 @@
   --font-body:
     'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui,
     -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  /* Headings and the site name, as on rdwaller.net. Georgia is a system
-     font, so nothing extra is downloaded. */
-  --font-heading: Georgia, 'Times New Roman', Times, serif;
+  /* Headings use the same typeface, set larger and tighter (base.css). */
+  --font-heading: var(--font-body);
 
   /* Type scale, as on rdwaller.net: each step is 1.25x the one below.
      Base is 20px on small screens and ~21.6px from 800px (html font-size
@@ -163,12 +138,16 @@
   --text-xl: 1.5625rem;
   --text-2xl: 1.953rem;
   --text-3xl: 2.441rem;
+  /* Page headings grow with the window. The rem part keeps them responsive
+     to the visitor's own font-size setting. */
+  --text-h1: clamp(2.05rem, 1.35rem + 2.4vw, 3.15rem);
+  --text-h2: clamp(1.5rem, 1.15rem + 1.2vw, 1.9rem);
+  --text-h2-large: clamp(1.7rem, 1.25rem + 1.6vw, 2.3rem);
 
   --leading-tight: 1.33; /* headings, nav, site name */
   --leading-normal: 1.55; /* body text */
 
-  /* Weights. Hyperlegible Next has them all; Georgia (headings) only has
-     regular and bold, so 500 shows as regular and 600 as bold there. */
+  /* Weights: all real, since Hyperlegible Next is a variable font. */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600; /* emphasis: labels, buttons, <strong> */
@@ -184,13 +163,14 @@
   --space-lg: 2rem;
   --space-xl: 3rem;
   --space-2xl: 4.5rem;
+  --space-band: clamp(2.5rem, 6vw, 4.5rem); /* top and bottom of page bands */
 
   /* ---- Shape ------------------------------------------------------------ */
   --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 14px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 999px; /* buttons */
   --border-width: 2px;
-  --edge-width: 2px; /* container edges: cards, panels (see --color-edge) */
 
   /* ---- Focus: strong, two-tone so it shows on light AND dark fills ------ */
   --focus-width: 3px;
@@ -200,8 +180,8 @@
     var(--color-focus-halo);
 
   /* ---- Layout ----------------------------------------------------------- */
-  --page-max: 72rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
+  --page-max: 62rem;
+  --gutter: clamp(1rem, 4vw, 2.2rem);
 
   /* ---- Motion (base.css zeroes these under prefers-reduced-motion) ------ */
   --duration-fast: 120ms;
@@ -226,23 +206,23 @@
     color-scheme: dark;
     --color-bg: var(--night-950);
     --color-surface: var(--night-900);
-    --color-surface-strong: var(--night-800);
-    --color-field-bg: var(--night-900);
-    --color-text: var(--newsprint-300);
-    --color-text-muted: var(--stone-400);
-    --color-border: var(--stone-500);
-    --color-rule: var(--slate-500);
+    --color-surface-strong: var(--midnight-900);
+    --color-field-bg: var(--night-950);
+    --color-text: var(--paper-200);
+    --color-text-muted: var(--slate-400);
+    --color-border: var(--slate-500);
+    --color-rule: var(--slate-800);
 
     --color-link: var(--cornflower-300);
-    --color-link-hover: var(--seafoam-400);
+    --color-link-hover: var(--seafoam-300);
 
-    --color-primary: var(--rose-300);
-    --color-primary-hover: var(--rose-200);
+    --color-primary: var(--cornflower-300);
+    --color-primary-hover: var(--cornflower-200);
     --color-on-primary: var(--night-950);
-    --color-primary-tint: var(--rose-950);
+    --color-primary-tint: var(--midnight-900);
 
-    --color-accent: var(--apricot-300);
-    --color-accent-hover: var(--apricot-200);
+    --color-accent: var(--seafoam-300);
+    --color-accent-hover: var(--seafoam-200);
     --color-on-accent: var(--night-950);
 
     --color-focus: var(--cornflower-200);
@@ -250,30 +230,22 @@
 
     --color-error: var(--coral-300);
     --color-error-bg: var(--maroon-950);
-    --color-success: var(--seafoam-400);
+    --color-success: var(--seafoam-300);
     --color-success-bg: var(--spruce-950);
     --color-info: var(--cornflower-300);
-    --color-info-bg: var(--sapphire-950);
+    --color-info-bg: var(--midnight-900);
     --color-warning: var(--gold-300);
     --color-warning-bg: var(--honey-950);
 
-    --color-service: var(--seafoam-400);
-
-    --color-shop: var(--stone-500);
+    --color-service: var(--seafoam-300);
     --color-service-bg: var(--spruce-950);
-    --color-tag: var(--gray-300);
-    --color-tag-bg: var(--gray-800);
-    --color-edge: var(--gray-500);
+    --color-tag: var(--paper-200);
+    --color-tag-bg: var(--midnight-900);
 
-    /* Header & footer: midnight, as rdwaller.net's dark frame */
-    --color-inverse-bg: var(--midnight-900);
-    --color-inverse-bg-hover: var(--midnight-800);
-    --color-inverse-text: var(--newsprint-300);
-    --color-inverse-text-muted: var(--stone-400);
-    --color-inverse-link: var(--newsprint-300);
-    --color-inverse-link-hover: var(--seafoam-400);
-    --color-inverse-rule: var(--slate-500);
-    --color-inverse-focus: var(--newsprint-300);
+    --color-hero-bg: var(--midnight-800);
+    --color-hero-disc: var(--midnight-700);
+
+    --color-inverse-bg: var(--night-990);
   }
 }
 
@@ -281,23 +253,23 @@
   color-scheme: dark;
   --color-bg: var(--night-950);
   --color-surface: var(--night-900);
-  --color-surface-strong: var(--night-800);
-  --color-field-bg: var(--night-900);
-  --color-text: var(--newsprint-300);
-  --color-text-muted: var(--stone-400);
-  --color-border: var(--stone-500);
-  --color-rule: var(--slate-500);
+  --color-surface-strong: var(--midnight-900);
+  --color-field-bg: var(--night-950);
+  --color-text: var(--paper-200);
+  --color-text-muted: var(--slate-400);
+  --color-border: var(--slate-500);
+  --color-rule: var(--slate-800);
 
   --color-link: var(--cornflower-300);
-  --color-link-hover: var(--seafoam-400);
+  --color-link-hover: var(--seafoam-300);
 
-  --color-primary: var(--rose-300);
-  --color-primary-hover: var(--rose-200);
+  --color-primary: var(--cornflower-300);
+  --color-primary-hover: var(--cornflower-200);
   --color-on-primary: var(--night-950);
-  --color-primary-tint: var(--rose-950);
+  --color-primary-tint: var(--midnight-900);
 
-  --color-accent: var(--apricot-300);
-  --color-accent-hover: var(--apricot-200);
+  --color-accent: var(--seafoam-300);
+  --color-accent-hover: var(--seafoam-200);
   --color-on-accent: var(--night-950);
 
   --color-focus: var(--cornflower-200);
@@ -305,28 +277,20 @@
 
   --color-error: var(--coral-300);
   --color-error-bg: var(--maroon-950);
-  --color-success: var(--seafoam-400);
+  --color-success: var(--seafoam-300);
   --color-success-bg: var(--spruce-950);
   --color-info: var(--cornflower-300);
-  --color-info-bg: var(--sapphire-950);
+  --color-info-bg: var(--midnight-900);
   --color-warning: var(--gold-300);
   --color-warning-bg: var(--honey-950);
 
-  --color-service: var(--seafoam-400);
-
-  --color-shop: var(--stone-500);
+  --color-service: var(--seafoam-300);
   --color-service-bg: var(--spruce-950);
-  --color-tag: var(--gray-300);
-  --color-tag-bg: var(--gray-800);
-  --color-edge: var(--gray-500);
+  --color-tag: var(--paper-200);
+  --color-tag-bg: var(--midnight-900);
 
-  /* Header & footer: midnight, as rdwaller.net's dark frame */
-  --color-inverse-bg: var(--midnight-900);
-  --color-inverse-bg-hover: var(--midnight-800);
-  --color-inverse-text: var(--newsprint-300);
-  --color-inverse-text-muted: var(--stone-400);
-  --color-inverse-link: var(--newsprint-300);
-  --color-inverse-link-hover: var(--seafoam-400);
-  --color-inverse-rule: var(--slate-500);
-  --color-inverse-focus: var(--newsprint-300);
+  --color-hero-bg: var(--midnight-800);
+  --color-hero-disc: var(--midnight-700);
+
+  --color-inverse-bg: var(--night-990);
 }

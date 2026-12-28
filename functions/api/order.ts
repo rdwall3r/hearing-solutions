@@ -20,6 +20,7 @@
 import {
   CONTACT_METHODS,
   LOCAL_SERVICE_VALUE,
+  REMOTE_SERVICE_VALUE,
   readOrder,
   validateOrder,
   type OrderInput,
@@ -151,7 +152,9 @@ async function sendEmail(input: OrderInput, env: Env): Promise<void> {
   const product =
     input.product === LOCAL_SERVICE_VALUE
       ? 'A local service'
-      : input.product || 'Nothing specific';
+      : input.product === REMOTE_SERVICE_VALUE
+        ? 'A remote service'
+        : input.product || 'Nothing specific';
 
   // Strip line breaks so user input can't add email headers.
   const subject = `Website inquiry from ${input.name.replace(/[\r\n]+/g, ' ')}`;

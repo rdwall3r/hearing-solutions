@@ -27,8 +27,8 @@
   min-height: 2.75rem;
   padding: var(--space-2xs) var(--space-xs);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-field-bg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-field-bg);
   color: var(--color-text);
   line-height: var(--leading-normal);
 }

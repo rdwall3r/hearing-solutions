@@ -48,25 +48,25 @@ h2,
 h3,
 h4 {
   font-family: var(--font-heading);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-tight);
+  font-weight: var(--weight-semibold);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   margin: var(--space-md) 0 var(--space-xs);
   text-wrap: balance;
 }
-/* As on rdwaller.net: h1 and h2 are fairly small and regular weight, letting
-   Georgia's shapes carry them; h3 and h4 are bold at body size. */
 h1 {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-regular);
+  font-size: var(--text-h1);
+  line-height: 1.05;
   margin-top: 0;
 }
 h2 {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-regular);
+  font-size: var(--text-h2);
 }
 h3,
 h4 {
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 strong,

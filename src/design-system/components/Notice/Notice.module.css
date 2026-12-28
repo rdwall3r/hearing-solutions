@@ -1,9 +1,8 @@
 .notice {
   margin: 0 0 var(--space-md);
-  padding: var(--space-sm) var(--space-md);
-  border: var(--border-width) solid currentColor;
-  border-left-width: 8px;
-  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-lg);
   max-width: var(--measure);
 }
 
@@ -32,7 +31,9 @@
   background: var(--color-warning-bg);
   color: var(--color-warning);
 }
+/* Errors also get an outline, so they stand out by more than color. */
 .error {
+  border-color: currentColor;
   background: var(--color-error-bg);
   color: var(--color-error);
 }

@@ -5,7 +5,7 @@ import { Subheading } from './Subheading';
 
 /** Shows the subheading where it's used: under a heading in a green panel. */
 const inServicesPanel: Decorator = (Story) => (
-  <section className={site.service} aria-labelledby="demo-heading">
+  <section className={site.serviceBand} aria-labelledby="demo-heading">
     <h2 id="demo-heading">Local services in Greater Kansas City</h2>
     <Story />
     <p>Body text follows with a little more room above it.</p>
@@ -41,7 +41,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Default color: ink black (newsprint in dark mode). */
+/** Default color: the normal text color. */
 export const Light: Story = { decorators: [withTheme('light')] };
 export const Dark: Story = { decorators: [withTheme('dark')] };
 

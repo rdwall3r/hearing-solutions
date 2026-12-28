@@ -1,120 +1,246 @@
 /* Page-level layout used by route modules. Components have their own CSS. */
 
 .lede {
-  font-size: var(--text-lg);
+  font-size: 1.125rem;
   max-width: var(--measure);
+}
+
+/* A row of buttons, or one button, under some text. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block: var(--space-md);
+}
+
+/* ---- Bands ---------------------------------------------------------------
+   A band is a full-width strip of color. It sits inside the page's centered
+   column and stretches to the edges of <main>, which is a size container
+   (Layout.module.css), so 100cqi is the page width without the scrollbar.
+   Put .bandInner inside it to line the content up with the rest of the page. */
+.band {
+  margin-inline: calc(50% - 50cqi);
+}
+/* Bands that start or end the page touch the header or footer: these cancel
+   the padding on <main>. */
+.band:first-child {
+  margin-top: calc(-1 * var(--space-lg));
+}
+.band:last-child {
+  margin-bottom: calc(-1 * var(--space-2xl));
+}
+.bandInner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-band) var(--gutter);
+}
+.band h2 {
+  margin-top: 0;
+}
+
+/* Blue band. Remaps the regular color roles, so buttons, links, placeholders
+   and focus rings inside it adapt on their own. */
+.hero {
+  --color-text: var(--color-hero-text);
+  --color-text-muted: var(--color-hero-text);
+  --color-link: var(--color-hero-text);
+  --color-link-hover: var(--color-hero-text);
+  --color-rule: var(--color-hero-text);
+  --color-primary: var(--color-hero-button);
+  --color-primary-hover: var(--color-hero-button-hover);
+  --color-on-primary: var(--color-hero-on-button);
+  --color-primary-tint: var(--color-hero-disc); /* outline button hover */
+  --color-focus: var(--color-hero-text);
+  --color-focus-halo: var(--color-hero-bg);
+
+  background: var(--color-hero-bg);
+  color: var(--color-text);
+}
+.hero h1 {
+  max-width: 14em;
+}
+
+/* Green band: anything about services. */
+.serviceBand {
+  background: var(--color-service-bg);
+}
+.tintBand {
+  background: var(--color-surface-strong);
+}
+
+/* ---- Sections ------------------------------------------------------------ */
+/* Space between bands. */
+.section {
+  padding-block: var(--space-band);
+}
+.section > h2:first-child {
+  margin-top: 0;
+}
+.section:last-child {
+  padding-bottom: 0; /* <main> already has bottom padding */
+}
+
+/* Two equal columns that stack on small screens. */
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-lg) var(--space-2xl);
+  align-items: center;
+}
+
+/* Text with a button at the far end. */
+.callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-xl);
+}
+.callout p {
+  margin-bottom: 0;
+}
+
+/* A section under a rule, with its heading in a left column when there's
+   room. */
+.ruledSection {
+  display: grid;
+  gap: var(--space-sm) var(--space-lg);
+  padding-block: var(--space-lg);
+  border-top: var(--border-width) solid var(--color-rule);
+}
+.band + .ruledSection {
+  border-top: 0;
+}
+.ruledSection > h2 {
+  margin: 0;
+}
+@media (min-width: 60em) {
+  .ruledSection {
+    grid-template-columns: 1fr 3fr;
+  }
+}
+
+/* A list of links or items with a line between each. */
+.ruledList > li {
+  border-top: var(--border-width) solid var(--color-service);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+}
+.ruledList > li:last-child {
+  border-bottom: var(--border-width) solid var(--color-service);
+}
+.ruledList a {
+  display: block;
+  padding-block: var(--space-xs);
+}
+
+/* Buttons that jump to a section further down the page. */
+.jumpLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-top: var(--space-md);
+}
+.jumpLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: var(--space-3xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+.jumpLinks a:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-on-primary);
+  text-decoration: underline;
 }
 
 /* Product grid: one column at 320px, more as space allows. */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: var(--space-md);
-  margin-block: var(--space-md) var(--space-lg);
+  gap: var(--space-lg) var(--space-md);
+  margin: 0;
 }
 
-/* Category links on the home page's "Shop by mail" card: a grid of equal
-   columns, as many as fit, down to one column on narrow screens.
-   min(12rem, 100%) lets a column shrink below 12rem when the card itself is
-   narrower (about 220px inside the card at 320px), instead of overflowing. */
-.categoryList {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
-  /* No row gap: each link is already a 44px target, which spaces the rows. */
-  gap: 0 var(--space-md);
-}
-/* Each link is at least 44px tall to tap (2.2rem at the 20px base), with
-   the text centered vertically. Underline and colors are unchanged: they
-   come from the global link styles. */
-.categoryLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.2rem;
-}
-
-/* Two clear paths on the home page: mail-order shop vs local services. */
-.paths {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: var(--space-lg);
-  margin-top: var(--space-lg);
-}
-.path {
-  padding: var(--space-md);
-  border: var(--edge-width) solid var(--color-edge);
-  border-left: 8px solid var(--color-shop); /* pairs with .service's green bar */
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-.path > h2 {
-  margin-top: 0;
-}
-
-/* Home page cards: content stacks from the top and the button sits at the
-   bottom left, so both cards' buttons line up however much text is above. */
-.card {
-  display: flex;
-  flex-direction: column;
-}
-.cardAction {
-  margin-top: auto; /* push to the bottom of the card */
-  margin-bottom: 0;
-  padding-top: var(--space-md); /* never closer than this to the content */
-}
-
-/* Local services are always tinted sage so they never look like mail-order
-   products. */
-.service {
-  padding: var(--space-md);
-  border: var(--edge-width) solid var(--color-edge);
-  border-left: 8px solid var(--color-service); /* the green bar marks it as local */
-  border-radius: var(--radius-md);
-  background: var(--color-service-bg);
-}
-.service > h2,
-.service > h3 {
-  margin-top: 0;
-}
-.service > :last-child {
-  margin-bottom: 0;
-}
-
+/* ---- Services page ------------------------------------------------------- */
 .serviceList {
+  margin-block: var(--space-lg);
+  border-bottom: var(--border-width) solid var(--color-rule);
+}
+.serviceList > li {
   display: grid;
-  gap: var(--space-md);
-  margin-top: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-2xs) var(--space-lg);
+  padding-block: var(--space-md);
+  border-top: var(--border-width) solid var(--color-rule);
+}
+.serviceList h3,
+.serviceList p {
+  margin: 0;
 }
 
-/* Product detail */
+/* ---- Product page -------------------------------------------------------- */
 .productLayout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: var(--space-lg);
-  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-md) var(--space-xl);
+  align-items: center;
+  margin-bottom: var(--space-xl);
+}
+.productTitle {
+  font-size: clamp(1.9rem, 1.3rem + 2vw, 2.7rem);
 }
 .productImage {
   width: 100%;
-  border-radius: var(--radius-md);
-  border: var(--border-width) solid var(--color-rule);
+  border-radius: var(--radius-lg);
 }
 .facts {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-3xs) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-md);
 }
-.facts dt {
-  font-weight: var(--weight-semibold);
+.facts > div {
+  display: flex;
+  gap: var(--space-3xs);
 }
 .facts dd {
   margin: 0;
 }
 .price {
-  font-size: var(--text-xl);
+  font-size: var(--text-2xl);
   font-weight: var(--weight-semibold);
 }
 
+/* ---- Order page ---------------------------------------------------------- */
+.formLayout {
+  display: grid;
+  gap: var(--space-xl) var(--space-2xl);
+  align-items: start;
+}
+@media (min-width: 60em) {
+  .formLayout {
+    grid-template-columns: 1.7fr 1fr;
+  }
+}
+.panel {
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-strong);
+}
+.panel h2 {
+  margin-top: 0;
+  font-size: var(--text-xl);
+}
+
+/* ---- Shared page parts --------------------------------------------------- */
 .breadcrumbs {
-  margin-bottom: var(--space-md); /* 1.5rem, as on rdwaller.net */
+  margin-bottom: var(--space-md);
 }
 .breadcrumbs ol {
   display: flex;
@@ -128,29 +254,20 @@
   color: var(--color-text-muted);
 }
 
-/* Owner info on the left, links centered. The empty third column mirrors
-   the first so the links sit at the true center of the footer content.
-   Below 48em the two stack, info first. */
+/* Owner info on the left, links on the right, stacked when there isn't room. */
 .footerGrid {
-  display: grid;
-  gap: var(--space-sm) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-xl);
 }
 .footerInfo {
   margin: 0;
-}
-@media (min-width: 48em) {
-  .footerGrid {
-    grid-template-columns: 1fr auto 1fr;
-    align-items: end;
-  }
 }
 
 .footerNav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2xs) var(--space-md);
-}
-
-.spaced {
-  margin-top: var(--space-xl);
 }

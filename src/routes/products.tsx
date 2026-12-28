@@ -25,13 +25,30 @@ export function meta({}: Route.MetaArgs) {
 export default function Products({ loaderData }: Route.ComponentProps) {
   return (
     <>
-      <h1>Products</h1>
-      <Placeholder>
-        intro to the shop: mail order, shipping area, how ordering works.
-      </Placeholder>
+      <div className={`${site.band} ${site.hero}`}>
+        <div className={site.bandInner}>
+          <h1>Products</h1>
+          <Placeholder>
+            intro to the shop: mail order, shipping area, how ordering works.
+          </Placeholder>
+          <nav aria-label="Product categories">
+            <ul role="list" className={`list-reset ${site.jumpLinks}`}>
+              {loaderData.groups.map(({ category }) => (
+                <li key={category.slug}>
+                  <a href={`#cat-${category.slug}`}>{category.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
 
       {loaderData.groups.map(({ category, products }) => (
-        <section key={category.slug} aria-labelledby={`cat-${category.slug}`}>
+        <section
+          key={category.slug}
+          className={site.ruledSection}
+          aria-labelledby={`cat-${category.slug}`}
+        >
           <h2 id={`cat-${category.slug}`}>
             <Link to={`/products/${category.slug}`}>{category.label}</Link>
           </h2>

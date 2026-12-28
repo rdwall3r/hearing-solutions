@@ -4,10 +4,7 @@
   display: grid;
   gap: var(--space-2xs);
   height: 100%;
-  padding: var(--space-sm);
-  border: var(--edge-width) solid var(--color-edge);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  align-content: start;
 }
 
 .image {
@@ -15,13 +12,14 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius-sm); /* inset inside the 8px card */
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-3xs);
   background: var(--color-surface-strong);
 }
 
 .title {
   margin: 0;
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
 }
 
 /* The whole card is clickable: the title link's ::after covers the card. Text
@@ -33,7 +31,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 }
 .link:focus-visible {
   outline: none;
@@ -72,10 +70,10 @@
   font-size: var(--text-lg);
 }
 
-/* A plain gray label: no border and no color, so it doesn't look like a
+/* A plain label: no border or underline, so it doesn't look like a
    button or link. */
 .tag {
-  padding: 0 var(--space-2xs);
+  padding: var(--space-3xs) var(--space-2xs);
   border-radius: var(--radius-sm);
   color: var(--color-tag);
   background: var(--color-tag-bg);

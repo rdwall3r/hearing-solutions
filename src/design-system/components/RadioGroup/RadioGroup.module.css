@@ -32,31 +32,44 @@
 .inline {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: var(--space-2xs) var(--space-md);
-}
-
-.option {
-  display: flex;
-  align-items: center;
   gap: var(--space-2xs);
 }
 
+/* Each option is a large outlined box. The label fills it, so a click or tap
+   anywhere in the box picks the option. */
+.option {
+  position: relative;
+  flex: 1 1 10rem;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-field-bg);
+}
+.option:hover {
+  border-color: var(--color-text);
+}
+
 .option label {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2xs) var(--space-sm) var(--space-2xs) 3rem;
   cursor: pointer;
-  padding-block: var(--space-3xs);
 }
 
 .radio {
+  position: absolute;
+  inset-inline-start: 0.9rem;
+  inset-block-start: calc(50% - 0.7rem);
   /* Larger native radio: easy to see and hit, and keeps native semantics. */
   width: 1.4rem;
   height: 1.4rem;
   margin: 0;
   accent-color: var(--color-primary);
-  flex-shrink: 0;
   cursor: pointer;
 }
 
-.invalid .options {
-  border-left: 4px solid var(--color-error);
-  padding-left: var(--space-xs);
+/* Thicker as well as red, like the other fields. */
+.invalid .option {
+  border-color: var(--color-error);
+  border-width: 3px;
 }

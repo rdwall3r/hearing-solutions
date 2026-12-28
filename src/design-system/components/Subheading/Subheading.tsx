@@ -5,8 +5,8 @@ import styles from './Subheading.module.css';
 /**
  * Named colors only, so every option's contrast is checked in both themes
  * (scripts/check-contrast.mjs):
- * - "text": the normal text color (ink black; newsprint in dark mode)
- * - "service": sage green, for anything about local, in-person services
+ * - "text": the normal text color
+ * - "service": green, for anything about services
  */
 export type SubheadingColor = 'text' | 'service';
 
@@ -23,10 +23,7 @@ export interface SubheadingProps {
 }
 
 /**
- * A small uppercase line under a heading, e.g. "By appointment, in person".
- *
- * Write the text in normal case: the uppercase is CSS only, so screen
- * readers read words rather than spelling out letters.
+ * A line of text under a heading, e.g. "In person, by appointment".
  *
  * Deliberately plain: no border, background or hover state, so it can't be
  * mistaken for a button or link.

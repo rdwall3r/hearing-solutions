@@ -8,12 +8,11 @@ const meta = {
   parameters: { layout: 'fullscreen' },
   args: {
     siteName: 'R.D. Waller Hearing Solutions',
-    byline: 'Straightforward and conscientious service',
     nav: [
       { to: '/products', label: 'Products' },
-      { to: '/services', label: 'Local services' },
+      { to: '/services', label: 'Services' },
       { to: '/about', label: 'About' },
-      { to: '/order', label: 'Order or ask' },
+      { to: '/order', label: 'Order or ask', action: true },
     ],
     footer: <p>Footer content</p>,
     children: (

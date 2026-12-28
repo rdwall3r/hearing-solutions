@@ -70,8 +70,6 @@ export default function Product({ loaderData }: Route.ComponentProps) {
         </ol>
       </nav>
 
-      <h1>{product.title}</h1>
-
       <div className={site.productLayout}>
         <div>
           {mainImage && (
@@ -95,19 +93,32 @@ export default function Product({ loaderData }: Route.ComponentProps) {
         </div>
 
         <div>
+          <h1 className={site.productTitle}>{product.title}</h1>
           <dl className={site.facts}>
-            <dt>Price</dt>
-            <dd className={site.price}>{formatPrice(product.price)}</dd>
-            <dt>Brand</dt>
-            <dd>{product.brand}</dd>
-            <dt>Availability</dt>
-            <dd>{product.inStock ? "In stock" : "Out of stock"}</dd>
+            <div>
+              <dt className="visually-hidden">Price</dt>
+              <dd className={site.price}>{formatPrice(product.price)}</dd>
+            </div>
+            <div>
+              <dt className="visually-hidden">Availability</dt>
+              <dd>{product.inStock ? "In stock" : "Out of stock"}</dd>
+            </div>
+            <div>
+              <dt>Brand:</dt>
+              <dd>{product.brand}</dd>
+            </div>
           </dl>
+          <p>{product.summary}</p>
+          <p className={site.actions}>
+            <Link to={`/order?product=${product.slug}`} variant="button">
+              {product.inStock ? "Order or ask about this" : "Ask about availability"}
+            </Link>
+          </p>
 
           {product.otc && (
             // Wording follows FDA OTC hearing aid rules (21 CFR 800.30).
             // TODO(copy): confirm against the manufacturer's labeling.
-            <Notice tone="warning" title="Over-the-counter hearing aid" headingLevel={2}>
+            <Notice tone="info" title="Over-the-counter hearing aid" headingLevel={2}>
               <p>
                 This device is intended for adults age 18 and older with perceived mild to
                 moderate hearing loss.
@@ -115,38 +126,42 @@ export default function Product({ loaderData }: Route.ComponentProps) {
             </Notice>
           )}
 
-          <p>
-            <Link to={`/order?product=${product.slug}`} variant="button">
-              {product.inStock ? "Order or ask about this" : "Ask about availability"}
-            </Link>
-          </p>
         </div>
       </div>
 
-      <section aria-labelledby="details-heading">
+      <section className={site.ruledSection} aria-labelledby="details-heading">
         <h2 id="details-heading">Details</h2>
-        {product.paragraphs.length > 0 ? (
-          product.paragraphs.map((p, i) => <p key={i}>{p}</p>)
-        ) : (
-          <Placeholder>product description.</Placeholder>
-        )}
+        <div>
+          {product.paragraphs.length > 0 ? (
+            product.paragraphs.map((p, i) => <p key={i}>{p}</p>)
+          ) : (
+            <Placeholder>product description.</Placeholder>
+          )}
+        </div>
       </section>
 
       {product.upgradeEligible && (
-        <section className={`${site.service} ${site.spaced}`} aria-labelledby="local-help-heading">
-          <h2 id="local-help-heading">Local help in {SITE.location}</h2>
-          <Subheading color="service">Local service, by appointment</Subheading>
-          <Placeholder>
-            how professional testing and programming can help with this device.
-          </Placeholder>
-          <ul>
-            <li>
-              <Link to="/services#hearing-tests">Hearing tests</Link>
-            </li>
-            <li>
-              <Link to="/services#otc-programming">OTC hearing aid programming</Link>
-            </li>
-          </ul>
+        <section
+          className={`${site.band} ${site.serviceBand}`}
+          aria-labelledby="local-help-heading"
+        >
+          <div className={`${site.bandInner} ${site.split}`}>
+            <div>
+              <h2 id="local-help-heading">Local help in {SITE.location}</h2>
+              <Subheading>In person, by appointment.</Subheading>
+              <Placeholder>
+                how professional testing and programming can help with this device.
+              </Placeholder>
+            </div>
+            <ul role="list" className={`list-reset ${site.ruledList}`}>
+              <li>
+                <Link to="/services#hearing-tests">Hearing tests</Link>
+              </li>
+              <li>
+                <Link to="/services#otc-programming">OTC hearing aid programming</Link>
+              </li>
+            </ul>
+          </div>
         </section>
       )}
     </>

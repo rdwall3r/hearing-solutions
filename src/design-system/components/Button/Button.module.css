@@ -7,9 +7,9 @@
   justify-content: center;
   gap: var(--space-2xs);
   min-height: 2.75rem; /* 55px at base size — well above the 24px target */
-  padding: var(--space-3xs) var(--space-sm);
+  padding: var(--space-3xs) var(--space-md);
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
@@ -23,8 +23,7 @@
 .small {
   gap: var(--space-3xs);
   min-height: 2.2rem;
-  padding: var(--space-3xs) var(--space-xs);
-  border-radius: var(--radius-sm);
+  padding: var(--space-3xs) var(--space-sm);
   font-size: var(--text-sm);
 }
 
