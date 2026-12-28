@@ -47,6 +47,13 @@
   flex: none;
   width: 1.6em;
 }
+/* Larger once the home page's large logo is hidden (see .heroArt in
+   home.module.css). It matches the height of the name on two lines. */
+@media (max-width: 63.74em) {
+  .logo {
+    width: 2.2em;
+  }
+}
 
 /* Smaller on phones, where it shares the row with the Menu button. */
 @media (max-width: 37.49em) {
@@ -59,9 +66,6 @@
   .siteName {
     gap: 0.3em;
     font-size: 1rem;
-  }
-  .logo {
-    width: 1.8em;
   }
 }
 /* No room for the logo on very small screens, or when zoomed in a lot. */
@@ -200,6 +204,16 @@
        share one grid cell (see .navLink) */
     display: grid;
     padding: var(--space-2xs) var(--space-xs); /* comfortable tap targets */
+  }
+}
+
+/* On phones, a tighter button and gap leave room for the name. */
+@media (max-width: 29.99em) {
+  .header[data-menu] .inner {
+    column-gap: var(--space-2xs);
+  }
+  .header[data-menu] .menuButton {
+    padding-inline: var(--space-xs);
   }
 }
 
