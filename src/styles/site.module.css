@@ -254,23 +254,6 @@
   color: var(--color-text-muted);
 }
 
-/* Owner info on the left, links centered. The empty third column mirrors the
-   first, so the links sit at the true center, and it leaves room for the
-   theme toggle. Below 48em the two stack, info first. */
-.footerGrid {
-  display: grid;
-  gap: var(--space-sm) var(--space-lg);
-}
-@media (min-width: 48em) {
-  .footerGrid {
-    grid-template-columns: 1fr auto 1fr;
-    align-items: end;
-  }
-}
-.footerInfo {
-  margin: 0;
-}
-
 .footerNav {
   display: flex;
   flex-wrap: wrap;

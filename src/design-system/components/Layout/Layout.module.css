@@ -210,19 +210,20 @@
    toggle onto its own row. */
 .footer .inner {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--space-sm);
 }
 .footerContent {
   flex: 1 1 0;
   min-width: 0;
 }
-/* On wider screens it moves to the corner of the footer itself, outside the
+/* On wider screens it moves to the right edge of the footer itself, outside the
    centered column and clear of the links. */
 @media (min-width: 48em) {
   .themeToggle {
     position: absolute;
-    inset-block-end: var(--space-sm);
+    inset-block: 0;
+    margin-block: auto; /* level with the links */
     inset-inline-end: var(--gutter);
   }
 }

@@ -74,30 +74,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 function SiteFooter() {
   return (
-    <div className={site.footerGrid}>
-      <p className={site.footerInfo}>
-        <strong>{SITE.name}</strong>
-        <br />
-        {SITE.tagline}
-        <br />
-        {SITE.ownerName}
-        <br />
-        {SITE.location}
-      </p>
-      <nav aria-label="Footer">
-        <ul role="list" className={`list-reset ${site.footerNav}`}>
-          <li>
-            <Link to="/about">About</Link>
-          </li>
-          <li>
-            <Link to="/order">Contact</Link>
-          </li>
-          <li>
-            <Link to="/accessibility">Accessibility</Link>
-          </li>
-        </ul>
-      </nav>
-    </div>
+    <nav aria-label="Footer">
+      <ul role="list" className={`list-reset ${site.footerNav}`}>
+        <li>
+          <Link to="/about">About</Link>
+        </li>
+        <li>
+          <Link to="/order">Contact</Link>
+        </li>
+        <li>
+          <Link to="/accessibility">Accessibility</Link>
+        </li>
+      </ul>
+    </nav>
   );
 }
 

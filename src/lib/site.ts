@@ -2,7 +2,6 @@
 export const SITE = {
   name: 'R.D. Waller Hearing Solutions',
   tagline: 'Straightforward and conscientious service',
-  ownerName: 'Ryan Waller',
   /** With credentials. The About page explains the letters. */
   owner: 'Ryan Waller, BHS, HIS, CPACC',
   location: 'Greater Kansas City',
