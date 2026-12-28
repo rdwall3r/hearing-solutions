@@ -100,7 +100,7 @@ export function Layout({
       <footer className={styles.footer}>
         <div className={styles.inner}>
           <div className={styles.footerContent}>{footer}</div>
-          <ThemeToggle />
+          <ThemeToggle className={styles.themeToggle} />
         </div>
       </footer>
     </div>

@@ -181,6 +181,7 @@
    Remaps the regular color roles to their inverse (light on near-black)
    values, so links, focus rings and placeholders inside adapt. */
 .footer {
+  position: relative; /* the theme toggle is placed against it */
   --color-surface: var(--color-inverse-bg);
   --color-text: var(--color-inverse-text);
   --color-text-muted: var(--color-inverse-text-muted);
@@ -197,14 +198,24 @@
   padding-block: var(--space-lg);
   font-size: var(--text-sm);
 }
-/* The theme toggle sits at the right at every width: the content column
-   narrows rather than pushing the toggle onto its own row. */
+/* The theme toggle sits at the bottom right. On small screens it's beside the
+   last row of links: the content column narrows rather than pushing the
+   toggle onto its own row. */
 .footer .inner {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: var(--space-sm);
 }
 .footerContent {
   flex: 1 1 0;
   min-width: 0;
+}
+/* On wider screens it moves to the corner of the footer itself, outside the
+   centered column and clear of the links. */
+@media (min-width: 48em) {
+  .themeToggle {
+    position: absolute;
+    inset-block-end: var(--space-sm);
+    inset-inline-end: var(--gutter);
+  }
 }
