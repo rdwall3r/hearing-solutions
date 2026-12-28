@@ -34,17 +34,19 @@ export default function About() {
             </dd>
           </div>
           <div>
-            <dt>Board Certified Hearing Instrument Specialist</dt>
-            <dd>
-              National Board of Certification in Hearing Instrument Sciences
-            </dd>
-          </div>
-          <div>
             <dt>
               Bachelor of Health Science in Communication Science & Disorders
               (BHS)
             </dt>
             <dd>University of Missouri</dd>
+          </div>
+          <div>
+            <dt>
+              Board Certified Hearing Instrument Specialist (BC-HIS, inactive)
+            </dt>
+            <dd>
+              National Board of Certification in Hearing Instrument Sciences
+            </dd>
           </div>
           <div>
             <dt>
