@@ -55,7 +55,7 @@
   --honey-950: #2b2410;
 
   /* ---- Semantic color roles (use these in components) ------------------- */
-  --color-bg: var(--white);
+  --color-bg: var(--paper-200); /* experiment: newsprint instead of white */
   --color-surface: var(--white);
   --color-surface-strong: var(--sapphire-100); /* tinted panels, photo boxes */
   --color-field-bg: var(--white);
@@ -77,7 +77,7 @@
   --color-on-accent: var(--white);
 
   --color-focus: var(--sapphire-800);
-  --color-focus-halo: var(--white);
+  --color-focus-halo: var(--color-bg);
 
   --color-error: var(--red-700);
   --color-error-bg: var(--red-100);
