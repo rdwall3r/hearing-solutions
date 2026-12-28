@@ -106,6 +106,7 @@ const pairs = [
   ["--color-border", "--color-surface", UI, "card border"],
   ["--color-border", "--color-field-bg", UI, "form control border on its fill"],
   ["--color-text", "--color-field-bg", TEXT, "text typed in form controls"],
+  ["--color-primary", "--color-field-bg", TEXT, "Menu button text"],
   ["--color-focus", "--color-bg", UI, "focus ring"],
   ["--color-focus", "--color-surface", UI, "focus ring on cards"],
   ["--color-focus", "--color-error-bg", UI, "focus ring in error notice"],

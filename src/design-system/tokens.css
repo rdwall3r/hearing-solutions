@@ -58,7 +58,7 @@
   --color-bg: var(--paper-200); /* experiment: newsprint instead of white */
   --color-surface: var(--white);
   --color-surface-strong: var(--sapphire-100); /* tinted panels, photo boxes */
-  --color-field-bg: var(--white);
+  --color-field-bg: var(--white); /* also outlined tiles and the Menu button */
   --color-text: var(--ink-950);
   --color-text-muted: var(--slate-700);
   --color-border: var(--slate-700); /* form controls: 3:1+ */
