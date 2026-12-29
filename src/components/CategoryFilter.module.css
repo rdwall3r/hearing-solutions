@@ -18,7 +18,9 @@
 }
 .legend {
   padding: 0;
-  margin-bottom: var(--space-2xs);
+  /* Looks the same as the space above .status. It's a little less than the
+     margin there because the two lines of text sit differently in their boxes. */
+  margin-bottom: 0.9rem;
   font-weight: var(--weight-semibold);
 }
 
