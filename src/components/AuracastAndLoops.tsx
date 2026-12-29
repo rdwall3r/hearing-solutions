@@ -78,8 +78,9 @@ export function AuracastAndLoops() {
               <dl>
                 <dt>What you need</dt>
                 <dd>
-                  Hearing aids or earbuds that support Auracast, or a separate
-                  receiver. Many Bluetooth hearing aids don’t support it.
+                  A hearing aid or listening device that supports Auracast, such
+                  as earbuds or a separate receiver. Many Bluetooth hearing aids
+                  don’t support it.
                 </dd>
                 <dt>How you connect</dt>
                 <dd>
@@ -101,7 +102,7 @@ export function AuracastAndLoops() {
               <p>
                 Also called induction loops. A wire around a room or at a counter
                 sends sound as a magnetic signal, which a small coil in your
-                hearing aid picks up.
+                hearing aid or listening device picks up.
               </p>
               <dl>
                 <dt>What you need</dt>
@@ -127,10 +128,10 @@ export function AuracastAndLoops() {
           <div className={styles.choose}>
             <h3>Which one is right for you?</h3>
             <p>
-              It depends on the hearing aids you have and the places you want to
-              hear better. A room can have both, and loops are expected to stay
-              useful for years while Auracast spreads. If you’re buying new
-              hearing aids, ask about both.
+              It depends on the hearing aid or listening device you have and the
+              places you want to hear better. A room can have both, and loops are
+              expected to stay useful for years while Auracast spreads. If you’re
+              buying a new hearing aid or listening device, ask about both.
             </p>
           </div>
         </div>

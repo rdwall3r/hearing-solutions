@@ -58,7 +58,7 @@ const LOOPS_CARDS = [
     to: `${LOOPS_PAGE}#hearing-loops`,
     imageSrc: PLACEHOLDER_PHOTO,
     summary:
-      "A wire around a room or at a counter that sends sound to hearing aids with a telecoil.",
+      "A wire around a room or at a counter that sends sound to a hearing aid or listening device with a telecoil.",
   },
 ];
 
