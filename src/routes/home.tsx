@@ -2,7 +2,7 @@ import type { Route } from './+types/home';
 import { Link, Logo, Subheading } from '~/design-system';
 import {
   CategoryIcon,
-  HearingAidCaseArt,
+  HearingAidPairArt,
   RemoteVisitArt,
 } from '~/components/Illustrations';
 import ryanPhoto from '~/assets/parkville_brick_cropped.jpg';
@@ -62,7 +62,7 @@ export default function Home() {
           <li className={styles.featured}>
             <Link to={`/products/${FEATURED.slug}`} className={styles.tile}>
               <span className={styles.featuredArt}>
-                <HearingAidCaseArt />
+                <HearingAidPairArt />
               </span>
               {FEATURED.label}
             </Link>

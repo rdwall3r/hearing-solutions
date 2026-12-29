@@ -6,20 +6,24 @@ import styles from './Illustrations.module.css';
  * beside each one says the same thing), so they're hidden from screen readers.
  */
 
-/** A pair of hearing aids in a charging case. */
-export function HearingAidCaseArt() {
+/** A pair of behind-the-ear hearing aids, each with a thin wire and a dome. */
+export function HearingAidPairArt() {
+  const aid = (
+    <>
+      <path d="M58 8C31 4 10 30 8 66C6 99 19 127 38 133C52 137 62 127 60 112C58 96 43 88 43 70C43 52 63 43 69 28C73 17 69 10 58 8Z" />
+      <path d="M71 19C97 0 128 20 128 57C128 75 123 85 116 95" />
+      <path
+        d="M-6 0H6V15H-6ZM-15 15H15C15 29 8 37 0 37C-8 37 -15 29 -15 15Z"
+        transform="translate(116 95) rotate(33)"
+      />
+      <path d="M23 56C24 48 27 41 31 35M15 104C28 105 40 102 52 97" />
+    </>
+  );
   return (
-    <svg className={styles.art} viewBox="0 0 320 210" aria-hidden="true" focusable="false">
-      <path d="M22 120C22 112 28 108 36 108H284C292 108 298 112 298 120V168C298 188 284 200 264 200H56C36 200 22 188 22 168Z" fill="#1a2c66" />
-      <path d="M22 126V120C22 112 28 108 36 108H284C292 108 298 112 298 120V126Z" fill="#35509c" />
-      <path d="M90 22C62 22 46 48 48 78C49 96 56 108 56 108H104C104 92 92 84 94 66C96 50 114 46 112 32C110 24 100 22 90 22Z" fill="#fff" />
-      <path d="M94 66C96 50 114 46 112 32C98 42 78 56 80 108H104C104 92 92 84 94 66Z" fill="#b7c3e0" />
-      <path d="M110 30C140 14 158 44 152 72L148 108" fill="none" stroke="#8fa0c8" strokeWidth="5" />
-      <path d="M230 22C258 22 274 48 272 78C271 96 264 108 264 108H216C216 92 228 84 226 66C224 50 206 46 208 32C210 24 220 22 230 22Z" fill="#fff" />
-      <path d="M230 22C258 22 274 48 272 78C271 96 264 108 264 108H246C256 80 252 44 230 22Z" fill="#b7c3e0" />
-      <path d="M210 30C180 14 162 44 168 72L172 108" fill="none" stroke="#8fa0c8" strokeWidth="5" />
-      <circle cx="160" cy="162" r="6" fill="#6cc4b0" />
-      </svg>
+    <svg className={styles.lineArt} viewBox="0 0 300 142" aria-hidden="true" focusable="false">
+      <g transform="translate(140 0) scale(-1 1)">{aid}</g>
+      <g transform="translate(160 0)">{aid}</g>
+    </svg>
   );
 }
 
