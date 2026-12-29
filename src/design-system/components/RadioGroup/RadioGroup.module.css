@@ -39,10 +39,13 @@
    anywhere in the box picks the option. */
 .option {
   position: relative;
-  flex: 1 1 10rem;
+  display: grid; /* stretches the label when a taller option sets the height */
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-field-bg);
+}
+.inline .option {
+  flex: 1 1 10rem;
 }
 .option:hover {
   border-color: var(--color-text);
