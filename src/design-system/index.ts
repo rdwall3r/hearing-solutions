@@ -12,6 +12,7 @@ export { TextField, type TextFieldProps } from "./components/TextField/TextField
 export { Select, type SelectProps, type SelectOption } from "./components/Select/Select";
 export { Textarea, type TextareaProps } from "./components/Textarea/Textarea";
 export { RadioGroup, type RadioGroupProps, type RadioOption } from "./components/RadioGroup/RadioGroup";
+export { Checkbox, type CheckboxProps } from "./components/Checkbox/Checkbox";
 export { FieldError, type FieldErrorProps } from "./components/FieldError/FieldError";
 export { Subheading, type SubheadingProps, type SubheadingColor } from "./components/Subheading/Subheading";
 export { Notice, type NoticeProps, type NoticeTone } from "./components/Notice/Notice";

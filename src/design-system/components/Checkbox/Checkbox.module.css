@@ -1,0 +1,45 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin-bottom: var(--space-md);
+  max-width: 32rem;
+}
+
+/* The label fills the box, so a click or tap anywhere in it works. */
+.box {
+  position: relative;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-field-bg);
+}
+.box:hover {
+  border-color: var(--color-text);
+}
+.box label {
+  display: block;
+  min-height: 2.75rem;
+  padding: var(--space-2xs) var(--space-sm) var(--space-2xs) 3rem;
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  inset-inline-start: 0.9rem;
+  inset-block-start: 0.65rem; /* level with the label's first line */
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.optional {
+  color: var(--color-text-muted);
+}
+
+/* Thicker as well as red, like the other fields. */
+.invalid .box {
+  border-color: var(--color-error);
+  border-width: 3px;
+}

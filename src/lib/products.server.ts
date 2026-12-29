@@ -10,6 +10,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isCategorySlug, type CategorySlug } from "./categories";
 import { parseFrontmatter, type FrontmatterValue } from "./frontmatter";
+import type { OrderProduct } from "./order";
 
 export interface ProductImage {
   src: string;
@@ -61,6 +62,17 @@ export function getProductsInCategory(category: CategorySlug): Product[] {
 
 export function getProduct(category: string, slug: string): Product | undefined {
   return getAllProducts().find((p) => p.category === category && p.slug === slug);
+}
+
+/** Only what the order form needs. */
+export function getOrderProducts(): OrderProduct[] {
+  return getAllProducts().map(({ slug, title, price, inStock, otc }) => ({
+    slug,
+    title,
+    price,
+    inStock,
+    otc,
+  }));
 }
 
 /** URL paths for every product page, used by the pre-render config. */

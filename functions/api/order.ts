@@ -1,9 +1,12 @@
 /**
- * POST /api/order: Cloudflare Pages Function for the order/inquiry form.
+ * POST /api/order: Cloudflare Pages Function for the order form, which takes
+ * orders and questions. Nothing is charged here: Ryan sends an invoice through
+ * Square after checking the order.
  *
  *   1. Validate the input (same rules as the browser: src/lib/order.ts)
  *   2. Verify the Cloudflare Turnstile token
- *   3. Send an email to Ryan through an email API (stubbed, see sendEmail)
+ *   3. Email Ryan through an email API (see sendEmail)
+ *   4. For an order, email the customer a copy with the order number
  *
  * Plain fetch, no SDKs. Responds with JSON when the browser asks for it
  * (the enhanced form), otherwise with a redirect or a small HTML page (no-JS).
@@ -13,21 +16,29 @@
  *   TURNSTILE_SECRET_KEY  required
  *   EMAIL_API_URL         required unless EMAIL_DRY_RUN=true
  *   EMAIL_API_KEY         required unless EMAIL_DRY_RUN=true (secret)
- *   EMAIL_TO              where inquiries go (Ryan's inbox)
+ *   EMAIL_TO              where orders and questions go (Ryan's inbox)
  *   EMAIL_FROM            verified sender address at the email provider
  *   EMAIL_DRY_RUN         "true" logs the email instead of sending it
  */
 import {
   CONTACT_METHODS,
-  LOCAL_SERVICE_VALUE,
-  REMOTE_SERVICE_VALUE,
+  estimatedTotal,
+  needsAdults,
+  ORDER_PRODUCTS_PATH,
+  orderLines,
+  QUESTION_TOPICS,
   readOrder,
   validateOrder,
   type OrderInput,
+  type OrderLine,
+  type OrderProduct,
   type OrderResponse,
 } from '../../src/lib/order';
+import { formatPrice } from '../../src/design-system/utils';
 
 interface Env {
+  /** The site's static files. Cloudflare Pages provides this. */
+  ASSETS: { fetch: (url: URL) => Promise<Response> };
   TURNSTILE_SECRET_KEY?: string;
   EMAIL_API_URL?: string;
   EMAIL_API_KEY?: string;
@@ -42,6 +53,9 @@ interface PagesContext {
 }
 
 const MAX_BODY_BYTES = 20_000;
+
+const TRY_LATER =
+  "Sorry, this form couldn't be sent right now. Please try again later.";
 
 export async function onRequestPost({
   request,
@@ -72,8 +86,15 @@ export async function onRequestPost({
   }
 
   // 1. Validate
+  let products: OrderProduct[];
+  try {
+    products = await loadProducts(request, env);
+  } catch (error) {
+    console.error('order: products failed to load', error);
+    return fail(502, { ok: false, formError: TRY_LATER });
+  }
   const input = readOrder(form);
-  const errors = validateOrder(input);
+  const errors = validateOrder(input, products);
   if (Object.keys(errors).length > 0) return fail(400, { ok: false, errors });
 
   // 2. Turnstile
@@ -92,21 +113,78 @@ export async function onRequestPost({
     });
   }
 
-  // 3. Email
+  // 3. Email Ryan. If this fails, the order never arrived, so say so.
+  const order =
+    input.kind === 'order'
+      ? {
+          number: newOrderNumber(),
+          lines: orderLines(input.quantities, products),
+        }
+      : undefined;
   try {
-    await sendEmail(input, env);
+    await sendEmail(
+      order ? orderEmail(input, order) : questionEmail(input, products),
+      env,
+    );
   } catch (error) {
     console.error('order: email failed', error);
-    return fail(502, {
-      ok: false,
-      formError:
-        "Sorry, your message couldn't be sent right now. Please try again later.",
-    });
+    return fail(502, { ok: false, formError: TRY_LATER });
+  }
+
+  // 4. Email the customer. If this fails, Ryan still has the order, and the
+  // page asks the customer to write down the number instead.
+  let confirmationSent = false;
+  if (order) {
+    try {
+      await sendEmail(customerEmail(input, order), env);
+      confirmationSent = true;
+    } catch (error) {
+      console.error('order: confirmation email failed', error);
+    }
   }
 
   return wantsJson
-    ? json(200, { ok: true })
+    ? json(
+        200,
+        order
+          ? { ok: true, orderNumber: order.number, confirmationSent }
+          : { ok: true },
+      )
     : Response.redirect(new URL('/order/thanks', request.url).href, 303);
+}
+
+// ---- Orders ----------------------------------------------------------------
+
+/** Prices come from the site's own files, never from the browser. */
+async function loadProducts(
+  request: Request,
+  env: Env,
+): Promise<OrderProduct[]> {
+  const res = await env.ASSETS.fetch(new URL(ORDER_PRODUCTS_PATH, request.url));
+  if (!res.ok) throw new Error(`${ORDER_PRODUCTS_PATH}: ${res.status}`);
+  return res.json();
+}
+
+interface Order {
+  number: string;
+  lines: OrderLine[];
+}
+
+/**
+ * The date in Kansas City, then four random digits: 261229-4821. Only digits,
+ * because letters like B, D and P are hard to tell apart over the phone.
+ */
+function newOrderNumber(): string {
+  const date = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Chicago',
+    year: '2-digit',
+    month: '2-digit',
+    day: '2-digit',
+  })
+    .format(new Date())
+    .replace(/\D/g, '');
+  const random = crypto.getRandomValues(new Uint32Array(1))[0] % 10_000;
+  return `${date}-${String(random).padStart(4, '0')}`;
 }
 
 // ---- Turnstile -------------------------------------------------------------
@@ -145,32 +223,113 @@ async function verifyTurnstile(
 
 // ---- Email -----------------------------------------------------------------
 
-async function sendEmail(input: OrderInput, env: Env): Promise<void> {
+interface Email {
+  to: 'ryan' | { customer: string };
+  subject: string;
+  text: string;
+  /** Where a reply goes. Defaults to Ryan. */
+  replyTo?: string;
+}
+
+function contactLines(input: OrderInput): string[] {
   const method =
     CONTACT_METHODS.find((m) => m.value === input.contactMethod)?.label ??
     input.contactMethod;
-  const product =
-    input.product === LOCAL_SERVICE_VALUE
-      ? 'A local service'
-      : input.product === REMOTE_SERVICE_VALUE
-        ? 'A remote service'
-        : input.product || 'Nothing specific';
-
-  // Strip line breaks so user input can't add email headers.
-  const subject = `Website inquiry from ${input.name.replace(/[\r\n]+/g, ' ')}`;
-  const text = [
+  return [
     `Name: ${input.name}`,
     `Email: ${input.email}`,
     `Phone: ${input.phone || '(not given)'}`,
     `Preferred contact: ${method}`,
-    `Product: ${product}`,
-    '',
-    input.message,
-  ].join('\n');
+  ];
+}
+
+function productLines({ lines }: Order): string[] {
+  return [
+    ...lines.map(
+      ({ product, quantity }) =>
+        `${quantity} x ${product.title} at ${formatPrice(product.price)}`,
+    ),
+    `Estimated total: ${formatPrice(estimatedTotal(lines))}, plus shipping and any sales tax`,
+  ];
+}
+
+function orderEmail(input: OrderInput, order: Order): Email {
+  return {
+    to: 'ryan',
+    replyTo: input.email,
+    subject: `Order ${order.number} from ${input.name}`,
+    text: [
+      `Order ${order.number}`,
+      '',
+      ...productLines(order),
+      ...(needsAdults(order.lines)
+        ? ['Confirmed: buyer and user are 18 or older']
+        : []),
+      '',
+      ...contactLines(input),
+      '',
+      'Mail to:',
+      input.name,
+      input.street,
+      ...(input.unit ? [input.unit] : []),
+      `${input.city}, ${input.state} ${input.zip}`,
+      '',
+      `Message: ${input.message || '(none)'}`,
+      '',
+      'Next: check stock and shipping, then send a Square invoice with this order number in its title.',
+    ].join('\n'),
+  };
+}
+
+function questionEmail(input: OrderInput, products: OrderProduct[]): Email {
+  const topic =
+    products.find((p) => p.slug === input.product)?.title ??
+    QUESTION_TOPICS.find((t) => t.value === input.product)?.label ??
+    'General question';
+  return {
+    to: 'ryan',
+    replyTo: input.email,
+    subject: `Website question from ${input.name}`,
+    text: [
+      ...contactLines(input),
+      `Topic: ${topic}`,
+      '',
+      input.message,
+    ].join('\n'),
+  };
+}
+
+/**
+ * Repeats nothing the visitor typed. Anyone can enter someone else's address
+ * here, so their own words would let spammers send mail in Ryan's name.
+ */
+function customerEmail(input: OrderInput, order: Order): Email {
+  // TODO(copy): review the wording.
+  return {
+    to: { customer: input.email },
+    subject: `We received your order ${order.number}`,
+    text: [
+      'Thank you for your order with R.D. Waller Hearing Solutions.',
+      '',
+      `Order number: ${order.number}`,
+      '',
+      ...productLines(order),
+      '',
+      "You haven't been charged. Within 3 business days, expect an invoice through Square, or a question about your order.",
+      '',
+      'To change or cancel this order, reply to this email. If you did not place it, you can ignore this email.',
+    ].join('\n'),
+  };
+}
+
+async function sendEmail(email: Email, env: Env): Promise<void> {
+  // Strip line breaks so user input can't add email headers.
+  const subject = email.subject.replace(/[\r\n]+/g, ' ');
+  const { text } = email;
 
   if (env.EMAIL_DRY_RUN === 'true') {
     console.log(
-      `order: EMAIL_DRY_RUN, not sending.\nSubject: ${subject}\n${text}`,
+      `order: EMAIL_DRY_RUN, not sending.\nTo: ${email.to === 'ryan' ? 'Ryan' : email.to.customer}\nSubject: ${subject}\n${text}`,
     );
     return;
   }
@@ -188,17 +347,19 @@ async function sendEmail(input: OrderInput, env: Env): Promise<void> {
 
   // TODO(email): adjust the request to match your email provider's API.
   // This shape (Bearer token + JSON with from/to/subject/text/reply_to) is
-  // common, but field names differ between providers. Check their docs.
+  // Resend's. Field names differ between providers. Check their docs.
   const res = await fetch(env.EMAIL_API_URL, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${env.EMAIL_API_KEY}`,
       'Content-Type': 'application/json',
+      // Some email APIs refuse requests without one, and Workers don't add it.
+      'User-Agent': 'hearing-solutions-site',
     },
     body: JSON.stringify({
       from: env.EMAIL_FROM,
-      to: [env.EMAIL_TO],
-      reply_to: input.email,
+      to: [email.to === 'ryan' ? env.EMAIL_TO : email.to.customer],
+      reply_to: email.replyTo ?? env.EMAIL_TO,
       subject,
       text,
     }),

@@ -1,6 +1,69 @@
 .form {
   max-width: 32rem; /* same as the fields */
 }
+.form h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-xl);
+}
+.form > h2,
+.part {
+  margin-top: var(--space-xl);
+}
+
+/* A group of fields that belongs to orders only. */
+.part {
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0; /* lets the fieldset shrink at 320px */
+}
+.part legend {
+  padding: 0;
+}
+
+.products {
+  border-bottom: var(--border-width) solid var(--color-rule);
+}
+.product {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-md);
+  padding-block: var(--space-sm);
+  border-top: var(--border-width) solid var(--color-rule);
+}
+.product > :first-child {
+  flex: 1 1 11rem;
+}
+.product p {
+  margin: 0;
+}
+.productName {
+  font-weight: var(--weight-semibold);
+}
+.product .quantity {
+  width: 6rem;
+  margin: 0;
+}
+
+.total {
+  margin-block: var(--space-sm) var(--space-md);
+}
+.total p {
+  margin: 0;
+}
+.total p:first-child {
+  font-size: var(--text-lg);
+}
+
+.zip {
+  max-width: 10rem;
+}
+
+.orderNumber {
+  white-space: nowrap;
+}
 
 /* Turnstile runs in "interaction-only" mode: most visitors never see it, so
    no space is reserved. The radio group above already leaves --space-md.
@@ -8,8 +71,4 @@
    button (the button moves down once, only for those visitors). */
 .turnstile iframe {
   margin-bottom: var(--space-md);
-}
-
-.confirmation {
-  margin-top: var(--space-md);
 }

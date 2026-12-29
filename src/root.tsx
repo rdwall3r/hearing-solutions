@@ -19,6 +19,7 @@ import {
   type NavItem,
 } from '~/design-system';
 import { Placeholder } from '~/components/Placeholder';
+import { QUESTION_PATH } from '~/lib/order';
 import { SITE } from '~/lib/site';
 import site from '~/styles/site.module.css';
 
@@ -80,7 +81,7 @@ function SiteFooter() {
           <Link to="/about">About</Link>
         </li>
         <li>
-          <Link to="/order">Contact</Link>
+          <Link to={QUESTION_PATH}>Contact</Link>
         </li>
         <li>
           <Link to="/accessibility">Accessibility</Link>

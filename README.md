@@ -8,6 +8,7 @@ offers a few local services by appointment in Greater Kansas City.
 - **Fully pre-rendered**: every content page is static HTML in `build/client`
 - **Plain CSS**: CSS Modules on top of design tokens (CSS custom properties)
 - **Cloudflare Pages** for hosting, plus one Pages Function for the order form
+- **Square invoices** for payment, sent by hand. The site charges nothing
 
 All page copy is placeholder text marked `TODO(copy)`. It shows on the page in
 a dashed box. Find everything left to do with:
@@ -107,15 +108,30 @@ src/
 | `TURNSTILE_SECRET_KEY`    | Pages Function  | **Yes** | Turnstile secret key. Without it, every submission fails. |
 | `EMAIL_API_URL`           | Pages Function  | No      | Your email provider's "send" endpoint.                    |
 | `EMAIL_API_KEY`           | Pages Function  | **Yes** | Your email provider's API key.                            |
-| `EMAIL_TO`                | Pages Function  | No      | Where inquiries are delivered (Ryan's inbox).             |
+| `EMAIL_TO`                | Pages Function  | No      | Where orders and questions go (Ryan's inbox).             |
 | `EMAIL_FROM`              | Pages Function  | No      | A sender address verified with the email provider.        |
 | `EMAIL_DRY_RUN`           | Pages Function  | No      | `true` logs emails instead of sending them.               |
 
 `VITE_TURNSTILE_SITE_KEY` is read at **build** time, so set it for the build
 environment. The rest are read by the function at request time.
 
-The email request in `functions/api/order.ts` (`sendEmail`) is a stub marked
-`TODO(email)`. Adjust the JSON body and headers to match your provider's API.
+For another email provider, adjust the JSON body and headers in `sendEmail`
+(`functions/api/order.ts`), marked `TODO(email)`.
+
+The request uses [Resend](https://resend.com/docs/api-reference/emails/send-email)'s
+field names. For Resend, set `EMAIL_API_URL` to `https://api.resend.com/emails`.
+
+### How an order works
+
+1. The customer picks quantities on `/order` and gives a mailing address. OTC
+   hearing aids also need a confirmation that the buyer and user are 18 or
+   older (21 CFR 800.30(g)).
+2. The Pages Function checks the order against `/order-products.json`, which
+   the build writes from `content/products/`, and gives it a number such as
+   `261229-4821` (the date, then four random digits).
+3. Ryan gets the order by email, and the customer gets a copy.
+4. Ryan checks stock and shipping, then sends an invoice from Square with the
+   order number in its title. Square shows which invoices are paid.
 
 ### Testing the order form locally
 

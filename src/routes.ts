@@ -9,6 +9,7 @@ export default [
   route("about", "routes/about.tsx"),
   route("order", "routes/order.tsx"),
   route("order/thanks", "routes/order-thanks.tsx"),
+  route("order-products.json", "routes/order-products.ts"),
   route("accessibility", "routes/accessibility.tsx"),
   // Anything else. Served from 404.html on Cloudflare Pages (see scripts/postbuild.mjs).
   route("*", "routes/not-found.tsx"),

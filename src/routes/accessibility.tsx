@@ -1,6 +1,7 @@
 import type { Route } from "./+types/accessibility";
 import { Link } from "~/design-system";
 import { Placeholder } from "~/components/Placeholder";
+import { QUESTION_PATH } from "~/lib/order";
 import { pageMeta } from "~/lib/site";
 
 export function meta({}: Route.MetaArgs) {
@@ -27,7 +28,7 @@ export default function Accessibility() {
       <h2>Feedback</h2>
       <Placeholder>how to report a problem and the expected response time.</Placeholder>
       <p>
-        <Link to="/order">Contact Ryan</Link>
+        <Link to={QUESTION_PATH}>Contact Ryan</Link>
       </p>
 
       <Placeholder>date this statement was last reviewed.</Placeholder>

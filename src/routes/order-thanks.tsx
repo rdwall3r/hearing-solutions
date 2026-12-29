@@ -6,7 +6,7 @@ import { pageMeta } from '~/lib/site';
 // same confirmation appears in place on /order.
 export function meta({}: Route.MetaArgs) {
   return [
-    ...pageMeta('Message sent', 'Your message was sent.'),
+    ...pageMeta('Form sent', 'Your order or question was sent.'),
     { name: 'robots', content: 'noindex' },
   ];
 }
@@ -14,10 +14,13 @@ export function meta({}: Route.MetaArgs) {
 export default function OrderThanks() {
   return (
     <>
-      <h1>Message sent</h1>
+      <h1>Form sent</h1>
       <Notice tone="success">
         {/* TODO(copy): review the confirmation wording. */}
-        <p>Thanks. Expect a response within three business days.</p>
+        <p>
+          Thanks. Expect a response within three business days. If you ordered,
+          you haven’t been charged.
+        </p>
       </Notice>
       <p>
         <Link to="/products">Back to products</Link>
