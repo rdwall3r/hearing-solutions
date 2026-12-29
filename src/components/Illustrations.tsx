@@ -38,11 +38,14 @@ export function RemoteVisitArt() {
     <svg className={styles.art} viewBox="0 0 400 230" aria-hidden="true" focusable="false">
       <path d="M62 12H338C350 12 358 20 358 32V194H42V32C42 20 50 12 62 12Z" fill="#23352f" />
       <rect x="56" y="26" width="288" height="156" rx="4" fill="#8fd6c5" />
-      <path d="M128 182C130 146 158 132 200 132C242 132 270 146 272 182Z" fill="#1a2c66" />
-      <path d="M184 108H216V138C216 150 184 150 184 138Z" fill="#a8694f" />
-      <ellipse cx="200" cy="88" rx="33" ry="40" fill="#c68768" />
-      <path d="M165 86C160 48 180 38 202 38C228 38 242 56 235 88C230 70 220 64 204 64C186 64 172 66 165 86Z" fill="#e9e9ee" />
-      <path d="M234 76C244 76 245 98 234 102" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      <path d="M116 182C118 152 154 139 200 139C246 139 282 152 284 182Z" fill="#1a2c66" />
+      <circle cx="200" cy="83" r="45" fill="#1a2c66" />
+      {/* The hearing aid: its body behind the ear, and a wire into the ear. */}
+      <g transform="translate(-50 -17) scale(1.22)">
+        <path d="M223 66C235 66 240 78 236 91C234 98 228 101 224 98C221 95 225 90 225 83C225 77 219 74 217 71C216 68 219 66 223 66Z" fill="#fff" />
+        <path d="M219 69C208 68 204 76 207 84" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="208" cy="87" r="5" fill="#fff" />
+      </g>
       <path d="M12 194H388C388 210 376 218 360 218H40C24 218 12 210 12 194Z" fill="#3f685b" />
       </svg>
   );
