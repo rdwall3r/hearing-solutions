@@ -104,18 +104,44 @@
   }
 }
 
-/* Auracast and hearing loops, under the tiles. */
+/* Auracast and hearing loops, under the tiles. On phones the icon sits beside
+   the title, like the tiles above. With more room it becomes a large drawing
+   in its own column on the right. */
 .listening {
-  margin-top: var(--space-sm);
-}
-.listeningTitle {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-xs);
+  justify-items: start;
+  gap: var(--space-xs) var(--space-sm);
+  margin-top: var(--space-sm);
 }
 .listening h3 {
   margin: 0;
+}
+.listening p {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-2xs);
+}
+.listening a {
+  grid-column: 1 / -1;
+}
+@media (min-width: 48em) {
+  .listening {
+    grid-template-columns: 1fr auto;
+    column-gap: var(--space-xl);
+  }
+  .listening > :not(.listeningIcon) {
+    grid-column: 1;
+  }
+  .listeningIcon {
+    grid-area: 1 / 2 / span 3;
+    margin-inline-end: var(--space-lg);
+  }
+  .listeningIcon svg {
+    width: 8.5rem;
+    height: 8.5rem;
+    stroke-width: 1.7; /* thinner, since it scales up with the drawing */
+  }
 }
 
 /* ---- Remote ------------------------------------------------------------- */

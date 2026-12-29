@@ -76,17 +76,15 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <div className={`${site.panel} ${site.callout} ${styles.listening}`}>
-          <div>
-            <div className={styles.listeningTitle}>
-              <CategoryIcon slug={PANEL.slug} />
-              <h3>{PANEL.label}</h3>
-            </div>
-            <p>
-              Sound from a TV, a stage, or a service counter, sent straight to
-              your hearing aids or listening device.
-            </p>
+        <div className={`${site.panel} ${styles.listening}`}>
+          <div className={styles.listeningIcon}>
+            <CategoryIcon slug={PANEL.slug} />
           </div>
+          <h3>{PANEL.label}</h3>
+          <p>
+            Sound from a TV, a stage, or a service counter, sent straight to
+            your hearing aids or listening device.
+          </p>
           <Link to={`/products/${PANEL.slug}`} variant="button-secondary">
             How they work
           </Link>
