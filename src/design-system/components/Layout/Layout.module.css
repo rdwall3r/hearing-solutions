@@ -47,6 +47,13 @@
   flex: none;
   width: 1.6em;
 }
+/* Grows slightly with the link's hover and keyboard focus, like the theme
+   toggle. A transform, so nothing beside it moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .siteName:is(:hover, :focus-visible) .logo {
+    transform: scale(1.1);
+  }
+}
 /* Larger where the name wraps, to match its height on two lines. */
 @media (max-width: 46.24em) {
   .logo {
