@@ -32,7 +32,7 @@ export function HearingAidPairArt() {
   );
 }
 
-/** A person wearing a hearing aid, on a laptop video call. */
+/** A person on a laptop video call. */
 export function RemoteVisitArt() {
   return (
     <svg className={styles.art} viewBox="0 0 400 230" aria-hidden="true" focusable="false">
@@ -40,12 +40,6 @@ export function RemoteVisitArt() {
       <rect x="56" y="26" width="288" height="156" rx="4" fill="#8fd6c5" />
       <path d="M116 182C118 152 154 139 200 139C246 139 282 152 284 182Z" fill="#1a2c66" />
       <circle cx="200" cy="83" r="45" fill="#1a2c66" />
-      {/* The hearing aid: its body behind the ear, and a wire into the ear. */}
-      <g transform="translate(-50 -17) scale(1.22)">
-        <path d="M223 66C235 66 240 78 236 91C234 98 228 101 224 98C221 95 225 90 225 83C225 77 219 74 217 71C216 68 219 66 223 66Z" fill="#fff" />
-        <path d="M219 69C208 68 204 76 207 84" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="208" cy="87" r="5" fill="#fff" />
-      </g>
       <path d="M12 194H388C388 210 376 218 360 218H40C24 218 12 210 12 194Z" fill="#3f685b" />
       </svg>
   );
