@@ -77,7 +77,7 @@ export default function Home() {
             <h3>Auracast and hearing loops</h3>
             <p>
               Sound from a TV, a stage, or a service counter, sent straight to
-              your hearing aids.
+              your hearing aids or listening device.
             </p>
           </div>
           <Link
@@ -136,7 +136,7 @@ export default function Home() {
           </h2>
           <p className={site.lede}>
             I run a small operation in {SITE.location}. I am committed to
-            conscientious and effective service. See my{' '}
+            effective and conscientious service. See my{' '}
             <Link to="/about">about page</Link> to learn more.
           </p>
           <dl className={styles.credentials}>

@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { focusOn } from "../../stories/focus";
-import { Notice } from "./Notice";
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { focusOn } from '../../stories/focus';
+import { Notice } from './Notice';
 
 const meta = {
-  title: "Components/Notice",
+  title: 'Components/Notice',
   component: Notice,
   args: {
-    tone: "info",
-    title: "Heads up",
+    tone: 'info',
+    title: 'Heads up',
     children: <p>Body text for the notice.</p>,
   },
 } satisfies Meta<typeof Notice>;
@@ -17,27 +17,27 @@ type Story = StoryObj<typeof meta>;
 export const Info: Story = {};
 export const OtcWarning: Story = {
   args: {
-    tone: "warning",
-    title: "Over-the-counter hearing aid",
+    tone: 'warning',
+    title: 'Over-the-counter hearing aid',
     children: (
       <p>
-        This device is intended for adults age 18 and older with perceived mild to moderate
-        hearing loss.
+        This device is intended for adults age 18 and older with perceived mild
+        to moderate hearing loss.
       </p>
     ),
   },
 };
 export const Success: Story = {
   args: {
-    tone: "success",
-    title: "Message sent",
-    children: <p>Thanks. Ryan usually replies within a day or two.</p>,
+    tone: 'success',
+    title: 'Message sent',
+    children: <p>Thanks. Expect a response within three business days.</p>,
   },
 };
 /** The order form's error summary: focused on submit, links jump to fields. */
 export const ErrorSummary: Story = {
   args: {
-    tone: "error",
+    tone: 'error',
     title: "There's a problem",
     tabIndex: -1,
     children: (
@@ -58,6 +58,6 @@ export const FocusedErrorSummary: Story = {
 };
 export const FocusOnLinkInside: Story = {
   args: ErrorSummary.args,
-  play: focusOn("a"),
+  play: focusOn('a'),
 };
 export const WithoutTitle: Story = { args: { title: undefined } };

@@ -28,7 +28,8 @@ export function AuracastAndLoops() {
         </h2>
         <p className={site.lede}>
           Both send sound from a TV, a stage, or a service counter straight to
-          your hearing aids, so you hear more of it and less of the room.
+          your hearing aids or listening device, so you hear more of it and less
+          of the room.
         </p>
 
         <div className={styles.cards}>
@@ -76,8 +77,8 @@ export function AuracastAndLoops() {
               </dd>
               <dt>How you connect</dt>
               <dd>
-                Switch your hearing aid to its telecoil setting. There’s
-                nothing to pair.
+                Switch your hearing aid to its telecoil setting. There’s nothing
+                to pair.
               </dd>
               <dt>Good to know</dt>
               <dd>
@@ -97,8 +98,8 @@ export function AuracastAndLoops() {
             hearing aids, ask about both.
           </p>
           <Placeholder>
-            what Ryan offers for each: equipment, setup at home, installation
-            in venues, or advice, and the cost.
+            what Ryan offers for each: equipment, setup at home, installation in
+            venues, or advice, and the cost.
           </Placeholder>
           <p className={site.actions}>
             <Link to="/order" variant="button">

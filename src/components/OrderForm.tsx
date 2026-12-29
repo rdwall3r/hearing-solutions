@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
 import {
   Button,
   Notice,
@@ -7,7 +7,7 @@ import {
   TextField,
   Textarea,
   type SelectOption,
-} from "~/design-system";
+} from '~/design-system';
 import {
   CONTACT_METHODS,
   FIELD_IDS,
@@ -19,13 +19,13 @@ import {
   validateOrder,
   type OrderErrors,
   type OrderResponse,
-} from "~/lib/order";
-import styles from "./OrderForm.module.css";
+} from '~/lib/order';
+import styles from './OrderForm.module.css';
 
 // Cloudflare's public test key, which always passes. Set VITE_TURNSTILE_SITE_KEY
 // for production (see README).
 const TURNSTILE_SITE_KEY =
-  import.meta.env.VITE_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+  import.meta.env.VITE_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
 
 declare global {
   interface Window {
@@ -33,7 +33,7 @@ declare global {
   }
 }
 
-type Status = "idle" | "submitting" | "sent";
+type Status = 'idle' | 'submitting' | 'sent';
 
 /**
  * Progressive enhancement:
@@ -46,9 +46,9 @@ type Status = "idle" | "submitting" | "sent";
 export function OrderForm({ products }: { products: SelectOption[] }) {
   const [errors, setErrors] = useState<OrderErrors>({});
   const [formError, setFormError] = useState<string>();
-  const [status, setStatus] = useState<Status>("idle");
-  const [product, setProduct] = useState("");
-  const [sentName, setSentName] = useState("");
+  const [status, setStatus] = useState<Status>('idle');
+  const [product, setProduct] = useState('');
+  const [sentName, setSentName] = useState('');
   // Native browser validation stays on until JavaScript takes over.
   const [enhanced, setEnhanced] = useState(false);
   // Bumped on every failed submit so focus moves even if errors are unchanged.
@@ -59,16 +59,17 @@ export function OrderForm({ products }: { products: SelectOption[] }) {
 
   const productOptions: SelectOption[] = [
     ...products,
-    { value: LOCAL_SERVICE_VALUE, label: "A local service (by appointment)" },
-    { value: REMOTE_SERVICE_VALUE, label: "A remote service (by appointment)" },
+    { value: LOCAL_SERVICE_VALUE, label: 'A local service (by appointment)' },
+    { value: REMOTE_SERVICE_VALUE, label: 'A remote service (by appointment)' },
   ];
 
   useEffect(() => {
     setEnhanced(true);
     // Pre-fill the product from ?product=slug. This runs after hydration
     // because the pre-rendered HTML can't know the query string.
-    const fromUrl = new URLSearchParams(window.location.search).get("product");
-    if (fromUrl && productOptions.some((o) => o.value === fromUrl)) setProduct(fromUrl);
+    const fromUrl = new URLSearchParams(window.location.search).get('product');
+    if (fromUrl && productOptions.some((o) => o.value === fromUrl))
+      setProduct(fromUrl);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -77,12 +78,12 @@ export function OrderForm({ products }: { products: SelectOption[] }) {
   }, [attempt]);
 
   useEffect(() => {
-    if (status === "sent") confirmationRef.current?.focus();
+    if (status === 'sent') confirmationRef.current?.focus();
   }, [status]);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "submitting") return;
+    if (status === 'submitting') return;
 
     const formData = new FormData(event.currentTarget);
     const input = readOrder(formData);
@@ -96,23 +97,25 @@ export function OrderForm({ products }: { products: SelectOption[] }) {
     }
 
     setErrors({});
-    setStatus("submitting");
+    setStatus('submitting');
     try {
-      const response = await fetch("/api/order", {
-        method: "POST",
+      const response = await fetch('/api/order', {
+        method: 'POST',
         body: formData,
-        headers: { Accept: "application/json" },
+        headers: { Accept: 'application/json' },
       });
-      const result = (await response.json().catch(() => null)) as OrderResponse | null;
+      const result = (await response
+        .json()
+        .catch(() => null)) as OrderResponse | null;
       if (response.ok && result?.ok) {
         setSentName(input.name);
-        setStatus("sent");
+        setStatus('sent');
         return;
       }
       setErrors((result && !result.ok && result.errors) || {});
       setFormError(
         (result && !result.ok && result.formError) ||
-          "Sorry, something went wrong sending your message. Please try again.",
+          'Sorry, something went wrong sending your message. Please try again.',
       );
     } catch {
       setFormError(
@@ -120,11 +123,11 @@ export function OrderForm({ products }: { products: SelectOption[] }) {
       );
     }
     window.turnstile?.reset();
-    setStatus("idle");
+    setStatus('idle');
     setAttempt((n) => n + 1);
   }
 
-  if (status === "sent") {
+  if (status === 'sent') {
     return (
       <Notice
         ref={confirmationRef}
@@ -135,7 +138,8 @@ export function OrderForm({ products }: { products: SelectOption[] }) {
       >
         {/* TODO(copy): review the confirmation wording. */}
         <p>
-          Thanks{sentName ? `, ${sentName}` : ""}. Ryan usually replies within a day or two.
+          Thanks{sentName ? `, ${sentName}` : ''}. Expect a response within 3
+          business days.
         </p>
       </Notice>
     );
@@ -153,7 +157,11 @@ export function OrderForm({ products }: { products: SelectOption[] }) {
       className={styles.form}
     >
       {/* React 19 moves this into <head> and loads it once. */}
-      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+      <script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+      />
 
       {hasProblems && (
         <Notice
@@ -252,8 +260,8 @@ export function OrderForm({ products }: { products: SelectOption[] }) {
         />
       </div>
 
-      <Button type="submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending…" : "Send message"}
+      <Button type="submit" disabled={status === 'submitting'}>
+        {status === 'submitting' ? 'Sending…' : 'Send message'}
       </Button>
     </form>
   );
