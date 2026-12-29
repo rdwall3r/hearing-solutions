@@ -28,10 +28,17 @@ export default function About() {
             <dt>Missouri Hearing Instrument Specialist License (HIS)</dt>
             <dd>State of Missouri, license #{SITE.licenseNumber}</dd>
             <dd>
-              <Placeholder as="span">
-                how to verify the license (link to the state lookup).
-              </Placeholder>
+              <a href="https://mopro.mo.gov/license/s/license-search">
+                Verify my license with the state
+              </a>
             </dd>
+            <dd>Search by my name or license number.</dd>
+          </div>
+          <div>
+            <dt>
+              Certified Professional in Accessibility Core Competencies (CPACC)
+            </dt>
+            <dd>International Association of Accessibility Professionals</dd>
           </div>
           <div>
             <dt>
@@ -47,12 +54,6 @@ export default function About() {
             <dd>
               National Board for Certification in Hearing Instrument Sciences
             </dd>
-          </div>
-          <div>
-            <dt>
-              Certified Professional in Accessibility Core Competencies (CPACC)
-            </dt>
-            <dd>International Association of Accessibility Professionals</dd>
           </div>
         </dl>
         <p className={styles.cvLinks}>
