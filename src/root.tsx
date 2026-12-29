@@ -101,6 +101,8 @@ function Shell({ children }: { children: React.ReactNode }) {
 /**
  * After a client-side navigation, move focus to <main> so screen reader and
  * keyboard users start at the new page's content (like a full page load).
+ * If the link goes to a section of the new page (/services#hearing-tests),
+ * focus that section's heading instead.
  * Skipped on first load and for same-page #hash links.
  */
 function useFocusMainOnNavigate() {
@@ -111,9 +113,19 @@ function useFocusMainOnNavigate() {
       first.current = false;
       return;
     }
-    if (location.hash) return;
-    document.getElementById('main')?.focus({ preventScroll: true });
+    const target =
+      findSectionHeading(location.hash) ?? document.getElementById('main');
+    target?.focus({ preventScroll: true });
   }, [location.pathname]);
+}
+
+/** The heading of the section a #hash points to, made focusable by script. */
+function findSectionHeading(hash: string) {
+  const section = hash && document.getElementById(hash.slice(1));
+  if (!section) return null;
+  const heading = section.querySelector<HTMLElement>('h1, h2, h3, h4') ?? section;
+  heading.tabIndex = -1;
+  return heading;
 }
 
 export default function App() {
