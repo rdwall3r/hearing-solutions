@@ -78,7 +78,10 @@ export default function Home() {
         </ul>
         <div className={`${site.panel} ${site.callout} ${styles.listening}`}>
           <div>
-            <h3>{PANEL.label}</h3>
+            <div className={styles.listeningTitle}>
+              <CategoryIcon slug={PANEL.slug} />
+              <h3>{PANEL.label}</h3>
+            </div>
             <p>
               Sound from a TV, a stage, or a service counter, sent straight to
               your hearing aids or listening device.
