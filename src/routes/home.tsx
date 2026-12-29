@@ -80,14 +80,13 @@ export default function Home() {
           <div className={styles.listeningIcon}>
             <CategoryIcon slug={PANEL.slug} />
           </div>
-          <h3>{PANEL.label}</h3>
+          <h3>
+            <Link to={`/products/${PANEL.slug}`}>{PANEL.label}</Link>
+          </h3>
           <p>
             Sound from a TV, a stage, or a service counter, sent straight to
             your hearing aids or listening device.
           </p>
-          <Link to={`/products/${PANEL.slug}`} variant="button-secondary">
-            How they work
-          </Link>
         </div>
       </section>
 
