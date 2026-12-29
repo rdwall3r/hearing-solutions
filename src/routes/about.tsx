@@ -27,12 +27,6 @@ export default function About() {
           <div>
             <dt>Missouri Hearing Instrument Specialist License (HIS)</dt>
             <dd>State of Missouri, license #{SITE.licenseNumber}</dd>
-            <dd>
-              <a href="https://mopro.mo.gov/license/s/license-search">
-                Verify my license with the state
-              </a>
-            </dd>
-            <dd>Search by my name or license number.</dd>
           </div>
           <div>
             <dt>
@@ -49,8 +43,8 @@ export default function About() {
           </div>
           <div>
             <dt>
-              Board Certification in Hearing Instrument Sciences (BC-HIS), 2014
-              to 2019
+              Board Certification in Hearing Instrument Sciences (BC-HIS,
+              expired)
             </dt>
             <dd>
               National Board for Certification in Hearing Instrument Sciences
@@ -70,6 +64,11 @@ export default function About() {
         a note that R.D. Waller Hearing Solutions is Ryan's personal side
         project, not a company.
       </Placeholder>
+
+      <p className={styles.business}>
+        R.D. Waller Hearing Solutions is a business of R.D. Waller Enterprises,
+        LLC.
+      </p>
     </>
   );
 }
