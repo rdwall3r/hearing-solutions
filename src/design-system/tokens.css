@@ -28,6 +28,7 @@
   --blue-900: #111d47;
 
   --spruce-100: #e0ebe5;
+  --spruce-200: #c9ddd3;
   --spruce-700: #2f5548;
   --spruce-800: #234238;
   --seafoam-700: #2b8a79; /* logo arrows on light backgrounds */
@@ -53,6 +54,7 @@
   --cornflower-200: #c6d6ff;
   --seafoam-300: #8fd6c5;
   --seafoam-200: #b5e6da;
+  --spruce-900: #21473d;
   --spruce-950: #15302a;
   --coral-300: #ffab9d;
   --maroon-950: #3a1a17;
@@ -96,6 +98,7 @@
   /* Services get their own tint so they read as separate from the shop */
   --color-service: var(--spruce-700);
   --color-service-bg: var(--spruce-100);
+  --color-service-bg-hover: var(--spruce-200); /* rows of links */
 
   /* Tags (e.g. "OTC hearing aid" on product cards): plain labels */
   --color-tag: var(--ink-950);
@@ -254,6 +257,7 @@
 
     --color-service: var(--seafoam-300);
     --color-service-bg: var(--spruce-950);
+    --color-service-bg-hover: var(--spruce-900);
     --color-tag: var(--paper-200);
     --color-tag-bg: var(--midnight-900);
 
@@ -305,6 +309,7 @@
 
   --color-service: var(--seafoam-300);
   --color-service-bg: var(--spruce-950);
+  --color-service-bg-hover: var(--spruce-900);
   --color-tag: var(--paper-200);
   --color-tag-bg: var(--midnight-900);
 

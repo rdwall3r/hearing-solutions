@@ -123,7 +123,9 @@
   }
 }
 
-/* A list of links or items with a line between each. */
+/* A list of links with a line between each. The links fill their rows and have
+   no underlines, which would compete with the lines. An arrow marks each one
+   as a link, since hover shading alone would miss touch and keyboard users. */
 .ruledList > li {
   border-top: var(--border-width) solid var(--color-service);
   font-size: var(--text-lg);
@@ -134,8 +136,25 @@
   border-bottom: var(--border-width) solid var(--color-service);
 }
 .ruledList a {
-  display: block;
-  padding-block: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-2xs);
+  text-decoration: none;
+}
+.ruledList a::after {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  margin-inline-end: 0.2em;
+  border: solid currentColor;
+  border-width: 0.14em 0.14em 0 0;
+  transform: rotate(45deg);
+}
+.ruledList a:is(:hover, :focus-visible) {
+  background: var(--color-service-bg-hover);
 }
 
 /* Buttons that jump to a section further down the page. */
