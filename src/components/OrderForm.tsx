@@ -41,9 +41,16 @@ const TURNSTILE_SITE_KEY =
 
 const QUANTITIES = Array.from({ length: MAX_QUANTITY + 1 }, (_, n) => n);
 
+interface TurnstileApi {
+  render: (el: HTMLElement, options: Record<string, string>) => string;
+  reset: (widget?: string) => void;
+  remove: (widget: string) => void;
+}
+
 declare global {
   interface Window {
-    turnstile?: { reset: (widget?: string | HTMLElement) => void };
+    turnstile?: TurnstileApi;
+    onTurnstileLoad?: () => void;
   }
 }
 
@@ -192,13 +199,6 @@ export function OrderForm({ products }: { products: OrderProduct[] }) {
       onSubmit={handleSubmit}
       className={styles.form}
     >
-      {/* React 19 moves this into <head> and loads it once. */}
-      <script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-        async
-        defer
-      />
-
       {hasProblems && (
         <Notice
           ref={summaryRef}
@@ -444,15 +444,7 @@ export function OrderForm({ products }: { products: OrderProduct[] }) {
         error={errors.contactMethod}
       />
 
-      <div className={styles.turnstile}>
-        <div
-          className="cf-turnstile"
-          data-sitekey={TURNSTILE_SITE_KEY}
-          data-theme="light"
-          // Only show the checkbox to visitors Cloudflare isn't sure about.
-          data-appearance="interaction-only"
-        />
-      </div>
+      <Turnstile />
 
       {ordering && (
         <p>
@@ -465,6 +457,53 @@ export function OrderForm({ products }: { products: OrderProduct[] }) {
       </Button>
     </form>
   );
+}
+
+let turnstileLoading: Promise<TurnstileApi> | undefined;
+
+function loadTurnstile() {
+  turnstileLoading ??= new Promise((resolve) => {
+    window.onTurnstileLoad = () => resolve(window.turnstile!);
+    const script = document.createElement('script');
+    script.src =
+      'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+    script.async = true;
+    script.onerror = () => {
+      script.remove();
+      turnstileLoading = undefined; // try again next time the form shows
+    };
+    document.head.append(script);
+  });
+  return turnstileLoading;
+}
+
+/**
+ * Cloudflare's spam check. It adds the token field that /api/order needs.
+ *
+ * Drawn from an effect rather than by Cloudflare's automatic mode, which looks
+ * for the widget only once: it can run before React is ready, and it misses
+ * forms that show up later, such as after following a link to this page.
+ */
+function Turnstile() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let widget: string | undefined;
+    let gone = false;
+    loadTurnstile().then((api) => {
+      if (gone || !ref.current) return;
+      widget = api.render(ref.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'light',
+        // Only show the checkbox to visitors Cloudflare isn't sure about.
+        appearance: 'interaction-only',
+      });
+    });
+    return () => {
+      gone = true;
+      if (widget) window.turnstile?.remove(widget);
+    };
+  }, []);
+  return <div ref={ref} className={styles.turnstile} />;
 }
 
 /** Replaces the form once it's sent. Gets focus, so it's read out. */
