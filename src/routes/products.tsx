@@ -14,7 +14,7 @@ import {
   PLACEHOLDER_PHOTO,
 } from "~/components/CategoryParts";
 import { Placeholder } from "~/components/Placeholder";
-import { CATEGORIES, type Category } from "~/lib/categories";
+import { CATEGORIES } from "~/lib/categories";
 import { getProductsInCategory, productPath } from "~/lib/products.server";
 import { pageMeta } from "~/lib/site";
 import site from "~/styles/site.module.css";
@@ -99,17 +99,9 @@ function useCategoryFilter() {
   return [CATEGORIES.filter((c) => slugs.includes(c.slug)), pick] as const;
 }
 
-/** The line under the pills that says what's showing. */
-function describeResults(picked: Category[], count: number) {
-  const products = count === 1 ? "1 product" : `${count} products`;
-  if (picked.length === 0) return `Showing all ${products}`;
-  if (picked.length > 1)
-    return `Showing ${picked.length} categories with ${count > 0 ? products : "no products yet"}`;
-
-  const [{ slug, label }] = picked;
-  if (count > 0) return `Showing ${products} in ${label}`;
-  if (slug === "auracast-hearing-loops") return `Showing information about ${label}`;
-  return `No products in ${label} yet`;
+/** "1 product", "3 products" */
+function countOf(n: number, one: string, many: string) {
+  return `${n} ${n === 1 ? one : many}`;
 }
 
 export default function Products({ loaderData }: Route.ComponentProps) {
@@ -118,6 +110,9 @@ export default function Products({ loaderData }: Route.ComponentProps) {
     ({ category }) => picked.length === 0 || picked.some((c) => c.slug === category.slug),
   );
   const count = groups.reduce((total, { products }) => total + products.length, 0);
+  // Every pill turned on or off changes the number of categories, so this line
+  // always changes too, and screen readers announce it.
+  const status = `Showing ${countOf(count, "product", "products")} in ${countOf(groups.length, "category", "categories")}`;
 
   return (
     <>
@@ -131,7 +126,7 @@ export default function Products({ loaderData }: Route.ComponentProps) {
             options={CATEGORIES.map((c) => ({ value: c.slug, label: c.label }))}
             values={picked.map((c) => c.slug)}
             onChange={pick}
-            status={describeResults(picked, count)}
+            status={status}
           />
         </div>
       </div>
