@@ -6,6 +6,8 @@ import styles from "./RadioGroup.module.css";
 export interface RadioOption {
   value: string;
   label: string;
+  /** A sentence under the label. For panels. */
+  description?: string;
 }
 
 export interface RadioGroupProps {
@@ -24,6 +26,9 @@ export interface RadioGroupProps {
   onChange?: (value: string) => void;
   /** Lay options out side by side when there's room. */
   inline?: boolean;
+  /** Large panels, side by side when there's room. For a choice that decides
+      what comes next, with two options or so. */
+  panels?: boolean;
 }
 
 /**
@@ -42,6 +47,7 @@ export function RadioGroup({
   defaultValue,
   onChange,
   inline,
+  panels,
 }: RadioGroupProps) {
   const generated = useId();
   const id = idProp ?? generated;
@@ -63,7 +69,7 @@ export function RadioGroup({
         </p>
       )}
       {error && <FieldError id={errorId!}>{error}</FieldError>}
-      <div className={clsx(styles.options, { [styles.inline]: inline })}>
+      <div className={clsx(styles.options, { [styles.inline]: inline, [styles.panels]: panels })}>
         {options.map((option, index) => {
           const optionId = index === 0 ? id : `${id}-${option.value}`;
           return (
@@ -75,6 +81,7 @@ export function RadioGroup({
                 name={name}
                 value={option.value}
                 required={!optional}
+                aria-describedby={option.description ? `${optionId}-description` : undefined}
                 {...(value !== undefined
                   ? { checked: value === option.value, onChange: () => onChange?.(option.value) }
                   : {
@@ -83,6 +90,11 @@ export function RadioGroup({
                     })}
               />
               <label htmlFor={optionId}>{option.label}</label>
+              {option.description && (
+                <p id={`${optionId}-description`} className={styles.description}>
+                  {option.description}
+                </p>
+              )}
             </div>
           );
         })}

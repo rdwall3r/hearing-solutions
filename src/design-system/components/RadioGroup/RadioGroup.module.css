@@ -76,3 +76,53 @@
   border-color: var(--color-error);
   border-width: 3px;
 }
+
+/* Panels: the label's ::after covers the panel, so all of it is clickable. */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-sm);
+}
+.panels .option {
+  align-content: start;
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+}
+.panels .option label {
+  min-height: 0;
+  padding: 0 0 0 2.1rem;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+.panels .option label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.panels .radio {
+  inset-inline-start: var(--space-md);
+  inset-block-start: calc(var(--space-md) + 0.13rem);
+}
+.description {
+  margin: var(--space-2xs) 0 0;
+}
+/* Picked: tinted, with a border twice as thick as well as the filled radio.
+   The padding and radio make up for the thicker border, so nothing moves. */
+.panels .option:has(:checked) {
+  padding: calc(var(--space-md) - var(--border-width));
+  border: calc(2 * var(--border-width)) solid var(--color-primary);
+  background: var(--color-primary-tint);
+}
+.panels .radio:checked {
+  margin: calc(-1 * var(--border-width));
+}
+/* The focus ring goes around the whole panel. */
+.panels .option:has(:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.panels .radio:focus-visible {
+  outline: none;
+  box-shadow: none;
+}

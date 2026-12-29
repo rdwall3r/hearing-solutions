@@ -14,8 +14,16 @@
  */
 
 export const ORDER_KINDS = [
-  { value: "order", label: "Order products" },
-  { value: "question", label: "Ask a question or about a service" },
+  {
+    value: "order",
+    label: "Place an order",
+    description: "Choose products and get an invoice by email.",
+  },
+  {
+    value: "question",
+    label: "Ask a question",
+    description: "About a product, a service, or anything else.",
+  },
 ] as const;
 
 export type OrderKind = (typeof ORDER_KINDS)[number]["value"];

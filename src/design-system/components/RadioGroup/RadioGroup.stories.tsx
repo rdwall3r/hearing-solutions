@@ -28,3 +28,23 @@ export const FocusError: Story = {
   args: { error: "Choose how you'd like Ryan to get back to you." },
   play: focusOn("input"),
 };
+export const Panels: Story = {
+  args: {
+    panels: true,
+    name: "kind",
+    legend: "What would you like to do?",
+    defaultValue: "order",
+    options: [
+      {
+        value: "order",
+        label: "Place an order",
+        description: "Choose products and get an invoice by email.",
+      },
+      {
+        value: "question",
+        label: "Ask a question",
+        description: "About a product, a service, or anything else.",
+      },
+    ],
+  },
+};

@@ -229,7 +229,6 @@ export function OrderForm({ products }: { products: OrderProduct[] }) {
       )}
 
       {/* TODO(copy): review labels and hints. */}
-      <p>All fields are required unless marked “optional”.</p>
       <RadioGroup
         id={FIELD_IDS.kind}
         name="kind"
@@ -238,7 +237,9 @@ export function OrderForm({ products }: { products: OrderProduct[] }) {
         value={kind}
         onChange={changeKind}
         error={errors.kind}
+        panels
       />
+      <p>All fields are required unless marked “optional”.</p>
 
       <fieldset
         className={styles.part}
