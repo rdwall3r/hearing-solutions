@@ -191,6 +191,9 @@
   /* Height of buttons and other pills: 47px at base size, ~51px on wider
      screens. Keep it at 2.2rem (44px) or more. */
   --pill-height: 2.35rem;
+  /* Space at each end of a button. Small enough for the home page's two
+     buttons to share a row on most phones. */
+  --pill-padding: 0.9rem;
   --border-width: 2px;
 
   /* ---- Focus: strong, two-tone so it shows on light AND dark fills ------ */

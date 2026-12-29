@@ -7,7 +7,7 @@
   justify-content: center;
   gap: var(--space-2xs);
   min-height: var(--pill-height);
-  padding: var(--space-3xs) 1.25rem;
+  padding: var(--space-3xs) var(--pill-padding);
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);

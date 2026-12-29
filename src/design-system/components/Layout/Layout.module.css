@@ -123,7 +123,7 @@
 /* The main action, e.g. "Order or ask": a filled pill at the end of the nav. */
 .navLink.navAction {
   min-height: var(--pill-height);
-  padding-inline: 0.9rem;
+  padding-inline: var(--pill-padding);
   border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary);
