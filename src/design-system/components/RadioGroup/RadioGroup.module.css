@@ -80,7 +80,7 @@
 /* Panels: the label's ::after covers the panel, so all of it is clickable. */
 .panels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.75rem), 1fr));
   gap: var(--space-sm);
 }
 .panels .option {
