@@ -32,7 +32,12 @@
 .bandInner {
   max-width: var(--page-max);
   margin-inline: auto;
-  padding: var(--space-band) var(--gutter);
+  padding: var(--space-banner) var(--gutter);
+}
+/* The last line's margin would add to the space at the bottom. */
+.bandInner > :last-child,
+.bandInner.split > * > :last-child {
+  margin-bottom: 0;
 }
 .band h2 {
   margin-top: 0;

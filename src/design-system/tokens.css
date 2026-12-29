@@ -181,7 +181,11 @@
   --space-lg: 2rem;
   --space-xl: 3rem;
   --space-2xl: 4.5rem;
-  --space-band: clamp(2.5rem, 6vw, 4.5rem); /* top and bottom of page bands */
+  --space-band: clamp(2.5rem, 6vw, 4.5rem); /* between page sections */
+  /* Inside the full-width bands of color, top and bottom. With the space around
+     the text's own lines it looks like the space above and below the large logo
+     on the home page. */
+  --space-banner: 2.5rem;
 
   /* ---- Shape ------------------------------------------------------------ */
   --radius-sm: 4px;
