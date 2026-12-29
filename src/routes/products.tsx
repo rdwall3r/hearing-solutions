@@ -4,7 +4,7 @@ import type { Route } from "./+types/products";
 import { Link, ProductCard } from "~/design-system";
 import { CategoryFilter } from "~/components/CategoryFilter";
 import { Placeholder } from "~/components/Placeholder";
-import { CATEGORIES, getCategory } from "~/lib/categories";
+import { CATEGORIES, getCategory, type Category } from "~/lib/categories";
 import { getProductsInCategory, productPath } from "~/lib/products.server";
 import { pageMeta } from "~/lib/site";
 import site from "~/styles/site.module.css";
@@ -35,6 +35,53 @@ export function shouldRevalidate({
 }
 
 const ALL = "all";
+
+// TODO(photo): replace with real photos.
+const PHOTO = "/images/products/placeholder.svg";
+
+/**
+ * Cards for a category with no products, so every section has the same parts:
+ * heading, description, then cards with a photo, name, text and link.
+ */
+function cardsWithoutProducts(category: Category) {
+  if (category.slug === "auracast-hearing-loops") {
+    const page = `/products/${category.slug}`;
+    return [
+      {
+        title: "Auracast",
+        to: `${page}#auracast`,
+        imageSrc: PHOTO,
+        summary:
+          "A Bluetooth feature that broadcasts sound to every compatible device in range.",
+      },
+      {
+        title: "Hearing loops",
+        to: `${page}#hearing-loops`,
+        imageSrc: PHOTO,
+        summary:
+          "A wire around a room or at a counter that sends sound to hearing aids with a telecoil.",
+      },
+    ];
+  }
+  return [
+    {
+      title: `Ask about ${category.label.toLowerCase()}`,
+      to: "/order",
+      imageSrc: PHOTO,
+      summary: "No products listed yet. Tell us what you’re looking for.",
+    },
+  ];
+}
+
+/** Descriptions still to be written show in the usual dashed box. */
+function CategoryDescription({ text }: { text: string }) {
+  const todo = "TODO(copy): ";
+  return text.startsWith(todo) ? (
+    <Placeholder>{text.slice(todo.length)}</Placeholder>
+  ) : (
+    <p>{text}</p>
+  );
+}
 
 /**
  * The category picked in the URL (/products?category=alerting), so a filtered
@@ -109,7 +156,8 @@ export default function Products({ loaderData }: Route.ComponentProps) {
           <h2 id={`cat-${category.slug}`}>
             <Link to={`/products/${category.slug}`}>{category.label}</Link>
           </h2>
-          {products.length > 0 ? (
+          <div>
+            <CategoryDescription text={category.description} />
             <ul role="list" className={`list-reset ${site.grid}`}>
               {products.map((p) => (
                 <li key={p.slug}>
@@ -126,19 +174,14 @@ export default function Products({ loaderData }: Route.ComponentProps) {
                   />
                 </li>
               ))}
+              {products.length === 0 &&
+                cardsWithoutProducts(category).map((card) => (
+                  <li key={card.title}>
+                    <ProductCard {...card} headingLevel={3} />
+                  </li>
+                ))}
             </ul>
-          ) : category.slug === "auracast-hearing-loops" ? (
-            <div>
-              <p>{category.description}</p>
-              <p>
-                <Link to={`/products/${category.slug}`}>
-                  How they work, for individuals and organizations
-                </Link>
-              </p>
-            </div>
-          ) : (
-            <p>No products in this category yet.</p>
-          )}
+          </div>
         </section>
       ))}
     </>

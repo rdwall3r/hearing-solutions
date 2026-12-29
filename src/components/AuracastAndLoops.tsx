@@ -68,7 +68,7 @@ export function AuracastAndLoops() {
           </h2>
 
           <div className={styles.cards}>
-            <div className={styles.card}>
+            <div id="auracast" className={styles.card}>
               <AuracastArt />
               <h3>Auracast</h3>
               <p>
@@ -95,7 +95,7 @@ export function AuracastAndLoops() {
               </dl>
             </div>
 
-            <div className={styles.card}>
+            <div id="hearing-loops" className={styles.card}>
               <HearingLoopArt />
               <h3>Hearing loops</h3>
               <p>

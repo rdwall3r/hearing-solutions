@@ -4,11 +4,12 @@ import styles from "./ProductCard.module.css";
 
 export interface ProductCardProps {
   title: string;
-  brand: string;
-  /** Path to the product page. */
+  /** Path to the product page, or to wherever the card leads. */
   to: string;
-  price: number;
-  inStock: boolean;
+  /** Leave out brand, price and inStock for a card that isn't a product. */
+  brand?: string;
+  price?: number;
+  inStock?: boolean;
   otc?: boolean;
   /** Image path. The image is decorative in the card because the title says what it is. */
   imageSrc?: string;
@@ -32,6 +33,7 @@ export function ProductCard({
   summary,
   headingLevel = 3,
 }: ProductCardProps) {
+  const hasFacts = price !== undefined || inStock !== undefined || otc;
   const Heading = `h${headingLevel}` as const;
   return (
     <article className={styles.card}>
@@ -43,24 +45,30 @@ export function ProductCard({
       {imageSrc && (
         <img className={styles.image} src={imageSrc} alt="" width={480} height={360} loading="lazy" />
       )}
-      <p className={styles.brand}>{brand}</p>
+      {brand && <p className={styles.brand}>{brand}</p>}
       {summary && <p className={styles.summary}>{summary}</p>}
-      <dl className={styles.facts}>
-        <div>
-          <dt className="visually-hidden">Price</dt>
-          <dd className={styles.price}>{formatPrice(price)}</dd>
-        </div>
-        <div>
-          <dt className="visually-hidden">Availability</dt>
-          <dd>{inStock ? "In stock" : "Out of stock"}</dd>
-        </div>
-        {otc && (
-          <div>
-            <dt className="visually-hidden">Type</dt>
-            <dd className={styles.tag}>OTC hearing aid</dd>
-          </div>
-        )}
-      </dl>
+      {hasFacts && (
+        <dl className={styles.facts}>
+          {price !== undefined && (
+            <div>
+              <dt className="visually-hidden">Price</dt>
+              <dd className={styles.price}>{formatPrice(price)}</dd>
+            </div>
+          )}
+          {inStock !== undefined && (
+            <div>
+              <dt className="visually-hidden">Availability</dt>
+              <dd>{inStock ? "In stock" : "Out of stock"}</dd>
+            </div>
+          )}
+          {otc && (
+            <div>
+              <dt className="visually-hidden">Type</dt>
+              <dd className={styles.tag}>OTC hearing aid</dd>
+            </div>
+          )}
+        </dl>
+      )}
     </article>
   );
 }
