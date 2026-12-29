@@ -93,9 +93,9 @@ export function HearingLoopArt() {
 const ICON_PATHS: Partial<Record<CategorySlug, string>> = {
   'assistive-listening':
     'M6 10H42V34H6ZM16 42H32M24 34V42M17 22V22M23 18C25 20 25 24 23 26M29 15C33 19 33 25 29 29',
-  // One source (the solid dot in CategoryIcon) reaching several listeners.
+  // One source reaching several listeners.
   'auracast-hearing-loops':
-    'M17 13A9.5 9.5 0 0 0 31 13M12.5 18.5A16.5 16.5 0 0 0 35.5 18.5M6 31.5A4 4 0 1 0 14 31.5A4 4 0 1 0 6 31.5M34 31.5A4 4 0 1 0 42 31.5A4 4 0 1 0 34 31.5M3 45A7 7 0 0 1 17 45M31 45A7 7 0 0 1 45 45',
+    'M21 6A3 3 0 1 0 27 6A3 3 0 1 0 21 6M17 13A9.5 9.5 0 0 0 31 13M12.5 18.5A16.5 16.5 0 0 0 35.5 18.5M6 31.5A4 4 0 1 0 14 31.5A4 4 0 1 0 6 31.5M34 31.5A4 4 0 1 0 42 31.5A4 4 0 1 0 34 31.5M3 45A7 7 0 0 1 17 45M31 45A7 7 0 0 1 45 45',
   alerting:
     'M12 34C15 30 15 26 15 21A9 9 0 0 1 33 21C33 26 33 30 36 34ZM21 39A3.5 3.5 0 0 0 27 39M7 14C5 18 5 22 6 26M41 14C43 18 43 22 42 26',
   'hearing-protection':
@@ -115,9 +115,6 @@ export function CategoryIcon({ slug }: { slug: CategorySlug }) {
       focusable="false"
     >
       <path d={path} />
-      {slug === 'auracast-hearing-loops' && (
-        <circle cx="24" cy="6" r="3" className={styles.solid} />
-      )}
     </svg>
   );
 }
