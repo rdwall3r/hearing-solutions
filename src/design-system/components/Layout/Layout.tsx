@@ -86,6 +86,7 @@ export function Layout({
                       // width, so weight changes don't shift the nav.
                       data-label={item.label}
                       end={item.to === '/'}
+                      onClick={menu.onPick}
                     >
                       <span>{item.label}</span>
                     </NavLink>
@@ -112,8 +113,9 @@ export function Layout({
 /**
  * State for the small-screen menu. `state` is undefined until after
  * hydration, so server-rendered and no-JS pages always show the full nav.
- * Closes on navigation, on Escape (returning focus to the button), and when
- * the user clicks, taps or tabs anywhere outside the header.
+ * Closes on navigation, on picking the current page or pressing Escape (both
+ * return focus to the button), and when the user clicks, taps or tabs anywhere
+ * outside the header.
  */
 function useMenuDisclosure() {
   const [state, setState] = useState<'open' | 'closed'>();
@@ -150,6 +152,13 @@ function useMenuDisclosure() {
     buttonRef,
     headerRef,
     navId,
+    /** Picking the current page doesn't change the path, so close it here. */
+    onPick: (event: React.MouseEvent<HTMLAnchorElement>) => {
+      if (state !== 'open') return;
+      if (event.currentTarget.getAttribute('aria-current') !== 'page') return;
+      setState('closed');
+      buttonRef.current?.focus();
+    },
     toggle: () => setState((s) => (s === 'open' ? 'closed' : 'open')),
   };
 }
