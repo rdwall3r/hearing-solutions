@@ -6,8 +6,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2xs);
-  min-height: 2.75rem; /* 55px at base size — well above the 24px target */
-  padding: var(--space-3xs) var(--space-md);
+  min-height: var(--pill-height);
+  padding: var(--space-3xs) 1.25rem;
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);

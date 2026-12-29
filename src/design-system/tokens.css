@@ -188,6 +188,9 @@
   --radius-md: 12px;
   --radius-lg: 24px;
   --radius-pill: 999px; /* buttons */
+  /* Height of buttons and other pills: 47px at base size, ~51px on wider
+     screens. Keep it at 2.2rem (44px) or more. */
+  --pill-height: 2.35rem;
   --border-width: 2px;
 
   /* ---- Focus: strong, two-tone so it shows on light AND dark fills ------ */

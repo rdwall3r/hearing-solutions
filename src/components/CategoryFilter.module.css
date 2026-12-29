@@ -32,8 +32,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
-  min-height: 2.75rem;
-  padding: var(--space-3xs) var(--space-sm) var(--space-3xs) var(--space-xs);
+  min-height: var(--pill-height);
+  padding: var(--space-3xs) 0.85rem var(--space-3xs) 0.65rem;
   border: var(--border-width) solid var(--color-primary);
   border-radius: var(--radius-pill);
   color: var(--color-primary);

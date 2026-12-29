@@ -122,8 +122,8 @@
 
 /* The main action, e.g. "Order or ask": a filled pill at the end of the nav. */
 .navLink.navAction {
-  min-height: 2.5rem;
-  padding-inline: var(--space-sm);
+  min-height: var(--pill-height);
+  padding-inline: 0.9rem;
   border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary);
