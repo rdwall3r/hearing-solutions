@@ -99,7 +99,13 @@ function SiteFooter() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <SiteLayout siteName={SITE.name} nav={NAV} footer={<SiteFooter />}>
+    <SiteLayout
+      siteName={SITE.name}
+      nav={NAV}
+      footer={<SiteFooter />}
+      // The year is set each time the site is built.
+      footerNote={`© ${new Date().getFullYear()} R.D. Waller Enterprises, LLC`}
+    >
       {children}
     </SiteLayout>
   );

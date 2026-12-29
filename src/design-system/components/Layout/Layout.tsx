@@ -19,6 +19,8 @@ export interface LayoutProps {
   siteName: string;
   nav: NavItem[];
   footer?: React.ReactNode;
+  /** Small print, e.g. a copyright line. Plain text. */
+  footerNote?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -38,6 +40,7 @@ export function Layout({
   siteName,
   nav,
   footer,
+  footerNote,
   children,
 }: LayoutProps) {
   const menu = useMenuDisclosure();
@@ -104,6 +107,13 @@ export function Layout({
         <div className={styles.inner}>
           <div className={styles.footerContent}>{footer}</div>
           <ThemeToggle className={styles.themeToggle} />
+          {footerNote && (
+            // The note may hold the year, which can differ from the
+            // pre-rendered page's after New Year.
+            <p className={styles.footerNote} suppressHydrationWarning>
+              {footerNote}
+            </p>
+          )}
         </div>
       </footer>
     </div>

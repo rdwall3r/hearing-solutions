@@ -254,8 +254,9 @@
    toggle onto its own row. */
 .footer .inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 0 var(--space-sm);
 }
 .footerContent {
   flex: 1 1 0;
@@ -269,5 +270,30 @@
     inset-block: 0;
     margin-block: auto; /* level with the links */
     inset-inline-end: var(--gutter);
+  }
+}
+/* The small print gets its own row at the bottom, centered once the links are. */
+.footerNote {
+  flex: 1 0 100%;
+  max-width: none;
+  margin: var(--space-3xs) 0 0;
+  font-size: var(--text-sm);
+}
+@media (min-width: 48em) {
+  .footerNote {
+    text-align: center;
+  }
+}
+/* With room to spare it moves to the left edge, opposite the theme toggle, so
+   the links stay centered.
+   ⚠ If the note or the footer links get longer, re-measure and raise this. */
+@media (min-width: 78em) {
+  .footerNote {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--gutter);
+    display: flex;
+    margin: 0;
+    align-items: center;
   }
 }
