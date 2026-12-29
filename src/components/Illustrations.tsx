@@ -84,6 +84,8 @@ export function HearingLoopArt() {
 const ICON_PATHS: Partial<Record<CategorySlug, string>> = {
   'assistive-listening':
     'M6 10H42V34H6ZM16 42H32M24 34V42M17 22V22M23 18C25 20 25 24 23 26M29 15C33 19 33 25 29 29',
+  'auracast-hearing-loops':
+    'M21 19A3 3 0 1 0 27 19A3 3 0 1 0 21 19M24 22V42M16 42H32M17 12C13 16 13 22 17 26M31 12C35 16 35 22 31 26M11 7C4 14 4 24 11 31M37 7C44 14 44 24 37 31',
   alerting:
     'M12 34C15 30 15 26 15 21A9 9 0 0 1 33 21C33 26 33 30 36 34ZM21 39A3.5 3.5 0 0 0 27 39M7 14C5 18 5 22 6 26M41 14C43 18 43 22 42 26',
   'hearing-protection':

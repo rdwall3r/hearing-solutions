@@ -1,7 +1,7 @@
 import { data } from "react-router";
 import type { Route } from "./+types/category";
 import { Link, ProductCard } from "~/design-system";
-import { AuracastAndLoops } from "~/components/AuracastAndLoops";
+import { AuracastAndLoops, AuracastAndLoopsLink } from "~/components/AuracastAndLoops";
 import { getCategory } from "~/lib/categories";
 import { getProductsInCategory, productPath } from "~/lib/products.server";
 import { pageMeta } from "~/lib/site";
@@ -23,6 +23,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 export default function Category({ loaderData }: Route.ComponentProps) {
   const { category, products } = loaderData;
+  const hasOwnContent = category.slug === "auracast-hearing-loops";
   return (
     <>
       <nav aria-label="Breadcrumb" className={site.breadcrumbs}>
@@ -39,6 +40,8 @@ export default function Category({ loaderData }: Route.ComponentProps) {
       </nav>
       <h1>{category.label}</h1>
       <p className={site.lede}>{category.description}</p>
+
+      {hasOwnContent && <AuracastAndLoops />}
 
       {products.length > 0 ? (
         <ul role="list" className={`list-reset ${site.grid}`}>
@@ -59,12 +62,14 @@ export default function Category({ loaderData }: Route.ComponentProps) {
           ))}
         </ul>
       ) : (
-        <p>
-          No products in this category yet. <Link to="/products">See all products</Link>.
-        </p>
+        !hasOwnContent && (
+          <p>
+            No products in this category yet. <Link to="/products">See all products</Link>.
+          </p>
+        )
       )}
 
-      {category.slug === "assistive-listening" && <AuracastAndLoops />}
+      {category.slug === "assistive-listening" && <AuracastAndLoopsLink />}
     </>
   );
 }

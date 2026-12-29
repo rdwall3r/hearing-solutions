@@ -16,6 +16,13 @@ export const CATEGORIES = [
     description: "TODO(copy): one or two sentences about assistive listening devices.",
   },
   {
+    // Has its own page content: src/components/AuracastAndLoops.tsx
+    slug: "auracast-hearing-loops",
+    label: "Auracast and hearing loops",
+    description:
+      "Both send sound from a TV, a stage, or a service counter straight to your hearing aids or listening device, so you hear more of it and less of the room.",
+  },
+  {
     slug: "alerting",
     label: "Alerting devices",
     description: "TODO(copy): one or two sentences about alerting devices.",

@@ -6,7 +6,6 @@ import {
   RemoteVisitArt,
 } from '~/components/Illustrations';
 import ryanPhoto from '~/assets/parkville_brick_cropped.jpg';
-import { AURACAST_AND_LOOPS_ID } from '~/components/AuracastAndLoops';
 import { Placeholder } from '~/components/Placeholder';
 import { CATEGORIES } from '~/lib/categories';
 import { SERVICES } from '~/lib/services';
@@ -18,7 +17,10 @@ export function meta({}: Route.MetaArgs) {
   return pageMeta(undefined, 'TODO(copy): home page meta description');
 }
 
+// One large tile, one wide one along the bottom, and small ones for the rest.
 const [FEATURED, ...OTHER_CATEGORIES] = CATEGORIES;
+const WIDE = OTHER_CATEGORIES.find((c) => c.slug === 'auracast-hearing-loops')!;
+const SMALL = OTHER_CATEGORIES.filter((c) => c !== WIDE);
 
 export default function Home() {
   return (
@@ -63,7 +65,7 @@ export default function Home() {
               {FEATURED.label}
             </Link>
           </li>
-          {OTHER_CATEGORIES.map((c) => (
+          {SMALL.map((c) => (
             <li key={c.slug}>
               <Link to={`/products/${c.slug}`} className={styles.tile}>
                 <CategoryIcon slug={c.slug} />
@@ -71,22 +73,18 @@ export default function Home() {
               </Link>
             </li>
           ))}
+          <li className={styles.wide}>
+            <Link to={`/products/${WIDE.slug}`} className={styles.tile}>
+              <CategoryIcon slug={WIDE.slug} />
+              <span>
+                {WIDE.label}
+                <span className={styles.tileNote}>
+                  For individuals, businesses, and other organizations
+                </span>
+              </span>
+            </Link>
+          </li>
         </ul>
-        <div className={`${site.panel} ${site.callout} ${styles.listening}`}>
-          <div>
-            <h3>Auracast and hearing loops</h3>
-            <p>
-              Sound from a TV, a stage, or a service counter, sent straight to
-              your hearing aids or listening device.
-            </p>
-          </div>
-          <Link
-            to={`/products/assistive-listening#${AURACAST_AND_LOOPS_ID}`}
-            variant="button-secondary"
-          >
-            How they work
-          </Link>
-        </div>
       </section>
 
       <div className={`${site.band} ${site.serviceBand}`}>

@@ -7,7 +7,7 @@ One Markdown file per product in `content/products/`. The file name must match `
 title: "Product name"
 slug: product-name              # lowercase-with-dashes, same as the file name
 brand: "Brand"
-category: otc-hearing-aids      # otc-hearing-aids | assistive-listening | alerting | hearing-protection | accessories
+category: otc-hearing-aids      # otc-hearing-aids | assistive-listening | auracast-hearing-loops | alerting | hearing-protection | accessories
 price: 199                      # US dollars, number only
 inStock: true
 otc: false                      # true → shows the 18+ / mild-to-moderate notice

@@ -70,6 +70,15 @@ export default function Products({ loaderData }: Route.ComponentProps) {
                 </li>
               ))}
             </ul>
+          ) : category.slug === "auracast-hearing-loops" ? (
+            <div>
+              <p>{category.description}</p>
+              <p>
+                <Link to={`/products/${category.slug}`}>
+                  How they work, for individuals and organizations
+                </Link>
+              </p>
+            </div>
           ) : (
             <p>No products in this category yet.</p>
           )}

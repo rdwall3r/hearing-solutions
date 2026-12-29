@@ -13,6 +13,8 @@ import {
   FIELD_IDS,
   LIMITS,
   LOCAL_SERVICE_VALUE,
+  LOOPS_ORGANIZATION_VALUE,
+  LOOPS_PERSONAL_VALUE,
   ORDER_FIELDS,
   REMOTE_SERVICE_VALUE,
   readOrder,
@@ -59,6 +61,11 @@ export function OrderForm({ products }: { products: SelectOption[] }) {
 
   const productOptions: SelectOption[] = [
     ...products,
+    { value: LOOPS_PERSONAL_VALUE, label: 'Auracast or loops, for myself' },
+    {
+      value: LOOPS_ORGANIZATION_VALUE,
+      label: 'Auracast or loops, for an organization',
+    },
     { value: LOCAL_SERVICE_VALUE, label: 'A local service (by appointment)' },
     { value: REMOTE_SERVICE_VALUE, label: 'A remote service (by appointment)' },
   ];

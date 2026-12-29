@@ -1,6 +1,10 @@
-/* Space between the products and this band. */
-.section {
+/* Space between the audience cards and this band. */
+.how {
   margin-top: var(--space-band);
+}
+/* Space above any products listed after it. */
+.how:not(:last-child) {
+  margin-bottom: var(--space-band);
 }
 
 .heading {
@@ -18,6 +22,19 @@
   padding: var(--space-md);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
+}
+/* Buttons line up along the bottom, however long the text is. */
+.audience {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: var(--border-width) solid var(--color-rule);
+}
+.audience h2 {
+  margin-top: 0;
+}
+.audience > :last-child {
+  margin-top: auto;
 }
 .card h3 {
   font-size: var(--text-xl);
@@ -37,9 +54,13 @@
   margin-bottom: 0;
 }
 
-.offer h3 {
+.choose h3 {
   font-size: var(--text-xl);
 }
-.offer > :last-child {
+.choose > :last-child {
   margin-bottom: 0;
+}
+
+.pointer {
+  margin-top: var(--space-xl);
 }

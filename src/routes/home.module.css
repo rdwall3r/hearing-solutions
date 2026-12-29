@@ -45,8 +45,9 @@
   font-weight: var(--weight-semibold);
 }
 
-/* One large tile and four small ones. On phones they stack, and the small
-   tiles become rows with the icon beside the name. */
+/* One large tile, four small ones, and a wide one along the bottom. On phones
+   they stack, and all but the large one become rows with the icon beside the
+   name. */
 .categories {
   display: grid;
   gap: var(--space-sm);
@@ -83,6 +84,13 @@
 .featured .tile:hover {
   border-color: var(--color-link);
 }
+.tileNote {
+  display: block;
+  margin-top: var(--space-3xs);
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+}
 .featuredArt {
   align-self: center;
   width: 100%;
@@ -95,21 +103,16 @@
   .featured {
     grid-row: span 2;
   }
-  .categories > li:not(.featured) .tile {
+  .wide {
+    grid-column: 1 / -1;
+  }
+  .categories > li:not(.featured, .wide) .tile {
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
     min-height: 9rem;
     padding-block: var(--space-md);
   }
-}
-
-/* Auracast and hearing loops, under the tiles. */
-.listening {
-  margin-top: var(--space-sm);
-}
-.listening h3 {
-  margin-top: 0;
 }
 
 /* ---- Remote ------------------------------------------------------------- */
