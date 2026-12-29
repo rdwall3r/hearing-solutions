@@ -10,19 +10,24 @@ import styles from './Illustrations.module.css';
 export function HearingAidPairArt() {
   const aid = (
     <>
-      <path d="M58 8C31 4 10 30 8 66C6 99 19 127 38 133C52 137 62 127 60 112C58 96 43 88 43 70C43 52 63 43 69 28C73 17 69 10 58 8Z" />
-      <path d="M71 19C97 0 128 20 128 57C128 75 123 85 116 95" />
+      <path d="M46 10C18 22 4 62 12 106C13 112 17 115 23 114L56 108C62 107 64 103 63 97C58 74 58 50 69 29C72 23 70 18 64 15L57 10C53 8 50 8 46 10Z" />
+      {/* Microphone slots, then the button */}
+      <path d="M44 26L50 30M37 34L43 38" />
       <path
-        d="M-6 0H6V15H-6ZM-15 15H15C15 29 8 37 0 37C-8 37 -15 29 -15 15Z"
-        transform="translate(116 95) rotate(33)"
+        d="M-6 -9A6 6 0 0 1 6 -9V9A6 6 0 0 1 -6 9ZM-6 0H6"
+        transform="translate(34 70) rotate(6)"
       />
-      <path d="M23 56C24 48 27 41 31 35M15 104C28 105 40 102 52 97" />
+      <path d="M71 21C95 -2 130 18 130 58C130 74 126 82 120 90" />
+      <path
+        d="M-6 0H6V13H-6ZM-19 18A19 5.5 0 0 1 19 18A19 5.5 0 0 1 -19 18C-19 31 -10 36 0 36C10 36 19 31 19 18"
+        transform="translate(120 90) rotate(28)"
+      />
     </>
   );
   return (
-    <svg className={styles.lineArt} viewBox="0 0 300 142" aria-hidden="true" focusable="false">
-      <g transform="translate(140 0) scale(-1 1)">{aid}</g>
-      <g transform="translate(160 0)">{aid}</g>
+    <svg className={styles.lineArt} viewBox="0 0 300 136" aria-hidden="true" focusable="false">
+      <g transform="translate(142 0) scale(-1 1)">{aid}</g>
+      <g transform="translate(158 0)">{aid}</g>
     </svg>
   );
 }
