@@ -45,37 +45,83 @@ export function RemoteVisitArt() {
   );
 }
 
-/** A TV broadcasting to two people. */
+/** A plain head and shoulders. x and y are the center of the head. */
+function Person({ x, y, fill }: { x: number; y: number; fill: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`} fill={fill}>
+      <path d="M-46 69C-45 48 -24 38 0 38C24 38 45 48 46 69Z" />
+      <circle r="30" />
+    </g>
+  );
+}
+
+/**
+ * A circle beside a person, showing what they listen with: a hearing aid
+ * behind an ear (the ear is the logo's), or headphones. `ring` is the color
+ * behind the circle, which sets it apart from the person.
+ */
+function DeviceBadge({
+  x,
+  y,
+  device,
+  ring,
+}: {
+  x: number;
+  y: number;
+  device: 'hearing-aid' | 'headphones';
+  ring: string;
+}) {
+  return (
+    <g transform={`translate(${x} ${y})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <circle r="36" fill="#fff" stroke={ring} strokeWidth="5" />
+      {device === 'hearing-aid' ? (
+        <g transform="translate(-22.5 -21.5) scale(0.29)">
+          <path d="M70 -14C118 -18 146 22 137 72C134 92 124 108 113 118C107 122 100 116 103 109C116 88 126 62 118 38C110 14 92 4 70 2C60 0 60 -13 70 -14Z" fill="#2b8a79" stroke="#2b8a79" strokeWidth="8" />
+          <path d="M52 84C40 82 20 78 17 56C14 28 38 8 66 8C98 8 115 34 111 64C108 94 91 106 83 126C75 148 58 158 42 152C28 147 25 132 31 119C35 111 40 107 35 98M42 54C46 38 56 31 67 32C84 34 90 50 85 68C79 88 63 92 59 112" stroke="#1a2c66" strokeWidth="13" />
+        </g>
+      ) : (
+        <g transform="translate(-26.4 -26.9) scale(1.1)" stroke="#2b8a79" strokeWidth="4.4">
+          <path d="M8 28V24A16 16 0 0 1 40 24V28" />
+          <path d="M8 26H11A4 4 0 0 1 15 30V38A4 4 0 0 1 11 42H10A4 4 0 0 1 6 38V28ZM40 26H37A4 4 0 0 0 33 30V38A4 4 0 0 0 37 42H38A4 4 0 0 0 42 38V28Z" fill="#2b8a79" />
+        </g>
+      )}
+    </g>
+  );
+}
+
+/** A TV broadcasting to two people, one with a hearing aid and one with headphones. */
 export function AuracastArt() {
   return (
     <svg className={styles.art} viewBox="0 0 400 200" aria-hidden="true" focusable="false">
       <rect width="400" height="200" rx="20" fill="#1a2c66" />
-      <path d="M20 152C21 131 42 121 66 121C90 121 111 131 112 152Z" fill="#fff" />
-      <circle cx="66" cy="83" r="30" fill="#fff" />
-      <path d="M288 152C289 131 310 121 334 121C358 121 379 131 380 152Z" fill="#fff" />
-      <circle cx="334" cy="83" r="30" fill="#fff" />
       <rect x="153" y="66" width="94" height="62" rx="8" fill="#dfe6f6" />
       <rect x="160" y="73" width="80" height="48" rx="4" fill="#35509c" />
       <path d="M194 85L212 97L194 109Z" fill="#fff" />
       <path d="M200 128V140M178 142H222" fill="none" stroke="#dfe6f6" strokeWidth="6" strokeLinecap="round" />
       <path d="M140 82C134 91 134 103 140 112M126 72C116 87 116 107 126 122M260 82C266 91 266 103 260 112M274 72C284 87 284 107 274 122" fill="none" stroke="#6cc4b0" strokeWidth="6" strokeLinecap="round" />
+      <Person x={66} y={64} fill="#dfe6f6" />
+      <Person x={334} y={64} fill="#dfe6f6" />
+      <DeviceBadge x={94} y={149} device="hearing-aid" ring="#1a2c66" />
+      <DeviceBadge x={306} y={149} device="headphones" ring="#1a2c66" />
     </svg>
   );
 }
 
-/** Two people in a room with a loop of wire around its floor. */
+/**
+ * Two people in a room with a loop of wire around its floor, one with a
+ * hearing aid and one with headphones.
+ */
 export function HearingLoopArt() {
   return (
     <svg className={styles.art} viewBox="0 0 400 200" aria-hidden="true" focusable="false">
       <rect width="400" height="200" rx="20" fill="#8fd6c5" />
-      <path d="M104 92H296L356 172H44Z" fill="#e0ebe5" stroke="#2f5548" strokeWidth="7" strokeLinejoin="round" />
-      <path d="M106 152C107 132 126 123 148 123C170 123 189 132 190 152Z" fill="#1a2c66" />
-      <circle cx="148" cy="87" r="28" fill="#1a2c66" />
-      <path d="M210 152C211 132 230 123 252 123C274 123 293 132 294 152Z" fill="#1a2c66" />
-      <circle cx="252" cy="87" r="28" fill="#1a2c66" />
-      <path d="M44 172H20" fill="none" stroke="#2f5548" strokeWidth="7" strokeLinecap="round" />
-      <rect x="10" y="150" width="30" height="34" rx="6" fill="#23352f" />
-      <circle cx="25" cy="162" r="4" fill="#6cc4b0" />
+      <path d="M84 62H316L372 180H28Z" fill="#e0ebe5" stroke="#2f5548" strokeWidth="7" strokeLinejoin="round" />
+      <rect x="10" y="158" width="30" height="34" rx="6" fill="#23352f" />
+      <circle cx="25" cy="170" r="4" fill="#6cc4b0" />
+      <Person x={152} y={66} fill="#1a2c66" />
+      <Person x={248} y={66} fill="#1a2c66" />
+      <DeviceBadge x={112} y={134} device="hearing-aid" ring="#e0ebe5" />
+      <DeviceBadge x={288} y={134} device="headphones" ring="#e0ebe5" />
     </svg>
   );
 }
