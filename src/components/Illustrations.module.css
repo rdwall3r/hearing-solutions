@@ -16,6 +16,10 @@
   height: 2.8rem;
   stroke-width: 2.6;
 }
+/* A filled part of an icon. */
+.solid {
+  fill: var(--color-link);
+}
 /* A large drawing in the same style as the icons. */
 .lineArt {
   width: 100%;
