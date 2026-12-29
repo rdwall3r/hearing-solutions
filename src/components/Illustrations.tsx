@@ -45,19 +45,15 @@ export function RemoteVisitArt() {
   );
 }
 
-/** A TV broadcasting to two hearing aids. */
+/** A TV broadcasting to two people. */
 export function AuracastArt() {
   return (
     <svg className={styles.art} viewBox="0 0 400 200" aria-hidden="true" focusable="false">
       <rect width="400" height="200" rx="20" fill="#1a2c66" />
-      <g transform="translate(-10 32)">
-        <path d="M90 22C62 22 46 48 48 78C49 96 56 108 56 108H104C104 92 92 84 94 66C96 50 114 46 112 32C110 24 100 22 90 22Z" fill="#fff" />
-        <path d="M94 66C96 50 114 46 112 32C98 42 78 56 80 108H104C104 92 92 84 94 66Z" fill="#b7c3e0" />
-      </g>
-      <g transform="translate(410 32) scale(-1 1)">
-        <path d="M90 22C62 22 46 48 48 78C49 96 56 108 56 108H104C104 92 92 84 94 66C96 50 114 46 112 32C110 24 100 22 90 22Z" fill="#fff" />
-        <path d="M94 66C96 50 114 46 112 32C98 42 78 56 80 108H104C104 92 92 84 94 66Z" fill="#b7c3e0" />
-      </g>
+      <path d="M20 152C21 131 42 121 66 121C90 121 111 131 112 152Z" fill="#fff" />
+      <circle cx="66" cy="83" r="30" fill="#fff" />
+      <path d="M288 152C289 131 310 121 334 121C358 121 379 131 380 152Z" fill="#fff" />
+      <circle cx="334" cy="83" r="30" fill="#fff" />
       <rect x="153" y="66" width="94" height="62" rx="8" fill="#dfe6f6" />
       <rect x="160" y="73" width="80" height="48" rx="4" fill="#35509c" />
       <path d="M194 85L212 97L194 109Z" fill="#fff" />
