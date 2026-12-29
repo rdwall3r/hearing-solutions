@@ -72,15 +72,12 @@ export function HearingLoopArt() {
   return (
     <svg className={styles.art} viewBox="0 0 400 200" aria-hidden="true" focusable="false">
       <rect width="400" height="200" rx="20" fill="#8fd6c5" />
-      <path d="M104 92H296L356 172H44Z" fill="#e0ebe5" stroke="#1a2c66" strokeWidth="7" strokeLinejoin="round" />
-      <path d="M118 150C118 122 132 112 152 112C172 112 186 122 186 150Z" fill="#1a2c66" />
-      <circle cx="152" cy="82" r="23" fill="#c68768" />
-      <path d="M129 80C127 58 140 52 153 52C167 52 177 60 175 79C168 68 160 67 150 67C140 67 134 70 129 80Z" fill="#e9e9ee" />
-      <path d="M214 150C214 122 228 112 248 112C268 112 282 122 282 150Z" fill="#2f5548" />
-      <circle cx="248" cy="82" r="23" fill="#8a5641" />
-      <path d="M225 80C223 58 236 52 249 52C263 52 273 60 271 79C264 68 256 67 246 67C236 67 230 70 225 80Z" fill="#23352f" />
-      <path d="M176 76C183 77 183 91 176 94M224 76C217 77 217 91 224 94" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-      <path d="M44 172H20" fill="none" stroke="#1a2c66" strokeWidth="7" strokeLinecap="round" />
+      <path d="M104 92H296L356 172H44Z" fill="#e0ebe5" stroke="#2f5548" strokeWidth="7" strokeLinejoin="round" />
+      <path d="M106 152C107 132 126 123 148 123C170 123 189 132 190 152Z" fill="#1a2c66" />
+      <circle cx="148" cy="87" r="28" fill="#1a2c66" />
+      <path d="M210 152C211 132 230 123 252 123C274 123 293 132 294 152Z" fill="#1a2c66" />
+      <circle cx="252" cy="87" r="28" fill="#1a2c66" />
+      <path d="M44 172H20" fill="none" stroke="#2f5548" strokeWidth="7" strokeLinecap="round" />
       <rect x="10" y="150" width="30" height="34" rx="6" fill="#23352f" />
       <circle cx="25" cy="162" r="4" fill="#6cc4b0" />
     </svg>
