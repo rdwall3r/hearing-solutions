@@ -2,6 +2,7 @@ import { data } from "react-router";
 import type { Route } from "./+types/category";
 import { Link, ProductCard } from "~/design-system";
 import { AuracastAndLoops, AuracastAndLoopsLink } from "~/components/AuracastAndLoops";
+import { CategoryDescription, EmptyCategoryCard } from "~/components/CategoryParts";
 import { getCategory } from "~/lib/categories";
 import { getProductsInCategory, productPath } from "~/lib/products.server";
 import { pageMeta } from "~/lib/site";
@@ -39,7 +40,7 @@ export default function Category({ loaderData }: Route.ComponentProps) {
         </ol>
       </nav>
       <h1>{category.label}</h1>
-      <p className={site.lede}>{category.description}</p>
+      <CategoryDescription text={category.description} className={site.lede} />
 
       {hasOwnContent && <AuracastAndLoops />}
 
@@ -63,9 +64,11 @@ export default function Category({ loaderData }: Route.ComponentProps) {
         </ul>
       ) : (
         !hasOwnContent && (
-          <p>
-            No products in this category yet. <Link to="/products">See all products</Link>.
-          </p>
+          <ul role="list" className={`list-reset ${site.grid}`}>
+            <li>
+              <EmptyCategoryCard category={category} headingLevel={2} />
+            </li>
+          </ul>
         )
       )}
 

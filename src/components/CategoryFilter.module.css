@@ -54,9 +54,9 @@
   outline-offset: var(--focus-offset);
 }
 
-/* The real radio button, invisible but covering the pill, so touch screen
+/* The real checkbox, invisible but covering the pill, so touch screen
    readers find it where it looks like it is. */
-.radio {
+.input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -66,7 +66,7 @@
   cursor: pointer;
 }
 
-/* An empty circle, or a check mark on the picked pill. Same size either way,
+/* An empty box, or a check mark on a picked pill. Same size either way,
    so the pills don't move when the choice changes. */
 .mark {
   flex: none;
@@ -75,12 +75,12 @@
   width: 1.1em;
   height: 1.1em;
   border: var(--border-width) solid currentColor;
-  border-radius: 50%;
+  border-radius: 0.25em;
 }
-.radio:checked + .mark {
+.input:checked + .mark {
   border-color: transparent;
 }
-.radio:checked + .mark::after {
+.input:checked + .mark::after {
   content: '';
   width: 0.45em;
   height: 0.85em;
@@ -95,9 +95,9 @@
 }
 
 /* Windows High Contrast drops the fills and would show the check mark's
-   transparent circle. */
+   transparent box. */
 @media (forced-colors: active) {
-  .radio:checked + .mark {
+  .input:checked + .mark {
     border-color: Canvas;
   }
   .pill:has(:checked) {

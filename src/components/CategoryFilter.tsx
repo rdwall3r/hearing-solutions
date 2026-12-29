@@ -7,41 +7,49 @@ export interface CategoryFilterOption {
 
 interface CategoryFilterProps {
   options: CategoryFilterOption[];
-  value: string;
-  onChange: (value: string) => void;
+  /** The picked options. Empty means "All". */
+  values: string[];
+  onChange: (values: string[]) => void;
   /** What's showing now. Screen readers hear it each time it changes. */
   status: string;
 }
 
 /**
- * Pills for showing one category at a time. They are radio buttons, so only
- * one can be picked, arrow keys move between them, and screen readers announce
- * a single choice.
+ * Pills for showing one or more categories. They are checkboxes. "All" is on
+ * when nothing else is: picking it clears the others, and clearing the last
+ * other one turns it back on, so there's always something to show.
  */
 export function CategoryFilter({
   options,
-  value,
+  values,
   onChange,
   status,
 }: CategoryFilterProps) {
+  function toggle(value: string) {
+    onChange(
+      values.includes(value)
+        ? values.filter((v) => v !== value)
+        : [...values, value],
+    );
+  }
+
   return (
     <div className={styles.filter}>
       <fieldset className={styles.group}>
-        <legend className={styles.legend}>Choose a category</legend>
+        <legend className={styles.legend}>Choose one or more categories</legend>
         <div className={styles.pills}>
+          <Pill
+            label="All"
+            checked={values.length === 0}
+            onChange={() => onChange([])}
+          />
           {options.map((option) => (
-            <label className={styles.pill} key={option.value}>
-              <input
-                className={styles.radio}
-                type="radio"
-                name="category"
-                value={option.value}
-                checked={option.value === value}
-                onChange={() => onChange(option.value)}
-              />
-              <span className={styles.mark} aria-hidden="true" />
-              {option.label}
-            </label>
+            <Pill
+              key={option.value}
+              label={option.label}
+              checked={values.includes(option.value)}
+              onChange={() => toggle(option.value)}
+            />
           ))}
         </div>
       </fieldset>
@@ -49,5 +57,28 @@ export function CategoryFilter({
         {status}
       </p>
     </div>
+  );
+}
+
+function Pill({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: () => void;
+}) {
+  return (
+    <label className={styles.pill}>
+      <input
+        className={styles.input}
+        type="checkbox"
+        checked={checked}
+        onChange={onChange}
+      />
+      <span className={styles.mark} aria-hidden="true" />
+      {label}
+    </label>
   );
 }
