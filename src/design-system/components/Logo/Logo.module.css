@@ -4,8 +4,6 @@
 }
 .disc {
   fill: var(--color-logo-disc);
-  stroke: var(--color-logo-arrow);
-  stroke-width: 7; /* the ring, inside the circle's edge */
 }
 .arrow {
   fill: var(--color-logo-arrow);

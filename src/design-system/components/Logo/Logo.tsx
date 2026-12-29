@@ -8,14 +8,13 @@ export interface LogoProps {
 }
 
 /**
- * The logo mark: an ear in a ringed circle, with arrows reaching out in four
+ * The logo mark: an ear in a circle, with arrows reaching out in four
  * directions. It fills its container's width, or the size set by className.
  *
  * Decorative: always use it beside the site name or a heading, never as the
  * only content of a link.
  *
- * public/favicon.svg has its own copy of these shapes, without the arrows and
- * the ring, which are too fine to see in a browser tab. Change both together.
+ * public/favicon.svg has its own copy of these shapes. Change both together.
  */
 export function Logo({ small = false, className }: LogoProps) {
   return (
@@ -33,7 +32,7 @@ export function Logo({ small = false, className }: LogoProps) {
           transform={`rotate(${angle} 120 120)`}
         />
       ))}
-      <circle className={styles.disc} cx="120" cy="120" r="73.5" />
+      <circle className={styles.disc} cx="120" cy="120" r="77" />
       <g
         className={styles.ear}
         transform="translate(71.4 58.4) scale(0.76)"
