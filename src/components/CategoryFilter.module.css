@@ -1,0 +1,106 @@
+/* Sits in a blue band: .hero in site.module.css sets the colors used here. */
+
+.filter {
+  margin-top: var(--space-md);
+}
+/* Filtering needs JavaScript. Without it, the page lists every category. */
+@media (scripting: none) {
+  .filter {
+    display: none;
+  }
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0; /* lets the fieldset shrink at 320px */
+}
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-2xs);
+  font-weight: var(--weight-semibold);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 2.75rem;
+  padding: var(--space-3xs) var(--space-sm) var(--space-3xs) var(--space-xs);
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  cursor: pointer;
+}
+.pill:hover {
+  background: var(--color-primary-tint);
+}
+.pill:has(:checked) {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.pill:has(:focus-visible) {
+  /* Not --focus-ring, which keeps the page's blue even inside blue bands. */
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* The real radio button, invisible but covering the pill, so touch screen
+   readers find it where it looks like it is. */
+.radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* An empty circle, or a check mark on the picked pill. Same size either way,
+   so the pills don't move when the choice changes. */
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.1em;
+  height: 1.1em;
+  border: var(--border-width) solid currentColor;
+  border-radius: 50%;
+}
+.radio:checked + .mark {
+  border-color: transparent;
+}
+.radio:checked + .mark::after {
+  content: '';
+  width: 0.45em;
+  height: 0.85em;
+  margin-top: -0.2em;
+  border: solid currentColor;
+  border-width: 0 0.17em 0.17em 0;
+  transform: rotate(45deg);
+}
+
+.status {
+  margin: var(--space-sm) 0 0;
+}
+
+/* Windows High Contrast drops the fills and would show the check mark's
+   transparent circle. */
+@media (forced-colors: active) {
+  .radio:checked + .mark {
+    border-color: Canvas;
+  }
+  .pill:has(:checked) {
+    border-width: 4px;
+  }
+}
