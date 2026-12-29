@@ -255,7 +255,12 @@
 .footerNav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2xs) var(--space-md);
+  gap: 0 var(--space-md);
+}
+.footerNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem; /* 44px at base size */
 }
 /* Narrower screens have no room to center them beside the theme toggle. */
 @media (min-width: 48em) {

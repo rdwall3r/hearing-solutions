@@ -246,7 +246,7 @@
   border-top: var(--border-width) solid var(--color-inverse-edge);
   background: var(--color-inverse-bg);
   color: var(--color-text);
-  padding-block: var(--space-lg);
+  padding-block: var(--space-xs);
   font-size: var(--text-base);
 }
 /* The theme toggle sits at the bottom right. On small screens it's beside the
