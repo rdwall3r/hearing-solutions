@@ -3,6 +3,7 @@ import {
   isRouteErrorResponse,
   Links,
   Meta,
+  NavLink,
   Outlet,
   Scripts,
   ScrollRestoration,
@@ -73,19 +74,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+const FOOTER_NAV: NavItem[] = [
+  { to: '/about', label: 'About' },
+  { to: QUESTION_PATH, label: 'Contact' },
+  { to: '/accessibility', label: 'Accessibility' },
+];
+
 function SiteFooter() {
   return (
     <nav aria-label="Footer">
       <ul role="list" className={`list-reset ${site.footerNav}`}>
-        <li>
-          <Link to="/about">About</Link>
-        </li>
-        <li>
-          <Link to={QUESTION_PATH}>Contact</Link>
-        </li>
-        <li>
-          <Link to="/accessibility">Accessibility</Link>
-        </li>
+        {FOOTER_NAV.map(({ to, label }) => (
+          <li key={to}>
+            {/* NavLink sets aria-current="page" on the current page's link. */}
+            <NavLink to={to} data-label={label}>
+              <span>{label}</span>
+            </NavLink>
+          </li>
+        ))}
       </ul>
     </nav>
   );

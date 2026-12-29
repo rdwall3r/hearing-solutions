@@ -257,10 +257,26 @@
   flex-wrap: wrap;
   gap: 0 var(--space-md);
 }
+/* The current page's link is semibold with a thicker underline, as in the main
+   nav. A hidden semibold copy of each label sets the width, so the links stay
+   put from page to page (see .navLink in Layout.module.css). */
 .footerNav a {
-  display: inline-flex;
+  display: inline-grid;
   align-items: center;
   min-height: 2.2rem; /* 44px at base size */
+}
+.footerNav a > span,
+.footerNav a::before {
+  grid-area: 1 / 1;
+}
+.footerNav a::before {
+  content: attr(data-label);
+  font-weight: var(--weight-semibold);
+  visibility: hidden;
+}
+.footerNav a[aria-current="page"] {
+  font-weight: var(--weight-semibold);
+  text-decoration-thickness: 0.14em;
 }
 /* Narrower screens have no room to center them beside the theme toggle. */
 @media (min-width: 48em) {
