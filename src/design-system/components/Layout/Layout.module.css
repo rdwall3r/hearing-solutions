@@ -38,7 +38,7 @@
   text-decoration: none;
 }
 .siteName:hover {
-  color: var(--color-text);
+  color: var(--color-link-hover);
   text-decoration: underline;
 }
 
