@@ -45,7 +45,7 @@ type Story = StoryObj<typeof meta>;
 export const Light: Story = { decorators: [withTheme('light')] };
 export const Dark: Story = { decorators: [withTheme('dark')] };
 
-/** color="service": sage green, for local, in-person services. */
+/** color="service": deep stone, for local, in-person services. */
 export const ServiceLight: Story = {
   args: { color: 'service' },
   decorators: [withTheme('light')],

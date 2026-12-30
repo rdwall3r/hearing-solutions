@@ -10,7 +10,7 @@
 .text {
   color: var(--color-text);
 }
-/* color="service": green, for services */
+/* color="service": deep stone, for services */
 .service {
   color: var(--color-service);
 }

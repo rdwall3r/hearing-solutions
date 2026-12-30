@@ -6,7 +6,7 @@ import styles from './Subheading.module.css';
  * Named colors only, so every option's contrast is checked in both themes
  * (scripts/check-contrast.mjs):
  * - "text": the normal text color
- * - "service": green, for anything about services
+ * - "service": deep stone, for anything about services
  */
 export type SubheadingColor = 'text' | 'service';
 

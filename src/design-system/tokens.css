@@ -12,26 +12,28 @@
 :root {
   /* ---- Raw palette ------------------------------------------------------
      Ink and sage: near-black ink for text and buttons, warm stone for
-     the large bands, deep sage for links and icons, and soft sage for services.
+     the large bands, deep stone for links and icons, and soft sage for services.
      Red is only for errors. */
   --white: #ffffff;
   --ink-900: #1b1c1b;
   --ink-700: #3a3d39; /* hovered ink buttons */
   --ink-600: #4a4d49;
 
+  --sage-50: #f5f7f3; /* page */
   --sage-100: #e9eee6;
   --sage-200: #cfdbc8;
-  --sage-300: #b9cab0;
+  --sage-300: #b9cab0; /* light lines: decorative only, never text */
   --sage-400: #a5ba9b; /* the logo's outer ring */
   --sage-600: #4b6846; /* the logo's circle; also in the icons in public/ */
-  --sage-650: #476342; /* hovered links */
-  --sage-700: #3f5a3a;
-  --sage-800: #384634; /* also in Illustrations.tsx, like other sages */
+  --sage-700: #3f5a3a; /* success messages */
+  --sage-800: #384634; /* services in dark mode */
 
-  --stone-50: #f7f6f3; /* page */
+  --stone-100: #f0ebe3;
   --stone-200: #ebe7df;
   --stone-300: #e2dcd1;
-  --stone-400: #c9c3b8; /* decorative lines only, never text */
+  --stone-650: #655b4b; /* hovered links */
+  --stone-700: #574e40; /* links; the drawings in Illustrations.tsx are stone too */
+  --stone-800: #443d32;
 
   --red-700: #a81f18; /* errors only */
   --red-100: #fdebe8;
@@ -43,10 +45,12 @@
   --night-950: #131413; /* page */
   --night-900: #232522; /* cards, tiles and fields */
   --night-700: #41443e; /* decorative lines only */
-  --night-sage: #2a3128; /* tinted panels */
-  --night-stone-900: #292824; /* large bands */
+  --night-sage: #2a3128;
+  --night-stone-900: #292824; /* large bands and tinted panels */
   --night-stone-800: #393730;
   --paper-200: #eceae4;
+  --stone-250: #e6ddcd;
+  --stone-350: #d2c7b3;
   --stone-450: #bdb9b0;
   --stone-500: #908c83;
   --coral-300: #ffab9d;
@@ -55,25 +59,25 @@
   --honey-950: #2b2410;
 
   /* ---- Semantic color roles (use these in components) ------------------- */
-  --color-bg: var(--stone-50);
+  --color-bg: var(--sage-50);
   --color-surface: var(--white);
-  --color-surface-strong: var(--sage-100); /* tinted panels, photo boxes */
+  --color-surface-strong: var(--stone-100); /* tinted panels, photo boxes */
   --color-field-bg: var(--white); /* also outlined tiles and the Menu button */
   --color-text: var(--ink-900);
   --color-text-muted: var(--ink-600);
   --color-border: var(--ink-600); /* form controls: 3:1+ */
-  --color-rule: var(--stone-400); /* decorative dividers and tile edges */
+  --color-rule: var(--sage-300); /* decorative dividers and tile edges */
 
-  --color-link: var(--sage-700);
-  --color-link-hover: var(--sage-650);
+  --color-link: var(--stone-700);
+  --color-link-hover: var(--stone-650);
 
   --color-primary: var(--ink-900);
   --color-primary-hover: var(--ink-700);
   --color-on-primary: var(--white);
-  --color-primary-tint: var(--sage-100); /* outline button hover */
+  --color-primary-tint: var(--stone-100); /* outline button hover */
 
-  --color-accent: var(--sage-700);
-  --color-accent-hover: var(--sage-800);
+  --color-accent: var(--stone-700);
+  --color-accent-hover: var(--stone-800);
   --color-on-accent: var(--white);
 
   --color-focus: var(--ink-900);
@@ -84,18 +88,18 @@
   --color-success: var(--sage-700);
   --color-success-bg: var(--sage-100);
   --color-info: var(--ink-900);
-  --color-info-bg: var(--stone-200);
+  --color-info-bg: var(--sage-100);
   --color-warning: var(--honey-700);
   --color-warning-bg: var(--honey-100);
 
   /* Services get soft sage, so they read as separate from the shop */
-  --color-service: var(--sage-700);
+  --color-service: var(--stone-700);
   --color-service-bg: var(--sage-200);
   --color-service-bg-hover: var(--sage-100); /* rows of links */
 
   /* Tags (e.g. "OTC hearing aid" on product cards): plain labels */
   --color-tag: var(--ink-900);
-  --color-tag-bg: var(--sage-100);
+  --color-tag-bg: var(--stone-100);
 
   /* Hero: the full-width stone bands. The .hero class in site.module.css
      remaps the regular roles to these, so buttons, links and focus rings
@@ -119,7 +123,7 @@
   --color-inverse-text: var(--paper-200);
   --color-inverse-text-muted: var(--stone-450);
   --color-inverse-link: var(--paper-200);
-  --color-inverse-link-hover: var(--sage-300);
+  --color-inverse-link-hover: var(--stone-350);
   --color-inverse-rule: var(--stone-500);
   --color-inverse-edge: var(--night-700); /* line along the top */
   --color-inverse-focus: var(--paper-200);
@@ -224,23 +228,23 @@
     color-scheme: dark;
     --color-bg: var(--night-950);
     --color-surface: var(--night-900);
-    --color-surface-strong: var(--night-sage);
+    --color-surface-strong: var(--night-stone-900);
     --color-field-bg: var(--night-900);
     --color-text: var(--paper-200);
     --color-text-muted: var(--stone-450);
     --color-border: var(--stone-500);
     --color-rule: var(--night-700);
 
-    --color-link: var(--sage-300);
-    --color-link-hover: var(--sage-200);
+    --color-link: var(--stone-350);
+    --color-link-hover: var(--stone-250);
 
     --color-primary: var(--paper-200);
     --color-primary-hover: var(--white);
     --color-on-primary: var(--ink-900);
-    --color-primary-tint: var(--night-sage);
+    --color-primary-tint: var(--night-stone-800);
 
-    --color-accent: var(--sage-300);
-    --color-accent-hover: var(--sage-200);
+    --color-accent: var(--stone-350);
+    --color-accent-hover: var(--stone-250);
     --color-on-accent: var(--ink-900);
 
     --color-focus: var(--paper-200);
@@ -251,15 +255,15 @@
     --color-success: var(--sage-300);
     --color-success-bg: var(--night-sage);
     --color-info: var(--paper-200);
-    --color-info-bg: var(--night-stone-900);
+    --color-info-bg: var(--night-sage);
     --color-warning: var(--gold-300);
     --color-warning-bg: var(--honey-950);
 
-    --color-service: var(--sage-300);
+    --color-service: var(--stone-350);
     --color-service-bg: var(--sage-800);
     --color-service-bg-hover: var(--night-sage);
     --color-tag: var(--paper-200);
-    --color-tag-bg: var(--night-sage);
+    --color-tag-bg: var(--night-stone-800);
 
     --color-hero-bg: var(--night-stone-900);
     --color-hero-disc: var(--night-stone-800);
@@ -276,23 +280,23 @@
   color-scheme: dark;
   --color-bg: var(--night-950);
   --color-surface: var(--night-900);
-  --color-surface-strong: var(--night-sage);
+  --color-surface-strong: var(--night-stone-900);
   --color-field-bg: var(--night-900);
   --color-text: var(--paper-200);
   --color-text-muted: var(--stone-450);
   --color-border: var(--stone-500);
   --color-rule: var(--night-700);
 
-  --color-link: var(--sage-300);
-  --color-link-hover: var(--sage-200);
+  --color-link: var(--stone-350);
+  --color-link-hover: var(--stone-250);
 
   --color-primary: var(--paper-200);
   --color-primary-hover: var(--white);
   --color-on-primary: var(--ink-900);
-  --color-primary-tint: var(--night-sage);
+  --color-primary-tint: var(--night-stone-800);
 
-  --color-accent: var(--sage-300);
-  --color-accent-hover: var(--sage-200);
+  --color-accent: var(--stone-350);
+  --color-accent-hover: var(--stone-250);
   --color-on-accent: var(--ink-900);
 
   --color-focus: var(--paper-200);
@@ -303,15 +307,15 @@
   --color-success: var(--sage-300);
   --color-success-bg: var(--night-sage);
   --color-info: var(--paper-200);
-  --color-info-bg: var(--night-stone-900);
+  --color-info-bg: var(--night-sage);
   --color-warning: var(--gold-300);
   --color-warning-bg: var(--honey-950);
 
-  --color-service: var(--sage-300);
+  --color-service: var(--stone-350);
   --color-service-bg: var(--sage-800);
   --color-service-bg-hover: var(--night-sage);
   --color-tag: var(--paper-200);
-  --color-tag-bg: var(--night-sage);
+  --color-tag-bg: var(--night-stone-800);
 
   --color-hero-bg: var(--night-stone-900);
   --color-hero-disc: var(--night-stone-800);
