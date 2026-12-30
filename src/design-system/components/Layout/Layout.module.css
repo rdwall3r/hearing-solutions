@@ -14,6 +14,7 @@
 
 /* ---- Header ------------------------------------------------------------ */
 .header {
+  border-bottom: var(--border-width) solid var(--color-header-edge);
   background: var(--color-bg);
 }
 .header .inner {
@@ -234,24 +235,24 @@
 }
 
 /* ---- Footer -------------------------------------------------------------
-   Remaps the regular color roles to their inverse (light on near-black)
-   values, so links, focus rings and placeholders inside adapt. */
+   Remaps the regular color roles to the footer's own values, so links, focus
+   rings and placeholders inside adapt. */
 .footer {
   position: relative; /* the theme toggle is placed against it */
-  --color-surface: var(--color-inverse-bg);
-  --color-text: var(--color-inverse-text);
-  --color-text-muted: var(--color-inverse-text-muted);
-  --color-link: var(--color-inverse-link);
-  --color-link-hover: var(--color-inverse-link-hover);
-  --color-rule: var(--color-inverse-rule);
-  --color-border: var(--color-inverse-rule);
-  --color-primary-tint: var(--color-inverse-bg-hover); /* toggle hover */
-  --color-focus: var(--color-inverse-focus);
-  --color-focus-halo: var(--color-inverse-bg);
+  --color-surface: var(--color-footer-bg);
+  --color-text: var(--color-footer-text);
+  --color-text-muted: var(--color-footer-text-muted);
+  --color-link: var(--color-footer-link);
+  --color-link-hover: var(--color-footer-link-hover);
+  --color-rule: var(--color-footer-rule);
+  --color-border: var(--color-footer-rule);
+  --color-primary-tint: var(--color-footer-bg-hover); /* toggle hover */
+  --color-focus: var(--color-footer-focus);
+  --color-focus-halo: var(--color-footer-bg);
 
-  /* Sets the footer apart from a dark page or band above it. */
-  border-top: var(--border-width) solid var(--color-inverse-edge);
-  background: var(--color-inverse-bg);
+  /* Sets the footer apart from a stone band above it. */
+  border-top: var(--border-width) solid var(--color-footer-edge);
+  background: var(--color-footer-bg);
   color: var(--color-text);
   padding-block: var(--space-xs);
   font-size: var(--text-base);

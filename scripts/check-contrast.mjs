@@ -132,7 +132,7 @@ const pairs = [
   ["--color-focus", "--color-service-bg-hover", UI, "focus ring on service link rows"],
   ["--color-tag", "--color-tag-bg", TEXT, "product card tags"],
   ["--color-service", "--color-bg", UI, "services bar vs page"],
-  ["--color-inverse-text", "--color-inverse-bg-hover", UI, "theme toggle icon, hovered"],
+  ["--color-footer-text", "--color-footer-bg-hover", UI, "theme toggle icon, hovered"],
   ["--color-link", "--color-surface-strong", TEXT, "links on tinted panels"],
   ["--color-text-muted", "--color-surface-strong", TEXT, "secondary text on tinted panels"],
   ["--color-text-muted", "--color-service-bg", TEXT, "secondary text on services panels"],
@@ -149,12 +149,12 @@ const pairs = [
   ["--color-logo-ring|--color-logo-disc", "--color-bg", UI, "logo shape"],
   ["--color-logo-ring|--color-logo-disc", "--color-hero-bg", UI, "logo shape on stone bands"],
   ["--color-logo-ear", "--color-logo-disc", UI, "logo ear"],
-  // Dark footer (Layout remaps the roles to these)
-  ["--color-inverse-text", "--color-inverse-bg", TEXT, "footer text"],
-  ["--color-inverse-text-muted", "--color-inverse-bg", TEXT, "secondary footer text"],
-  ["--color-inverse-link", "--color-inverse-bg", TEXT, "footer links"],
-  ["--color-inverse-link-hover", "--color-inverse-bg", TEXT, "hovered footer links"],
-  ["--color-inverse-focus", "--color-inverse-bg", UI, "focus ring in footer"],
+  // Footer (Layout remaps the roles to these)
+  ["--color-footer-text", "--color-footer-bg", TEXT, "footer text"],
+  ["--color-footer-text-muted", "--color-footer-bg", TEXT, "secondary footer text"],
+  ["--color-footer-link", "--color-footer-bg", TEXT, "footer links"],
+  ["--color-footer-link-hover", "--color-footer-bg", TEXT, "hovered footer links"],
+  ["--color-footer-focus", "--color-footer-bg", UI, "focus ring in footer"],
 ];
 
 let failures = 0;

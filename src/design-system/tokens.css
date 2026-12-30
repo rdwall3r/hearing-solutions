@@ -31,6 +31,7 @@
   --stone-100: #f0ebe3;
   --stone-200: #ebe7df;
   --stone-300: #e2dcd1;
+  --stone-350: #d2c7b3;
   --stone-650: #655b4b; /* hovered links */
   --stone-700: #574e40; /* links; the drawings in Illustrations.tsx are stone too */
   --stone-800: #443d32;
@@ -41,16 +42,15 @@
   --honey-700: #6e5310;
 
   /* Dark-mode shades */
-  --night-990: #0b0c0b; /* footer */
   --night-950: #131413; /* page */
   --night-900: #232522; /* cards, tiles and fields */
   --night-700: #41443e; /* decorative lines only */
   --night-sage: #2a3128;
   --night-stone-900: #292824; /* large bands and tinted panels */
   --night-stone-800: #393730;
+  --night-stone-700: #4a463d; /* lines by the header and footer */
   --paper-200: #eceae4;
   --stone-250: #e6ddcd;
-  --stone-350: #d2c7b3;
   --stone-450: #bdb9b0;
   --stone-500: #908c83;
   --coral-300: #ffab9d;
@@ -116,17 +116,18 @@
   --color-logo-disc: var(--sage-600);
   --color-logo-ear: var(--white);
 
-  /* Inverse: light on near-black, for the footer. Layout remaps the regular
-     roles to these there. */
-  --color-inverse-bg: var(--ink-900);
-  --color-inverse-bg-hover: var(--night-700);
-  --color-inverse-text: var(--paper-200);
-  --color-inverse-text-muted: var(--stone-450);
-  --color-inverse-link: var(--paper-200);
-  --color-inverse-link-hover: var(--stone-350);
-  --color-inverse-rule: var(--stone-500);
-  --color-inverse-edge: var(--night-700); /* line along the top */
-  --color-inverse-focus: var(--paper-200);
+  /* Header and footer: soft stone. Layout remaps the regular roles to the
+     footer ones there. */
+  --color-header-edge: var(--stone-300); /* line along the bottom */
+  --color-footer-bg: var(--stone-300);
+  --color-footer-bg-hover: var(--stone-100);
+  --color-footer-text: var(--ink-900);
+  --color-footer-text-muted: var(--ink-600);
+  --color-footer-link: var(--ink-900);
+  --color-footer-link-hover: var(--stone-700);
+  --color-footer-rule: var(--ink-600);
+  --color-footer-edge: var(--stone-350); /* line along the top */
+  --color-footer-focus: var(--ink-900);
 
   /* ---- Typography ------------------------------------------------------- */
   /* Atkinson Hyperlegible Next, as on rdwaller.net: a variable font, so the
@@ -272,7 +273,16 @@
     --color-hero-button-hover: var(--white);
     --color-hero-on-button: var(--ink-900);
 
-    --color-inverse-bg: var(--night-990);
+    --color-header-edge: var(--night-stone-800);
+    --color-footer-bg: var(--night-stone-900);
+    --color-footer-bg-hover: var(--night-stone-800);
+    --color-footer-text: var(--paper-200);
+    --color-footer-text-muted: var(--stone-450);
+    --color-footer-link: var(--paper-200);
+    --color-footer-link-hover: var(--stone-350);
+    --color-footer-rule: var(--stone-500);
+    --color-footer-edge: var(--night-stone-700);
+    --color-footer-focus: var(--paper-200);
   }
 }
 
@@ -324,5 +334,14 @@
   --color-hero-button-hover: var(--white);
   --color-hero-on-button: var(--ink-900);
 
-  --color-inverse-bg: var(--night-990);
+  --color-header-edge: var(--night-stone-800);
+  --color-footer-bg: var(--night-stone-900);
+  --color-footer-bg-hover: var(--night-stone-800);
+  --color-footer-text: var(--paper-200);
+  --color-footer-text-muted: var(--stone-450);
+  --color-footer-link: var(--paper-200);
+  --color-footer-link-hover: var(--stone-350);
+  --color-footer-rule: var(--stone-500);
+  --color-footer-edge: var(--night-stone-700);
+  --color-footer-focus: var(--paper-200);
 }
