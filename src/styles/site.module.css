@@ -43,7 +43,7 @@
   margin-top: 0;
 }
 
-/* Sage band. Remaps the regular color roles, so buttons, links, placeholders
+/* Stone band. Remaps the regular color roles, so buttons, links, placeholders
    and focus rings inside it adapt on their own. */
 .hero {
   --color-text: var(--color-hero-text);
@@ -65,7 +65,7 @@
   max-width: 14em;
 }
 
-/* Stone band: anything about services. */
+/* Sage band: anything about services. */
 .serviceBand {
   background: var(--color-service-bg);
 }

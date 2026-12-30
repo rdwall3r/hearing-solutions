@@ -11,8 +11,8 @@
 
 :root {
   /* ---- Raw palette ------------------------------------------------------
-     Ink and sage: near-black ink for text and buttons, soft sage for the
-     large bands, deep sage for links and icons, and warm stone for services.
+     Ink and sage: near-black ink for text and buttons, warm stone for
+     the large bands, deep sage for links and icons, and soft sage for services.
      Red is only for errors. */
   --white: #ffffff;
   --ink-900: #1b1c1b;
@@ -24,6 +24,7 @@
   --sage-300: #b9cab0;
   --sage-400: #a5ba9b; /* the logo's outer ring */
   --sage-600: #4b6846; /* the logo's circle; also in the icons in public/ */
+  --sage-650: #476342; /* hovered links */
   --sage-700: #3f5a3a;
   --sage-800: #384634; /* also in Illustrations.tsx, like other sages */
 
@@ -43,7 +44,7 @@
   --night-900: #232522; /* cards, tiles and fields */
   --night-700: #41443e; /* decorative lines only */
   --night-sage: #2a3128; /* tinted panels */
-  --night-stone-900: #292824; /* services panels */
+  --night-stone-900: #292824; /* large bands */
   --night-stone-800: #393730;
   --paper-200: #eceae4;
   --stone-450: #bdb9b0;
@@ -64,7 +65,7 @@
   --color-rule: var(--stone-400); /* decorative dividers and tile edges */
 
   --color-link: var(--sage-700);
-  --color-link-hover: var(--sage-600);
+  --color-link-hover: var(--sage-650);
 
   --color-primary: var(--ink-900);
   --color-primary-hover: var(--ink-700);
@@ -87,20 +88,20 @@
   --color-warning: var(--honey-700);
   --color-warning-bg: var(--honey-100);
 
-  /* Services get warm stone, so they read as separate from the shop */
+  /* Services get soft sage, so they read as separate from the shop */
   --color-service: var(--sage-700);
-  --color-service-bg: var(--stone-200);
-  --color-service-bg-hover: var(--stone-300); /* rows of links */
+  --color-service-bg: var(--sage-200);
+  --color-service-bg-hover: var(--sage-100); /* rows of links */
 
   /* Tags (e.g. "OTC hearing aid" on product cards): plain labels */
   --color-tag: var(--ink-900);
   --color-tag-bg: var(--sage-100);
 
-  /* Hero: the full-width sage bands. The .hero class in site.module.css
+  /* Hero: the full-width stone bands. The .hero class in site.module.css
      remaps the regular roles to these, so buttons, links and focus rings
      inside a band adapt on their own. */
-  --color-hero-bg: var(--sage-200);
-  --color-hero-disc: var(--sage-300); /* outline button hover */
+  --color-hero-bg: var(--stone-200);
+  --color-hero-disc: var(--stone-300); /* outline button hover */
   --color-hero-text: var(--ink-900);
   --color-hero-button: var(--ink-900);
   --color-hero-button-hover: var(--ink-700);
@@ -255,13 +256,13 @@
     --color-warning-bg: var(--honey-950);
 
     --color-service: var(--sage-300);
-    --color-service-bg: var(--night-stone-900);
-    --color-service-bg-hover: var(--night-stone-800);
+    --color-service-bg: var(--sage-800);
+    --color-service-bg-hover: var(--night-sage);
     --color-tag: var(--paper-200);
     --color-tag-bg: var(--night-sage);
 
-    --color-hero-bg: var(--sage-800);
-    --color-hero-disc: var(--sage-700);
+    --color-hero-bg: var(--night-stone-900);
+    --color-hero-disc: var(--night-stone-800);
     --color-hero-text: var(--paper-200);
     --color-hero-button: var(--paper-200);
     --color-hero-button-hover: var(--white);
@@ -307,13 +308,13 @@
   --color-warning-bg: var(--honey-950);
 
   --color-service: var(--sage-300);
-  --color-service-bg: var(--night-stone-900);
-  --color-service-bg-hover: var(--night-stone-800);
+  --color-service-bg: var(--sage-800);
+  --color-service-bg-hover: var(--night-sage);
   --color-tag: var(--paper-200);
   --color-tag-bg: var(--night-sage);
 
-  --color-hero-bg: var(--sage-800);
-  --color-hero-disc: var(--sage-700);
+  --color-hero-bg: var(--night-stone-900);
+  --color-hero-disc: var(--night-stone-800);
   --color-hero-text: var(--paper-200);
   --color-hero-button: var(--paper-200);
   --color-hero-button-hover: var(--white);

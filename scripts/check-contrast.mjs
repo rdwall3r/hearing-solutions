@@ -138,7 +138,7 @@ const pairs = [
   ["--color-text-muted", "--color-service-bg", TEXT, "secondary text on services panels"],
   ["--color-focus", "--color-surface-strong", UI, "focus ring on tinted panels"],
   ["--color-focus", "--color-service-bg", UI, "focus ring on services panels"],
-  // Sage bands (.hero in site.module.css remaps the roles to these)
+  // Stone bands (.hero in site.module.css remaps the roles to these)
   ["--color-hero-text", "--color-hero-bg", TEXT, "hero text, links, focus ring"],
   ["--color-hero-button", "--color-hero-bg", UI, "hero button edge"],
   ["--color-hero-on-button", "--color-hero-button", TEXT, "hero button"],
@@ -147,7 +147,7 @@ const pairs = [
   // Logo
   // The ring or the circle inside it has to stand out, whichever is stronger.
   ["--color-logo-ring|--color-logo-disc", "--color-bg", UI, "logo shape"],
-  ["--color-logo-ring|--color-logo-disc", "--color-hero-bg", UI, "logo shape on sage bands"],
+  ["--color-logo-ring|--color-logo-disc", "--color-hero-bg", UI, "logo shape on stone bands"],
   ["--color-logo-ear", "--color-logo-disc", UI, "logo ear"],
   // Dark footer (Layout remaps the roles to these)
   ["--color-inverse-text", "--color-inverse-bg", TEXT, "footer text"],

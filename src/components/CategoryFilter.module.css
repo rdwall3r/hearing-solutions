@@ -1,4 +1,4 @@
-/* Sits in a sage band: .hero in site.module.css sets the colors used here. */
+/* Sits in a stone band: .hero in site.module.css sets the colors used here. */
 
 .filter {
   margin-top: var(--space-md);
@@ -51,7 +51,7 @@
   color: var(--color-on-primary);
 }
 .pill:has(:focus-visible) {
-  /* Not --focus-ring, which keeps the page's color even inside sage bands. */
+  /* Not --focus-ring, which keeps the page's color even inside stone bands. */
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: var(--focus-offset);
 }
