@@ -169,10 +169,10 @@ and 400% zoom, and a 320px-wide window.
 ## Logo and icons
 
 - The logo is `src/design-system/components/Logo/Logo.tsx`: an original drawing
-  of an ear in a circle with four arrows. Its colors are tokens.
-- `public/favicon.svg` is the logo without the arrows, which are too small to
+  of an ear in a sage circle with a lighter ring. Its colors are tokens.
+- `public/favicon.svg` is the logo without the ring, which is too thin to
   see in a browser tab. `favicon.ico` (16, 32, 48px) is rendered from it.
-- `apple-touch-icon.png` (180px) is the full logo on a blue tile.
+- `apple-touch-icon.png` (180px) is the logo on a tile in the color of its ring.
 - If the logo changes, update all of these.
 
 ## Known limitations

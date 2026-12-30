@@ -125,6 +125,8 @@ const pairs = [
   ["--color-service", "--color-surface", TEXT, "subheading on cards"],
   ["--color-text", "--color-service-bg", TEXT, "services body text"],
   ["--color-link", "--color-service-bg", TEXT, "links on services panels"],
+  ["--color-link-hover", "--color-service-bg", TEXT, "hovered links on services panels"],
+  ["--color-link-hover", "--color-surface-strong", TEXT, "hovered links on tinted panels"],
   ["--color-link", "--color-service-bg-hover", TEXT, "service link rows, focused"],
   ["--color-link-hover", "--color-service-bg-hover", TEXT, "service link rows, hovered"],
   ["--color-focus", "--color-service-bg-hover", UI, "focus ring on service link rows"],
@@ -136,19 +138,17 @@ const pairs = [
   ["--color-text-muted", "--color-service-bg", TEXT, "secondary text on services panels"],
   ["--color-focus", "--color-surface-strong", UI, "focus ring on tinted panels"],
   ["--color-focus", "--color-service-bg", UI, "focus ring on services panels"],
-  // Blue bands (.hero in site.module.css remaps the roles to these)
+  // Sage bands (.hero in site.module.css remaps the roles to these)
   ["--color-hero-text", "--color-hero-bg", TEXT, "hero text, links, focus ring"],
   ["--color-hero-button", "--color-hero-bg", UI, "hero button edge"],
   ["--color-hero-on-button", "--color-hero-button", TEXT, "hero button"],
   ["--color-hero-on-button", "--color-hero-button-hover", TEXT, "hero button hover"],
   ["--color-hero-button-hover", "--color-hero-disc", TEXT, "hero outline button hover"],
   // Logo
-  ["--color-logo-disc", "--color-bg", UI, "logo circle"],
-  ["--color-logo-arrow", "--color-bg", UI, "logo arrows"],
+  // The ring or the circle inside it has to stand out, whichever is stronger.
+  ["--color-logo-ring|--color-logo-disc", "--color-bg", UI, "logo shape"],
+  ["--color-logo-ring|--color-logo-disc", "--color-hero-bg", UI, "logo shape on sage bands"],
   ["--color-logo-ear", "--color-logo-disc", UI, "logo ear"],
-  ["--color-hero-logo-disc", "--color-hero-bg", UI, "logo circle on blue bands"],
-  ["--color-hero-logo-arrow", "--color-hero-bg", UI, "logo arrows on blue bands"],
-  ["--color-hero-logo-ear", "--color-hero-logo-disc", UI, "logo ear on blue bands"],
   // Dark footer (Layout remaps the roles to these)
   ["--color-inverse-text", "--color-inverse-bg", TEXT, "footer text"],
   ["--color-inverse-text-muted", "--color-inverse-bg", TEXT, "secondary footer text"],

@@ -43,7 +43,7 @@
   margin-top: 0;
 }
 
-/* Blue band. Remaps the regular color roles, so buttons, links, placeholders
+/* Sage band. Remaps the regular color roles, so buttons, links, placeholders
    and focus rings inside it adapt on their own. */
 .hero {
   --color-text: var(--color-hero-text);
@@ -57,9 +57,6 @@
   --color-primary-tint: var(--color-hero-disc); /* outline button hover */
   --color-focus: var(--color-hero-text);
   --color-focus-halo: var(--color-hero-bg);
-  --color-logo-disc: var(--color-hero-logo-disc);
-  --color-logo-ear: var(--color-hero-logo-ear);
-  --color-logo-arrow: var(--color-hero-logo-arrow);
 
   background: var(--color-hero-bg);
   color: var(--color-text);
@@ -68,7 +65,7 @@
   max-width: 14em;
 }
 
-/* Green band: anything about services. */
+/* Stone band: anything about services. */
 .serviceBand {
   background: var(--color-service-bg);
 }

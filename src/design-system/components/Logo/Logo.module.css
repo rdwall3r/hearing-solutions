@@ -2,14 +2,11 @@
   display: block;
   width: 100%;
 }
+.ring {
+  fill: var(--color-logo-ring);
+}
 .disc {
   fill: var(--color-logo-disc);
-}
-.arrow {
-  fill: var(--color-logo-arrow);
-  stroke: var(--color-logo-arrow);
-  stroke-width: 8; /* rounds the corners */
-  stroke-linejoin: round;
 }
 .ear {
   fill: none;
