@@ -104,6 +104,9 @@
 .callout p {
   margin-bottom: 0;
 }
+.callout h2:last-child {
+  margin-bottom: 0;
+}
 
 /* A section under a rule, with its heading in a left column when there's
    room. */
