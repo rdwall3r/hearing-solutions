@@ -1,11 +1,11 @@
 import type { Route } from './+types/home';
-import { Link, Logo, Subheading } from '~/design-system';
+import { Link, Subheading } from '~/design-system';
 import {
   CategoryIcon,
   HearingAidPairArt,
   RemoteVisitArt,
 } from '~/components/Illustrations';
-import ryanPhoto from '~/assets/parkville_brick_cropped.jpg';
+import { Carousel } from '~/components/Carousel';
 import { Placeholder } from '~/components/Placeholder';
 import { CATEGORIES } from '~/lib/categories';
 import { SERVICES } from '~/lib/services';
@@ -44,7 +44,7 @@ export default function Home() {
             </div>
           </div>
           <div className={styles.heroArt}>
-            <Logo />
+            <Carousel />
           </div>
         </div>
       </section>
@@ -118,36 +118,6 @@ export default function Home() {
           </section>
         </div>
       </div>
-
-      <section
-        className={`${site.section} ${styles.about}`}
-        aria-labelledby="about-heading"
-      >
-        <img
-          className={styles.photo}
-          src={ryanPhoto}
-          alt="Ryan Waller, smiling, in front of a brick wall"
-          width={1000}
-          height={1501}
-          loading="lazy"
-        />
-        <div>
-          <h2 id="about-heading" className={styles.heading}>
-            {SITE.owner}
-          </h2>
-          <p className={site.lede}>
-            I run a small operation in {SITE.location}. I am committed to
-            effective and conscientious service. See my{' '}
-            <Link to="/about">about page</Link> to learn more.
-          </p>
-          <dl className={styles.credentials}>
-            <div>
-              <dt>Licensed in Missouri</dt>
-              <dd>Hearing Instrument Specialist, #{SITE.licenseNumber}</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
 
       <section
         className={`${site.band} ${site.hero}`}

@@ -1,4 +1,5 @@
 import type { Route } from './+types/about';
+import ryanPhoto from '~/assets/parkville_brick_cropped.jpg';
 import { Placeholder } from '~/components/Placeholder';
 import { pageMeta, SITE } from '~/lib/site';
 import site from '~/styles/site.module.css';
@@ -11,11 +12,22 @@ export function meta({}: Route.MetaArgs) {
 export default function About() {
   return (
     <>
-      <h1>About</h1>
-      <p className={site.lede}>
-        I am a licensed hearing instrument specialist and software developer
-        specializing in digital accessibility.
-      </p>
+      <div className={styles.intro}>
+        <img
+          className={styles.photo}
+          src={ryanPhoto}
+          alt="Ryan Waller, smiling, in front of a brick wall"
+          width={1000}
+          height={1501}
+        />
+        <div>
+          <h1>About</h1>
+          <p className={site.lede}>
+            I am a licensed hearing instrument specialist and software developer
+            specializing in digital accessibility.
+          </p>
+        </div>
+      </div>
 
       <section
         id="credentials"

@@ -54,7 +54,7 @@ export function Layout({
       >
         <div className={styles.inner}>
           <Link to="/" className={styles.siteName}>
-            <Logo small className={styles.logo} />
+            <Logo className={styles.logo} />
             <span>{siteName}</span>
           </Link>
           {/* Wraps the button and nav so the open dropdown can be positioned

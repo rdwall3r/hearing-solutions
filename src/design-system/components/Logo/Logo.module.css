@@ -1,16 +1,5 @@
 .logo {
   display: block;
   width: 100%;
-}
-.ring {
-  fill: var(--color-logo-ring);
-}
-.disc {
-  fill: var(--color-logo-disc);
-}
-.ear {
-  fill: none;
-  stroke: var(--color-logo-ear);
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  fill: currentColor;
 }

@@ -5,8 +5,8 @@ const meta = {
   title: 'Components/Logo',
   component: Logo,
   decorators: [
-    (Story, { args }) => (
-      <div style={{ width: args.small ? '3rem' : '20rem' }}>
+    (Story) => (
+      <div style={{ width: '4rem' }}>
         <Story />
       </div>
     ),
@@ -15,5 +15,4 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Large: Story = {};
-export const Small: Story = { args: { small: true } };
+export const Default: Story = {};

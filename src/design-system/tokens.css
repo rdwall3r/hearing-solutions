@@ -23,9 +23,9 @@
   --sage-100: #e9eee6;
   --sage-200: #cfdbc8;
   --sage-300: #b9cab0; /* light lines: decorative only, never text */
-  --sage-400: #a5ba9b; /* the logo's outer ring */
-  --sage-600: #4b6846; /* the logo's circle; also in the icons in public/ */
+  --sage-650: #52634c; /* hovered theme toggle in the footer */
   --sage-700: #3f5a3a; /* success messages */
+  --sage-750: #3f4e3a; /* footer */
   --sage-800: #384634; /* services in dark mode */
 
   --stone-100: #f0ebe3;
@@ -35,6 +35,8 @@
   --stone-650: #655b4b; /* hovered links */
   --stone-700: #574e40; /* links; the drawings in Illustrations.tsx are stone too */
   --stone-800: #443d32;
+
+  --shale-500: #8c8478; /* line under the header */
 
   --red-700: #a81f18; /* errors only */
   --red-100: #fdebe8;
@@ -48,7 +50,10 @@
   --night-sage: #2a3128;
   --night-stone-900: #292824; /* large bands and tinted panels */
   --night-stone-800: #393730;
-  --night-stone-700: #4a463d; /* lines by the header and footer */
+  --night-shale: #7d766b; /* line under the header */
+  --night-sage-900: #2f3b2b; /* footer */
+  --night-sage-700: #41503c;
+  --paper-100: #f3efe7; /* footer text */
   --paper-200: #eceae4;
   --stone-250: #e6ddcd;
   --stone-450: #bdb9b0;
@@ -111,23 +116,18 @@
   --color-hero-button-hover: var(--ink-700);
   --color-hero-on-button: var(--white);
 
-  /* Logo: the same colors everywhere, in both themes. */
-  --color-logo-ring: var(--sage-400);
-  --color-logo-disc: var(--sage-600);
-  --color-logo-ear: var(--white);
+  --color-header-edge: var(--shale-500); /* line along the bottom */
 
-  /* Header and footer: soft stone. Layout remaps the regular roles to the
-     footer ones there. */
-  --color-header-edge: var(--stone-300); /* line along the bottom */
-  --color-footer-bg: var(--stone-300);
-  --color-footer-bg-hover: var(--stone-100);
-  --color-footer-text: var(--ink-900);
-  --color-footer-text-muted: var(--ink-600);
-  --color-footer-link: var(--ink-900);
-  --color-footer-link-hover: var(--stone-700);
-  --color-footer-rule: var(--ink-600);
-  --color-footer-edge: var(--stone-350); /* line along the top */
-  --color-footer-focus: var(--ink-900);
+  /* Footer: light on deep sage in both themes. Layout remaps the regular roles
+     to these there. */
+  --color-footer-bg: var(--sage-750);
+  --color-footer-bg-hover: var(--sage-650);
+  --color-footer-text: var(--paper-100);
+  --color-footer-text-muted: var(--paper-100);
+  --color-footer-link: var(--paper-100);
+  --color-footer-link-hover: var(--sage-200);
+  --color-footer-rule: var(--sage-300);
+  --color-footer-focus: var(--paper-100);
 
   /* ---- Typography ------------------------------------------------------- */
   /* Atkinson Hyperlegible Next, as on rdwaller.net: a variable font, so the
@@ -178,8 +178,7 @@
   --space-2xl: 4.5rem;
   --space-band: clamp(2.5rem, 6vw, 4.5rem); /* between page sections */
   /* Inside the full-width bands of color, top and bottom. With the space around
-     the text's own lines it looks a little larger than the space around the large
-     logo on the home page. */
+     the text's own lines it looks larger than this value. */
   --space-banner: clamp(2.5rem, 5.6vw, 2.85rem);
 
   /* ---- Shape ------------------------------------------------------------ */
@@ -273,16 +272,9 @@
     --color-hero-button-hover: var(--white);
     --color-hero-on-button: var(--ink-900);
 
-    --color-header-edge: var(--night-stone-800);
-    --color-footer-bg: var(--night-stone-900);
-    --color-footer-bg-hover: var(--night-stone-800);
-    --color-footer-text: var(--paper-200);
-    --color-footer-text-muted: var(--stone-450);
-    --color-footer-link: var(--paper-200);
-    --color-footer-link-hover: var(--stone-350);
-    --color-footer-rule: var(--stone-500);
-    --color-footer-edge: var(--night-stone-700);
-    --color-footer-focus: var(--paper-200);
+    --color-header-edge: var(--night-shale);
+    --color-footer-bg: var(--night-sage-900);
+    --color-footer-bg-hover: var(--night-sage-700);
   }
 }
 
@@ -334,14 +326,7 @@
   --color-hero-button-hover: var(--white);
   --color-hero-on-button: var(--ink-900);
 
-  --color-header-edge: var(--night-stone-800);
-  --color-footer-bg: var(--night-stone-900);
-  --color-footer-bg-hover: var(--night-stone-800);
-  --color-footer-text: var(--paper-200);
-  --color-footer-text-muted: var(--stone-450);
-  --color-footer-link: var(--paper-200);
-  --color-footer-link-hover: var(--stone-350);
-  --color-footer-rule: var(--stone-500);
-  --color-footer-edge: var(--night-stone-700);
-  --color-footer-focus: var(--paper-200);
+  --color-header-edge: var(--night-shale);
+  --color-footer-bg: var(--night-sage-900);
+  --color-footer-bg-hover: var(--night-sage-700);
 }

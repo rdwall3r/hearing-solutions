@@ -1,0 +1,96 @@
+.frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-field-bg);
+}
+/* Every other picture. */
+.sage {
+  background: var(--color-service-bg);
+}
+.frame > svg {
+  width: 74%;
+  height: auto;
+  stroke: var(--color-text);
+}
+/* The small category icons, enlarged. */
+.frame > svg[viewBox='0 0 48 48'] {
+  width: 46%;
+  stroke-width: 1.35;
+}
+
+/* Caption and dots on the left, buttons on the right. */
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+.caption {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+}
+.dots {
+  grid-area: 2 / 1;
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+}
+.current {
+  background: var(--color-text);
+}
+
+.buttons {
+  grid-area: 1 / 2 / span 2;
+  display: flex;
+  gap: 0.5rem;
+}
+/* 44px at base size, and never smaller. */
+.button {
+  display: grid;
+  place-items: center;
+  width: max(2.2rem, 44px);
+  height: max(2.2rem, 44px);
+  padding: 0;
+  border: var(--border-width) solid var(--color-text);
+  border-radius: 50%;
+  background: var(--color-field-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--color-hero-disc);
+}
+.arrow {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The buttons need JavaScript. Without it, the first picture stays, and every
+   category is listed in the next section. */
+@media (scripting: none) {
+  .dots,
+  .buttons {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .current {
+    background: CanvasText;
+  }
+}

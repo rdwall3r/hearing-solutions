@@ -35,3 +35,31 @@
   margin-top: var(--space-lg);
   color: var(--color-text-muted);
 }
+
+.intro {
+  display: grid;
+  gap: var(--space-md) var(--space-2xl);
+  align-items: center;
+  margin-bottom: var(--space-xl);
+}
+/* Cropped to 4:5 from the top, so the face always shows. */
+.photo {
+  width: 100%;
+  max-width: 22rem;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius-lg);
+}
+/* The heading comes first on phones, the photo first on wider screens. */
+@media (max-width: 47.99em) {
+  .photo {
+    order: 1;
+  }
+}
+@media (min-width: 48em) {
+  .intro {
+    grid-template-columns: 1fr 1.6fr;
+  }
+}

@@ -16,18 +16,21 @@
 .heroText {
   padding-block: var(--space-band);
 }
-/* The large logo shows only when there's room beside the text: from 1020px.
-   The header has the small logo at almost every size. */
 .heroArt {
-  display: none;
+  width: 100%;
+  max-width: 30rem;
+  padding-bottom: var(--space-band);
 }
 @media (min-width: 63.75em) {
   .heroArt {
-    display: block;
-    width: 100%;
-    max-width: 21rem;
-    margin-inline: auto;
+    margin-inline-start: auto;
     padding-block: var(--space-lg);
+  }
+}
+/* Where the carousel sits below the text, bring the two closer. */
+@media (max-width: 47.99em) {
+  .heroText {
+    padding-bottom: var(--space-md);
   }
 }
 
@@ -183,38 +186,4 @@
 .remoteArt {
   max-width: 24rem;
   margin-top: var(--space-lg);
-}
-
-/* ---- About -------------------------------------------------------------- */
-.about {
-  display: grid;
-  gap: var(--space-lg) var(--space-2xl);
-  align-items: center;
-}
-@media (min-width: 48em) {
-  .about {
-    grid-template-columns: 1fr 1.6fr;
-  }
-}
-/* Cropped to 4:5 from the top, so the face always shows. */
-.photo {
-  width: 100%;
-  max-width: 22rem;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: top;
-  border-radius: var(--radius-lg);
-}
-.credentials {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: var(--space-sm) var(--space-lg);
-  margin: var(--space-md) 0 0;
-}
-.credentials dt {
-  font-weight: var(--weight-bold);
-}
-.credentials dd {
-  margin: 0;
-  color: var(--color-text-muted);
 }

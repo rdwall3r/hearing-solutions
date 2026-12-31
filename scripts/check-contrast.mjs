@@ -132,6 +132,7 @@ const pairs = [
   ["--color-focus", "--color-service-bg-hover", UI, "focus ring on service link rows"],
   ["--color-tag", "--color-tag-bg", TEXT, "product card tags"],
   ["--color-service", "--color-bg", UI, "services bar vs page"],
+  ["--color-header-edge", "--color-bg", UI, "line under the header"],
   ["--color-footer-text", "--color-footer-bg-hover", UI, "theme toggle icon, hovered"],
   ["--color-link", "--color-surface-strong", TEXT, "links on tinted panels"],
   ["--color-text-muted", "--color-surface-strong", TEXT, "secondary text on tinted panels"],
@@ -144,11 +145,6 @@ const pairs = [
   ["--color-hero-on-button", "--color-hero-button", TEXT, "hero button"],
   ["--color-hero-on-button", "--color-hero-button-hover", TEXT, "hero button hover"],
   ["--color-hero-button-hover", "--color-hero-disc", TEXT, "hero outline button hover"],
-  // Logo
-  // The ring or the circle inside it has to stand out, whichever is stronger.
-  ["--color-logo-ring|--color-logo-disc", "--color-bg", UI, "logo shape"],
-  ["--color-logo-ring|--color-logo-disc", "--color-hero-bg", UI, "logo shape on stone bands"],
-  ["--color-logo-ear", "--color-logo-disc", UI, "logo ear"],
   // Footer (Layout remaps the roles to these)
   ["--color-footer-text", "--color-footer-bg", TEXT, "footer text"],
   ["--color-footer-text-muted", "--color-footer-bg", TEXT, "secondary footer text"],

@@ -38,9 +38,11 @@ export const links: Route.LinksFunction = () => [
     href: 'https://fonts.gstatic.com',
     crossOrigin: 'anonymous',
   },
+  // Gelasio Bold is for the site name on devices without Georgia (it has the
+  // same letter widths). Browsers that have Georgia never download it.
   {
     rel: 'stylesheet',
-    href: 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap',
+    href: 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Gelasio:wght@700&display=swap',
   },
 ];
 

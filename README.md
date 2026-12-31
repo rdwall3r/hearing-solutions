@@ -168,9 +168,11 @@ and 400% zoom, and a 320px-wide window.
 
 ## Logo and icons
 
-- The logo is `src/design-system/components/Logo/Logo.tsx`: an original drawing
-  of an ear in a sage circle with a lighter ring. Its colors are tokens.
-- `public/favicon.svg` is the logo without the ring, which is too thin to
+- The logo is `src/design-system/components/Logo/Logo.tsx`: an original,
+  pen-drawn ear inside a ring of four strokes. It takes the color of the text.
+- The site name beside it is set in Georgia Bold, with Gelasio as the backup.
+- TODO: the icons below still show the previous logo (an ear in a sage circle).
+- `public/favicon.svg` is that logo without its ring, which is too thin to
   see in a browser tab. `favicon.ico` (16, 32, 48px) is rendered from it.
 - `apple-touch-icon.png` (180px) is the logo on a tile in the color of its ring.
 - If the logo changes, update all of these.

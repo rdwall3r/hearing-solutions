@@ -31,7 +31,8 @@
   align-items: center;
   gap: 0.4em;
   font-size: 1.7rem;
-  font-weight: var(--weight-bold);
+  font-family: Georgia, Gelasio, serif;
+  font-weight: 700;
   letter-spacing: -0.01em;
   text-wrap: balance;
   line-height: 1.2;
@@ -46,7 +47,7 @@
 /* em, so it scales with the name beside it. */
 .logo {
   flex: none;
-  width: 1.6em;
+  width: 1.95em;
 }
 /* Grows slightly with the link's hover and keyboard focus, like the theme
    toggle. A transform, so nothing beside it moves. */
@@ -58,10 +59,22 @@
 /* Larger where the name wraps, to match its height on two lines. */
 @media (max-width: 46.24em) {
   .logo {
-    width: 2.2em;
+    width: 2.4em;
   }
 }
 
+/* A little smaller where the one-row header is tight, and where the name
+   wraps. */
+@media (min-width: 78em) and (max-width: 89.99em) {
+  .siteName {
+    font-size: 1.45rem;
+  }
+}
+@media (max-width: 46.24em) {
+  .siteName {
+    font-size: 1.5rem;
+  }
+}
 /* Smaller on phones, where it shares the row with the Menu button. */
 @media (max-width: 37.49em) {
   .siteName {
@@ -72,7 +85,7 @@
 @media (max-width: 29.99em) {
   .siteName {
     gap: 0.3em;
-    font-size: 1rem;
+    font-size: clamp(0.85rem, 4.7vw, 1.05rem);
   }
 }
 /* No room for the logo on very small screens, or when zoomed in a lot. */
@@ -250,8 +263,6 @@
   --color-focus: var(--color-footer-focus);
   --color-focus-halo: var(--color-footer-bg);
 
-  /* Sets the footer apart from a stone band above it. */
-  border-top: var(--border-width) solid var(--color-footer-edge);
   background: var(--color-footer-bg);
   color: var(--color-text);
   padding-block: var(--space-xs);
