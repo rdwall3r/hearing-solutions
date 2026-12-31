@@ -117,8 +117,8 @@ export default function Home() {
             </div>
           </section>
           <p className={styles.license}>
-            Missouri Hearing Instrument Specialist, license #
-            {SITE.licenseNumber}
+            <Link to="/about">Missouri Hearing Instrument Specialist</Link>, license
+            #{SITE.licenseNumber}
           </p>
         </div>
       </div>
