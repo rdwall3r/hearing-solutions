@@ -171,11 +171,11 @@ and 400% zoom, and a 320px-wide window.
 - The logo is `src/design-system/components/Logo/Logo.tsx`: an original,
   pen-drawn ear inside a ring of four strokes. It takes the color of the text.
 - The site name beside it is set in Georgia Bold, with Gelasio as the backup.
-- `public/favicon.svg` is the logo in white on a deep sage tile, drawn slightly
-  heavier so it shows in a browser tab. `favicon.ico` (16, 32, 48px) is
-  rendered from it.
-- `apple-touch-icon.png` (180px) is the same design at normal weight, with
-  square corners because iOS rounds them.
+- `public/favicon.svg` is the logo's ear in white on a deep sage tile, without
+  the ring, which makes it too busy in a browser tab. It is drawn slightly
+  heavier than the logo. `favicon.ico` (16, 32, 48px) is rendered from it.
+- `apple-touch-icon.png` (180px) is the whole logo, ring included, on the same
+  deep sage, with square corners because iOS rounds them.
 - If the logo changes, update all of these.
 
 ## Known limitations
