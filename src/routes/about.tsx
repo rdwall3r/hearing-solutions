@@ -38,20 +38,33 @@ export default function About() {
         <dl>
           <div>
             <dt>Missouri Hearing Instrument Specialist License (HIS)</dt>
-            <dd>State of Missouri, license #{SITE.licenseNumber}</dd>
+            <dd>
+              State of Missouri,{' '}
+              <a href="https://mopro.mo.gov/license/s/license-search">
+                license #{SITE.licenseNumber}
+              </a>
+            </dd>
           </div>
           <div>
             <dt>
               Certified Professional in Accessibility Core Competencies (CPACC)
             </dt>
-            <dd>International Association of Accessibility Professionals</dd>
+            <dd>
+              <a href="https://www.accessibilityassociation.org/cpacc">
+                International Association of Accessibility Professionals
+              </a>
+            </dd>
           </div>
           <div>
             <dt>
               Bachelor of Health Science in Communication Science & Disorders
               (BHS)
             </dt>
-            <dd>University of Missouri</dd>
+            <dd>
+              <a href="https://healthsciences.missouri.edu/speech-language-and-hearing-sciences/bachelors-degree/">
+                University of Missouri
+              </a>
+            </dd>
           </div>
           <div>
             <dt>
@@ -59,7 +72,9 @@ export default function About() {
               expired)
             </dt>
             <dd>
-              National Board for Certification in Hearing Instrument Sciences
+              <a href="https://www.nbc-his.com/">
+                National Board for Certification in Hearing Instrument Sciences
+              </a>
             </dd>
           </div>
         </dl>

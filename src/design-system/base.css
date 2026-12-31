@@ -107,12 +107,13 @@ a:hover {
   color: var(--color-link-hover);
   text-decoration-thickness: 0.14em;
 }
-/* Links inside a paragraph are blue, as on rdwaller.net. Menus, lists, cards
-   and anything with its own class (buttons, tiles) keep the color above. */
-:where(p) a:where(:not([class])) {
+/* Links inside a paragraph, or the details in a description list, are blue, as
+   on rdwaller.net. Menus, lists, cards and anything with its own class
+   (buttons, tiles) keep the color above. */
+:where(p, dd) a:where(:not([class])) {
   color: var(--color-inline-link);
 }
-:where(p) a:where(:not([class])):hover {
+:where(p, dd) a:where(:not([class])):hover {
   color: var(--color-inline-link-hover);
 }
 
