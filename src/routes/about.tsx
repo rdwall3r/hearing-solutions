@@ -1,5 +1,6 @@
 import type { Route } from './+types/about';
 import ryanPhoto from '~/assets/parkville_brick_cropped.jpg';
+import { FileIcon, LinkedInIcon } from '~/components/LinkIcons';
 import { Placeholder } from '~/components/Placeholder';
 import { pageMeta, SITE } from '~/lib/site';
 import site from '~/styles/site.module.css';
@@ -80,9 +81,13 @@ export default function About() {
         </dl>
         <p className={styles.cvLinks}>
           <a href="https://rdwaller.net/assets/documents/ryan_waller_resume_public.pdf">
+            <FileIcon />
             View my resume
           </a>
-          <a href="https://www.linkedin.com/in/rdwaller/">View my LinkedIn</a>
+          <a href="https://www.linkedin.com/in/rdwaller/">
+            <LinkedInIcon />
+            View my LinkedIn
+          </a>
         </p>
       </section>
 

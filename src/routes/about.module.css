@@ -30,6 +30,12 @@
   gap: var(--space-2xs) var(--space-lg);
   margin-bottom: 0;
 }
+/* The icon and text side by side. The underline stays under the text. */
+.cvLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
 
 .business {
   margin-top: var(--space-lg);
