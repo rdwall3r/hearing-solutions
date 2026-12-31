@@ -39,10 +39,10 @@ export default function About() {
           <div>
             <dt>Missouri Hearing Instrument Specialist License (HIS)</dt>
             <dd>
-              State of Missouri,{' '}
               <a href="https://mopro.mo.gov/license/s/license-search">
-                license #{SITE.licenseNumber}
+                State of Missouri
               </a>
+              , license #{SITE.licenseNumber}
             </dd>
           </div>
           <div>
