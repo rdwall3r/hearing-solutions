@@ -67,6 +67,8 @@
 
 /* Sage band: anything about services. */
 .serviceBand {
+  --color-inline-link: var(--color-service-inline-link);
+  --color-inline-link-hover: var(--color-service-inline-link-hover);
   background: var(--color-service-bg);
 }
 .tintBand {

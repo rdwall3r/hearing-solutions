@@ -38,6 +38,14 @@
 
   --shale-500: #8c8478; /* line under the header */
 
+  /* Links inside running text, as on rdwaller.net */
+  --sapphire: #2d57cb;
+  --spruce: #3f685b;
+  --sapphire-deep: #2c55c7; /* on light sage */
+  --spruce-deep: #3d6559; /* on light sage */
+  --cornflower: #8fb0ff; /* dark mode */
+  --seafoam: #6cc4b0; /* dark mode */
+
   --red-700: #a81f18; /* errors only */
   --red-100: #fdebe8;
   --honey-100: #f8ebc9;
@@ -75,6 +83,13 @@
 
   --color-link: var(--stone-700);
   --color-link-hover: var(--stone-650);
+  /* Links inside a paragraph (see base.css). Sapphire and spruce fall just
+     short of 4.5:1 on light sage, so the services band has a slightly darker
+     pair. */
+  --color-inline-link: var(--sapphire);
+  --color-inline-link-hover: var(--spruce);
+  --color-service-inline-link: var(--sapphire-deep);
+  --color-service-inline-link-hover: var(--spruce-deep);
 
   --color-primary: var(--ink-900);
   --color-primary-hover: var(--ink-700);
@@ -237,6 +252,10 @@
 
     --color-link: var(--stone-350);
     --color-link-hover: var(--stone-250);
+    --color-inline-link: var(--cornflower);
+    --color-inline-link-hover: var(--seafoam);
+    --color-service-inline-link: var(--cornflower);
+    --color-service-inline-link-hover: var(--seafoam);
 
     --color-primary: var(--paper-200);
     --color-primary-hover: var(--white);
@@ -291,6 +310,10 @@
 
   --color-link: var(--stone-350);
   --color-link-hover: var(--stone-250);
+  --color-inline-link: var(--cornflower);
+  --color-inline-link-hover: var(--seafoam);
+  --color-service-inline-link: var(--cornflower);
+  --color-service-inline-link-hover: var(--seafoam);
 
   --color-primary: var(--paper-200);
   --color-primary-hover: var(--white);

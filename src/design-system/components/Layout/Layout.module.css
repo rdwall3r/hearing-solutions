@@ -257,6 +257,8 @@
   --color-text-muted: var(--color-footer-text-muted);
   --color-link: var(--color-footer-link);
   --color-link-hover: var(--color-footer-link-hover);
+  --color-inline-link: var(--color-footer-link);
+  --color-inline-link-hover: var(--color-footer-link-hover);
   --color-rule: var(--color-footer-rule);
   --color-border: var(--color-footer-rule);
   --color-primary-tint: var(--color-footer-bg-hover); /* toggle hover */

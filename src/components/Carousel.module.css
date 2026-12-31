@@ -34,6 +34,9 @@
   margin-top: var(--space-xs);
 }
 .caption {
+  /* A title rather than a link in running text */
+  --color-inline-link: var(--color-link);
+  --color-inline-link-hover: var(--color-link-hover);
   margin: 0;
   font-weight: var(--weight-semibold);
 }
