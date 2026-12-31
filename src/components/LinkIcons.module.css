@@ -1,7 +1,9 @@
-/* As tall as the text, in the color of the link. Every icon gets the same
-   width, so the text lines up when links stack on phones. */
+/* As tall as the text, in the color of the page's text rather than the link's.
+   Every icon gets the same width, so the text lines up when links stack on
+   phones. */
 .icon {
   flex: none;
   width: 0.875em;
   height: 1em;
+  color: var(--color-text);
 }
