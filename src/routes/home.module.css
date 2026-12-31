@@ -182,7 +182,20 @@
   }
 }
 
-/* ---- Remote ------------------------------------------------------------- */
+/* ---- In person and remotely --------------------------------------------- */
+/* Lines up the two headings. Set on the columns, so it overrides .split
+   whichever stylesheet loads first. */
+.services > * {
+  align-self: start;
+}
+/* A row of its own under both columns. */
+.license {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-style: italic;
+  text-wrap: balance;
+}
+
 .remoteArt {
   max-width: 24rem;
   margin-top: var(--space-lg);

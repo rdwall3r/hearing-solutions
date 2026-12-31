@@ -91,7 +91,7 @@ export default function Home() {
       </section>
 
       <div className={`${site.band} ${site.serviceBand}`}>
-        <div className={`${site.bandInner} ${site.split}`}>
+        <div className={`${site.bandInner} ${site.split} ${styles.services}`}>
           <section aria-labelledby="local-heading">
             <h2 id="local-heading" className={styles.heading}>
               In person in {SITE.location}
@@ -116,6 +116,10 @@ export default function Home() {
               <RemoteVisitArt />
             </div>
           </section>
+          <p className={styles.license}>
+            Missouri Hearing Instrument Specialist, license #
+            {SITE.licenseNumber}
+          </p>
         </div>
       </div>
 
