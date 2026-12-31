@@ -128,7 +128,6 @@ export default function Home() {
             <h2 id="ask-heading" className={styles.heading}>
               Ready to order, or have a question?
             </h2>
-            <p>One form covers both. You pay later, by invoice.</p>
           </div>
           <Link to="/order" variant="button">
             Order or ask

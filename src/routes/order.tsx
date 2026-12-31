@@ -22,9 +22,6 @@ export default function Order({ loaderData }: Route.ComponentProps) {
       <div className={`${site.band} ${site.hero}`}>
         <div className={site.bandInner}>
           <h1>Order or ask a question</h1>
-          <p className={site.lede}>
-            One form covers both. You pay later, by invoice.
-          </p>
         </div>
       </div>
       <div className={`${site.section} ${site.formLayout}`}>
