@@ -1,3 +1,6 @@
+.picture {
+  position: relative;
+}
 .frame {
   display: flex;
   align-items: center;
@@ -71,7 +74,13 @@
 .button:hover {
   background: var(--color-hero-disc);
 }
-.arrow {
+/* Pause or play, in the picture's bottom right corner. */
+.toggle {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--space-xs) var(--space-xs) auto;
+}
+.icon {
   width: 1.2rem;
   height: 1.2rem;
   fill: none;
@@ -84,6 +93,7 @@
 /* The buttons need JavaScript. Without it, the first picture stays, and every
    category is listed in the next section. */
 @media (scripting: none) {
+  .toggle,
   .dots,
   .buttons {
     display: none;
