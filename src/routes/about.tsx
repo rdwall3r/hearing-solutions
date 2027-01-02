@@ -69,6 +69,15 @@ export default function About() {
           </div>
           <div>
             <dt>
+              Professional Certificate in Information Accessibility Design and
+              Policy (IADP)
+            </dt>
+            <dd>
+              <a href="https://iadp.ahs.illinois.edu/">University of Illinois</a>
+            </dd>
+          </div>
+          <div>
+            <dt>
               Board Certification in Hearing Instrument Sciences (BC-HIS,
               expired)
             </dt>
